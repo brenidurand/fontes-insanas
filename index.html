@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796593491">
+<meta name="fi-ver" content="1796594003">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -347,7 +347,7 @@ body.dropping .dropov{display:grid}
         <div id="mdSndW" class="hide" style="margin-top:12px"><div class="row" style="margin-top:0"><div><label>Som do vídeo</label><span class="seg"><button id="mdSnd0" type="button" aria-pressed="true">Desligado</button><button id="mdSnd1" type="button" aria-pressed="false">Ligado</button></span></div>
           <div><label for="mdVol">Volume <span class="val" id="mdVolV"></span></label><input type="range" id="mdVol" min="0" max="100" step="1" value="100"></div></div>
           <p class="sub" style="margin:6px 0 0;font-weight:500">Com o som ligado, ele toca na prévia e vai junto no <b>.mov</b> e no <b>.mp4</b> exportados (o GIF não tem som).</p></div>
-        <p class="sub" style="margin:10px 0 0;font-weight:500">Na prévia: arraste para mover e puxe os cantos ou as bordas para aumentar (sem deformar). Segure <kbd>Alt</kbd> enquanto puxa para <b>esticar</b>. <kbd>Delete</kbd> apaga o que você clicou.</p>
+        <p class="sub" style="margin:10px 0 0;font-weight:500">Na prévia: arraste para mover. Puxe um canto ou uma borda para aumentar <b>só para aquele lado</b>, sem deformar. Segure <kbd>Alt</kbd> para aumentar <b>igual para todos os lados</b>, ou <kbd>Shift</kbd> para <b>esticar</b> (deformar) só aquele lado. <kbd>Ctrl</kbd> desliga o ímã. <kbd>Delete</kbd> apaga o que você clicou.</p>
         <div class="lyact"><button class="chip" id="mdC" type="button">Centralizar</button><button class="chip" id="mdFit" type="button">Tela inteira</button><button class="chip" id="mdUp" type="button">Trazer para frente</button><button class="chip" id="mdDown" type="button">Mandar para trás</button><button class="chip" id="mdDel" type="button">Excluir</button></div>
       </div>
       <p class="lymsg hide" id="mdMsg" role="status"></p>
@@ -1471,19 +1471,26 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  const sel=$("mdSel");st.mdSel=()=>{const m=st.M[st.ms],b=MB[st.ms];const on=st.tab==="md"&&m&&b&&pv.clientWidth;sel.classList.toggle("hide",!on);if(!on)return;const k=pv.clientWidth/pv.width;
    sel.style.width=b.w*k+"px";sel.style.height=b.h*k+"px";sel.style.transform=`translate(${(b.cx-b.w/2)*k}px,${(b.cy-b.h/2)*k}px) rotate(${m.r||0}deg)`};
  let rz=null;sel.addEventListener("pointerdown",e=>{const hd=e.target.closest("i");if(!hd)return;const m=st.M[st.ms],b=MB[st.ms];if(!m||!b)return;e.preventDefault();e.stopPropagation();hd.setPointerCapture(e.pointerId);
-   rz={h:hd.dataset.h,m0:{s:m.s,ax:m.ax??1,ay:m.ay??1},cx:b.cx,cy:b.cy,w:b.w,h0:b.h,r:(m.r||0)*Math.PI/180}});
+   rz={h:hd.dataset.h,m0:{s:m.s,ax:m.ax??1,ay:m.ay??1,x:m.x,y:m.y},cx:b.cx,cy:b.cy,w:b.w,h0:b.h,r:(m.r||0)*Math.PI/180}});
  sel.addEventListener("pointermove",e=>{if(!rz)return;const m=st.M[st.ms];if(!m)return;const r=pv.getBoundingClientRect(),k=pv.width/r.width,px=(e.clientX-r.left)*k-rz.cx,py=(e.clientY-r.top)*k-rz.cy,c=Math.cos(-rz.r),sn=Math.sin(-rz.r),lx=px*c-py*sn,ly=px*sn+py*c,h=rz.h;
-   const C=(v,a,b)=>Math.max(a,Math.min(b,v)),fx=Math.abs(lx)/(rz.w/2),fy=Math.abs(ly)/(rz.h0/2),cor=h.length===2;m.s=rz.m0.s;m.ax=rz.m0.ax;m.ay=rz.m0.ay;
-   if(!e.altKey)m.s=C(rz.m0.s*(cor?Math.hypot(lx,ly)/Math.hypot(rz.w/2,rz.h0/2):h==="e"||h==="w"?fx:fy),.02,6);
-   else{if(cor||h==="e"||h==="w")m.ax=C(rz.m0.ax*fx,.03,10);if(cor||h==="n"||h==="s")m.ay=C(rz.m0.ay*fy,.03,10)}
-   // ímã ao redimensionar: as bordas do objeto grudam nas bordas/centro da prévia e nos outros elementos
-   const G=[],e0=MEL[m.id],rot=((m.r||0)%180+180)%180;if(!e.shiftKey&&e0&&(rot===0||rot===90)&&st.guides){const W=pv.width,H=pv.height,th=8*k,kk=Math.min(W/e0.w,H/e0.h),sw=rot?1:0;
-     const hw=e0.w*kk*m.s*(m.ax??1)/2,hh=e0.h*kk*m.s*(m.ay??1)/2,HW=sw?hh:hw,HH=sw?hw:hh,others=[...BB.filter(q=>q),...MB.filter((q,j)=>q&&j!==st.ms)];
+   // sem tecla: aumenta só para o lado puxado (o lado oposto fica parado), sem deformar
+   // Alt: aumenta igual para todos os lados (a partir do centro), sem deformar · Shift: estica só o lado puxado (deforma)
+   const C=(v,a,b)=>Math.max(a,Math.min(b,v)),W=pv.width,H=pv.height,w=rz.w,hh=rz.h0,sx=h.includes("e")?1:h.includes("w")?-1:0,sy=h.includes("s")?1:h.includes("n")?-1:0;
+   const ctr=e.altKey,str=!ctr&&e.shiftKey,mn=4*k;m.s=rz.m0.s;m.ax=rz.m0.ax;m.ay=rz.m0.ay;
+   let dw=sx?Math.max(mn,ctr?2*Math.abs(lx):sx*lx+w/2):null,dh=sy?Math.max(mn,ctr?2*Math.abs(ly):sy*ly+hh/2):null;
+   const uni=()=>dw!=null&&dh!=null?(dw*w+dh*hh)/(w*w+hh*hh):dw!=null?dw/w:dh/hh;
+   // ímã: a borda que está sendo puxada gruda nas bordas/centro da prévia e nos outros elementos (Ctrl desliga)
+   const G=[],rot=((m.r||0)%360+360)%360;
+   if(!e.ctrlKey&&!e.metaKey&&rot===0&&st.guides){const th=8*k,others=[...BB.filter(q=>q),...MB.filter((q,j)=>q&&j!==st.ms)],ax0=rz.cx-sx*w/2,ay0=rz.cy-sy*hh/2;
      const tX=[{v:0,c:2},{v:W,c:2},{v:W/2,c:1},...others.flatMap(q=>[{v:q.cx-q.w/2},{v:q.cx+q.w/2},{v:q.cx}])],tY=[{v:0,c:2},{v:H,c:2},{v:H/2,c:1},...others.flatMap(q=>[{v:q.cy-q.h/2},{v:q.cy+q.h/2},{v:q.cy}])];
-     const best=(c0,half,T)=>{let b=null;for(const t of T){const nh=Math.abs(t.v-c0);if(nh<4*k)continue;const d=nh-half;if(Math.abs(d)<=th&&(!b||Math.abs(d)<Math.abs(b.d)))b={d,t,f:nh/half}}return b};
-     const useX=cor||(sw?h==="n"||h==="s":h==="e"||h==="w"),useY=cor||(sw?h==="e"||h==="w":h==="n"||h==="s");const bx=useX?best(rz.cx,HW,tX):null,by=useY?best(rz.cy,HH,tY):null;
-     if(!e.altKey){const b=bx&&by?(Math.abs(bx.d)<=Math.abs(by.d)?bx:by):bx||by;if(b){m.s=C(m.s*b.f,.02,6);if(b===bx)G.push({x:1,v:b.t.v,c:b.t.c});else G.push({x:0,v:b.t.v,c:b.t.c})}}
-     else{const ax=sw?"ay":"ax",ay=sw?"ax":"ay";if(bx){m[ax]=C(m[ax]*bx.f,.03,10);G.push({x:1,v:bx.t.v,c:bx.t.c})}if(by){m[ay]=C(m[ay]*by.f,.03,10);G.push({x:0,v:by.t.v,c:by.t.c})}}}
+     const f0=str?null:uni(),cw=str?dw:w*f0,ch=str?dh:hh*f0;
+     const best=(on,T,cur,cen,anc,sg)=>{if(!on)return null;let b=null;for(const t of T){const want=ctr?2*Math.abs(t.v-cen):sg*(t.v-anc);if(want<mn)continue;const d=Math.abs(want-cur)/(ctr?2:1);if(d<=th&&(!b||d<b.d))b={d,want,t}}return b};
+     const bx=best(!!sx,tX,cw,rz.cx,ax0,sx),by=best(!!sy,tY,ch,rz.cy,ay0,sy);
+     if(str){if(bx){dw=bx.want;G.push({x:1,v:bx.t.v,c:bx.t.c})}if(by){dh=by.want;G.push({x:0,v:by.t.v,c:by.t.c})}}
+     else{const b=bx&&by?(bx.d<=by.d?bx:by):bx||by;if(b){if(b===bx){dw=b.want;dh=sy?b.want*hh/w:null;G.push({x:1,v:b.t.v,c:b.t.c})}else{dh=b.want;dw=sx?b.want*w/hh:null;G.push({x:0,v:b.t.v,c:b.t.c})}}}}
+   let nw,nh;if(str){if(dw!=null)m.ax=C(rz.m0.ax*dw/w,.03,10);if(dh!=null)m.ay=C(rz.m0.ay*dh/hh,.03,10);nw=w*m.ax/rz.m0.ax;nh=hh*m.ay/rz.m0.ay}
+   else{m.s=C(rz.m0.s*uni(),.02,6);const f=m.s/rz.m0.s;nw=w*f;nh=hh*f}
+   const cxl=ctr?0:sx*(nw-w)/2,cyl=ctr?0:sy*(nh-hh)/2,R=rz.r,dx=cxl*Math.cos(R)-cyl*Math.sin(R),dy=cxl*Math.sin(R)+cyl*Math.cos(R);m.x=rz.m0.x+dx/W;m.y=rz.m0.y+dy/H;
    st.guides&&st.guides(G);sz(m)});
  const rze=()=>{if(!rz)return;rz=null;st.guides&&st.guides([]);ui();save()};sel.addEventListener("pointerup",rze);sel.addEventListener("pointercancel",rze);
  const ch=(k,f)=>$(k).addEventListener("input",()=>{const m=st.M[st.ms];if(!m)return;f(m,$(k).value);$("mdRV").textContent=$("mdR").value+"°";$("mdOV").textContent=$("mdO").value+"%";save()});
