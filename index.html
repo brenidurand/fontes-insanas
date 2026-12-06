@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796594323">
+<meta name="fi-ver" content="1796594475">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -642,9 +642,17 @@ st.tr=saved.tr||"nenhuma";st.tab=["tr","dw","md"].includes(saved.tab)?saved.tab:
 st.L=Array.isArray(saved.layers)&&saved.layers.length>1?saved.layers.map(q=>({mp:q.mp||{},v:q.v||{},fx:q.fx||"nenhuma",list:Array.isArray(q.list)?q.list:[],mix:!!q.mix})):[{v:{},fx:"nenhuma",list:[],mix:false}];st.act=Math.min(st.L.length-1,Math.max(0,saved.act|0));
 const snap=()=>({v:Object.fromEntries(LIDS.map(i=>[i,$(i).value])),fx:st.fx,list:[...st.list],mix:st.mix,mp:JSON.parse(JSON.stringify(st.mp))});
 // histórico para desfazer/refazer: guarda o estado inteiro um instante depois de cada mudança
-const HI={u:[],r:[],cur:null,t:0,mute:0,note(s){if(this.mute)return;clearTimeout(this.t);const j=JSON.stringify({...s,tab:0});this.t=setTimeout(()=>this.commit(j),380)},
-  commit(j){if(j===this.cur)return;if(this.cur!=null){this.u.push(this.cur);if(this.u.length>120)this.u.shift()}this.cur=j;this.r=[];this.ui()},
+// histórico sem limite: cada ação vira um passo. Arrastar (slider, objeto, alça) vira UM passo quando solta o mouse; digitar vira um passo a cada pausa
+const HI={u:[],r:[],cur:null,t:0,mute:0,hold:false,pend:null,
+  note(s){if(this.mute)return;const j=JSON.stringify({...s,tab:0});this.pend=j;clearTimeout(this.t);if(this.hold)return;
+    const a=document.activeElement,slow=a&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&!["range","checkbox","radio","button","file"].includes(a.type)));
+    if(slow)this.t=setTimeout(()=>this.flush(),650);else this.flush()},
+  flush(){clearTimeout(this.t);if(this.pend!=null){const j=this.pend;this.pend=null;this.commit(j)}},
+  commit(j){if(j===this.cur)return;if(this.cur!=null)this.u.push(this.cur);this.cur=j;this.r=[];this.ui()},
   ui(){for(const k of ["undo","undo2"])$(k).disabled=!this.u.length;for(const k of ["redo","redo2"])$(k).disabled=!this.r.length}};
+addEventListener("pointerdown",()=>{HI.flush();HI.hold=true},true);
+{const up=()=>{if(!HI.hold)return;HI.hold=false;setTimeout(()=>HI.flush(),0)};addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);addEventListener("blur",up)}
+addEventListener("keydown",e=>{if(!e.ctrlKey&&!e.metaKey&&e.key&&e.key.length>1&&!["Shift","Alt","Control","Meta"].includes(e.key))HI.flush()},true);
 const save=()=>{try{const s={fx:st.fx,mix:st.mix,list:st.list,mp:st.mp,tr:st.tr,tab:st.tab,media:st.M.map(m=>({...m}))};if(st.L.length>1){st.L[st.act]=snap();s.layers=st.L.map(q=>({v:q.v,fx:q.fx,list:q.list,mix:q.mix,mp:q.mp||{}}));s.act=st.act}ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s));HI.note(s);st.coopNote&&st.coopNote()}catch(e){}};
 const wpOpt=v=>{const cv=v("dCurve").split(",").map(Number).map(v=>isFinite(v)?v:0);while(cv.length<5)cv.push(0);const w={arc:+v("dArc"),bulge:+v("dBulge"),persp:+v("dPersp"),wave:+v("dWave"),skew:+v("dSkew"),rot:+v("dRot"),sw:+v("dSW")/100,sh:+v("dSH")/100,follow:v("dFollow")!=="0",cv:cv.slice(0,5)};
   return(w.arc||w.bulge||w.persp||w.wave||w.skew||w.rot||w.sw!==1||w.sh!==1||w.cv.some(v=>v))?w:null};
@@ -1496,9 +1504,9 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
     st.fx=s.fx||"nenhuma";st.list=[...(s.list||[])];st.mix=!!s.mix;st.mp=JSON.parse(JSON.stringify(s.mp||{}));st.tr=s.tr||"nenhuma";st.M=(s.media||[]).map(m=>({...m}));if(st.ms>=st.M.length)st.ms=st.M.length-1;st.mdUI&&st.mdUI();
     refreshSel();refreshTr();goLabel();st.lyDraw&&st.lyDraw();edKey="";restart();fontReady();save()}finally{HI.mute=0}HI.cur=j;HI.ui()};
  st.applyState=apply;
- const undo=()=>{clearTimeout(HI.t);save();clearTimeout(HI.t);const j=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});if(j!==HI.cur&&HI.cur!=null){HI.u.push(HI.cur);HI.cur=j;HI.r=[]}
+ const undo=()=>{save();HI.flush();
    if(!HI.u.length)return;HI.r.push(HI.cur);apply(HI.u.pop())};
- const redo=()=>{if(!HI.r.length)return;HI.u.push(HI.cur);apply(HI.r.pop())};
+ const redo=()=>{save();HI.flush();if(!HI.r.length)return;HI.u.push(HI.cur);apply(HI.r.pop())};
  $("undo").onclick=$("undo2").onclick=undo;$("redo").onclick=$("redo2").onclick=redo;
  addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||"").toLowerCase(),z=k==="z"||e.code==="KeyZ",y=k==="y"||e.code==="KeyY";if(!z&&!y)return;
    if(document.querySelector("dialog[open]"))return;e.preventDefault();e.stopPropagation();if(e.repeat&&HI.busy)return;if(z&&!e.shiftKey)undo();else redo()},true)}
@@ -1620,12 +1628,12 @@ addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;c
   const p=st.pick;if(!p)return;e.preventDefault();if(p.t==="m"){if(st.M[st.ms])st.mdDelete();st.pick=st.M[st.ms]?{t:"m"}:null}else if(p.t==="t"){st.delLayer();st.pick=null}});
 // ---------- vários projetos: cada um guarda o estado inteiro; o aberto fica em fi1
 {let P;try{P=JSON.parse(localStorage.getItem("fi_proj")||"null")}catch(e){P=null}if(!P||!Array.isArray(P.list)||!P.list.length)P={cur:0,list:[{n:"Projeto 1",s:null}]};P.cur=Math.min(P.list.length-1,Math.max(0,P.cur|0));
- const now=()=>{clearTimeout(HI.t);save();clearTimeout(HI.t);return localStorage.getItem("fi1")||"{}"};
+ const now=()=>{save();HI.pend=null;clearTimeout(HI.t);return localStorage.getItem("fi1")||"{}"};
  const put=()=>{try{localStorage.setItem("fi_proj",JSON.stringify(P))}catch(e){alert("O navegador ficou sem espaço para guardar os projetos.")}};
  const fresh=()=>{const s={fx:"tremida",mix:false,list:[],mp:{},tr:"nenhuma",media:[]};for(const i of ids)s[i]=DEF[i];s.font=FONTS[0][0];s.wt="800";return JSON.stringify(s)};
  const draw=()=>{const D=$("pjDots");D.innerHTML="";P.list.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.className="pjdot";b.textContent=i+1;b.title=q.n;b.setAttribute("aria-label",`Abrir ${q.n}`);b.setAttribute("aria-pressed",i===P.cur);b.onclick=()=>go(i);D.append(b)});
    $("pjName").textContent=P.list[P.cur].n;$("pjDel").disabled=P.list.length<2;$("pjNew").disabled=$("pjDup").disabled=P.list.length>=12};
- const go=(i,keepCur)=>{if(i===P.cur&&!keepCur)return;if(st.room&&!keepCur){alert("Durante o coop, todos mexem no mesmo projeto. Saia da sala para trocar de projeto.");return}if(!keepCur)P.list[P.cur].s=now();P.cur=i;const j=P.list[i].s||fresh();P.list[i].s=null;st.applyState(j);HI.u=[];HI.r=[];HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart()};
+ const go=(i,keepCur)=>{if(i===P.cur&&!keepCur)return;if(st.room&&!keepCur){alert("Durante o coop, todos mexem no mesmo projeto. Saia da sala para trocar de projeto.");return}if(!keepCur)P.list[P.cur].s=now();P.cur=i;const j=P.list[i].s||fresh();P.list[i].s=null;st.applyState(j);HI.pend=null;clearTimeout(HI.t);HI.u=[];HI.r=[];HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart()};
  st.projNew=(name,j)=>{P.list[P.cur].s=now();P.list.push({n:name||"Projeto "+(P.list.length+1),s:j||null});go(P.list.length-1,true)};
  $("pjNew").onclick=()=>st.projNew();
  $("pjDup").onclick=()=>{const j=now();P.list[P.cur].s=null;P.list.push({n:P.list[P.cur].n+" (cópia)",s:j});P.list[P.cur].s=j;go(P.list.length-1,true)};
@@ -1728,7 +1736,7 @@ addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;c
  const fromHash=()=>{const m=location.hash.match(/^#sala=([a-z0-9]{4,12})$/i);if(m&&!room){$("cpCode").value=m[1].toUpperCase();open();msg("Escolha seu nick e clique em Entrar.")}};
  addEventListener("hashchange",fromHash);setTimeout(fromHash,300)}
 labels();sel(st.fx);refreshTr();goLabel();setTab(st.tab);fit();fontReady();requestAnimationFrame(frame);
-setTimeout(()=>{clearTimeout(HI.t);try{HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0})}catch(e){}HI.u=[];HI.r=[];HI.ui()},600);
+setTimeout(()=>{HI.pend=null;clearTimeout(HI.t);try{HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0})}catch(e){}HI.u=[];HI.r=[];HI.ui()},600);
 // atualização automática: se o site publicado tiver versão mais nova que a guardada no cache do navegador, recarrega
 if(/github\.io$/.test(location.hostname)){const mine=document.querySelector('meta[name=fi-ver]').content;
  fetch(location.href.split("#")[0],{cache:"reload"}).then(r=>r.text()).then(tx=>{const v=(tx.match(/name="fi-ver" content="(\d+)"/)||[])[1];
