@@ -51,7 +51,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:28px}
 input[type=color]{width:100%;height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--field);padding:4px}
 .val{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
 h2{font:700 17px Montserrat,sans-serif;margin:0 0 12px}
-.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden;display:flex;flex-direction:column}
 .tile:hover{border-color:var(--edge2)}
 .tile canvas{width:100%;aspect-ratio:5/2;display:block;background:var(--tilebg)}
@@ -131,6 +131,10 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
     <span class="pvbg">Fundo da prévia <span class="seg"><button data-bg="x" aria-pressed="true">Xadrez</button><button data-bg="k" aria-pressed="false">Preto</button><button data-bg="w" aria-pressed="false">Branco</button></span></span>
     <p class="now" id="desc" style="flex-basis:100%"></p>
   </div>
+  <div class="panel gap">
+    <h2>Animações</h2>
+    <div class="fx" id="fx"></div>
+  </div>
 </section>
 
 <aside>
@@ -174,10 +178,6 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 </aside>
 </div>
 
-<section class="panel gap">
-  <h2>Animações</h2>
-  <div class="fx" id="fx"></div>
-</section>
 </div></main>
 
 <section class="band" style="padding-top:0"><div class="wrap panel">
