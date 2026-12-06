@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796594475">
+<meta name="fi-ver" content="1796594769">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -141,6 +141,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .fxc{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--chipbg);overflow:hidden}
 .fxc button{all:unset;cursor:pointer;padding:5px 4px 5px 11px;font:600 12.5px Montserrat,sans-serif;color:var(--ink)}.fxc button+button{padding:5px 10px 5px 6px;color:var(--mut);font-size:15px;line-height:1}
 .fxc button+button:hover{color:var(--pink2)}.fxc[aria-current=true]{border-color:var(--pink);background:rgba(255,45,149,.16)}.fxc button:focus-visible{outline:2px solid var(--pink2);outline-offset:-2px}
+.mdfxm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 13px Montserrat,sans-serif}.fxc .fxfix{font-size:11px;margin-left:4px;opacity:.8}
 .mdfxadd select{width:100%}
 .mdbg{margin:12px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .mdck{display:flex!important;gap:8px;align-items:flex-start;margin-top:10px!important;font:500 12.5px Montserrat,sans-serif!important;color:var(--mut)}
@@ -349,8 +350,10 @@ body.dropping .dropov{display:grid}
         <div class="mdfx" id="mdFxW"><div class="mdfxh"><b>🎬 Animações deste arquivo</b><span id="mdFxN"></span></div>
           <div class="mdfxl" id="mdFxL"></div>
           <div class="mdfxadd"><select id="mdFxAdd" aria-label="Adicionar animação a este arquivo"></select></div>
-          <div class="row hide" id="mdFxCtl" style="margin-top:10px"><div><label for="mdFxA">Intensidade de <span id="mdFxNm"></span> <span class="val" id="mdFxAV"></span></label><input type="range" id="mdFxA" min="0.2" max="2.5" step="0.1" value="1"></div>
-            <div><label for="mdFxS">Velocidade <span class="val" id="mdFxSV"></span></label><input type="range" id="mdFxS" min="0.2" max="3" step="0.1" value="1"></div></div></div>
+          <div class="hide" id="mdFxCtl" style="margin-top:10px"><div class="mdfxm"><span><b id="mdFxNm"></b>:</span><span class="seg"><button id="mdFxM0" type="button" aria-pressed="true">Animada</button><button id="mdFxM1" type="button" aria-pressed="false">Fixa (parada)</button></span></div>
+            <div class="row" style="margin-top:8px"><div><label for="mdFxA">Intensidade <span class="val" id="mdFxAV"></span></label><input type="range" id="mdFxA" min="0.1" max="2.5" step="0.1" value="1"></div>
+            <div id="mdFxSW"><label for="mdFxS">Velocidade <span class="val" id="mdFxSV"></span></label><input type="range" id="mdFxS" min="0.2" max="3" step="0.1" value="1"></div>
+            <div id="mdFxPW" class="hide"><label for="mdFxP" title="Qual momento da animação fica congelado">Pose <span class="val" id="mdFxPV"></span></label><input type="range" id="mdFxP" min="0" max="3" step="0.05" value="1"></div></div></div></div>
         <div id="mdBgW" class="mdbg hide"><div class="lyact" style="margin-top:0"><button class="chip go2" id="mdBg" type="button">✨ Remover fundo</button><button class="chip hide" id="mdBgOrig" type="button">↺ Voltar ao original</button></div>
           <div id="mdBgT" class="hide" style="margin-top:10px"><label for="mdBgS">Força da remoção <span class="val" id="mdBgSV"></span></label><input type="range" id="mdBgS" min="5" max="120" step="1" value="42">
           <label class="mdck"><input type="checkbox" id="mdBgIn" checked> Apagar também o xadrez/fundo que ficou preso por dentro (ex.: o meio de um círculo)</label></div>
@@ -961,10 +964,20 @@ async function mkMedia(id,blob){const t=blob.type||"";let m=null;
   m.blob=blob;MEL[id]=m;return m}
 const mSrc=(e,t)=>{if(e.k!=="a")return e.el;const q=((t%e.d)+e.d)%e.d;let lo=0,hi=e.ts.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(e.ts[md]<=q)lo=md;else hi=md-1}return e.fr[lo]};
 // ---------- animações do texto aplicadas em imagens, GIFs e vídeos: o arquivo inteiro vira uma "letra" só
-const mFx=m=>{if(!Array.isArray(m.fl)||!m.fl.length)return null;const L=fxL(m.fl.slice(0,6),m.fmp);return L.length?merge(L):null};
+// "fixa": a animação congela num momento (pose) e só a intensidade importa
+const FIXT={pixel:.45,foco:.35,pop:.2,queda:.3,impacto:.06,redemoinho:.3,deslizar:.2,ima:.3,ziper:.2,revelar:.25,desenhar:.7,maquina:2,embaralha:.1,blocos:.6,chao:.8,sangue:2.2,liquido:1.2};
+const fixT=id=>FIXT[id]??1;
+function sclFix(f,a,tf){const key=f.id+"#"+a+"#"+tf;if(SW[key])return SW[key];const g={...f,id:key},oa=o=>({...o,amt:o.amt*a});
+  if(f.ch)g.ch=(k,n,t,aa,o)=>f.ch(k,n,tf,aa*a,oa(o));if(f.wh)g.wh=(t,aa)=>f.wh(tf,aa*a);
+  if(f.under)g.under=(c,G,sz,t,o,W,H)=>f.under(c,G,sz,tf,oa(o),W,H);if(f.over)g.over=(c,G,sz,t,o,W,H)=>f.over(c,G,sz,tf,oa(o),W,H);
+  if(f.post)g.post={P:f.post.P||f.post,a:a*(f.post.a||1),s:1,fix:tf};if(f.posts)g.posts=f.posts.map(P=>({P:P.P||P,a,s:1,fix:tf}));
+  for(const q of ["drip","liquid","cursor","echo"])if(f[q])g[q+"T"]=tf;return SW[key]=g}
+const mFx=m=>{if(!Array.isArray(m.fl)||!m.fl.length)return null;const L=m.fl.slice(0,6).map(id=>{const f=FX.find(f=>f.id===id);if(!f||id==="nenhuma")return null;const q=(m.fmp&&m.fmp[id])||[1,1],fx=m.ffx&&m.ffx[id];
+    return fx!=null?sclFix(f,+q[0]||1,+fx):(+q[0]||1)===1&&(+q[1]||1)===1?f:scl(f,+q[0]||1,+q[1]||1)}).filter(Boolean);return L.length?merge(L):null};
+const seeded=(fn,seed)=>{const R=Math.random;let a=seed>>>0||1;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=R}};
 const avgCol=e=>{if(e.avg)return e.avg;try{const c=document.createElement("canvas");c.width=c.height=8;const x=c.getContext("2d");x.drawImage(e.k==="a"?e.fr[0]:e.el,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>100){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
   if(!n)return"#ff2d95";const v=[r,g,b].map(q=>Math.round(q/n));if(e.k!=="v")e.avg=`rgb(${v})`;return`rgb(${v})`}catch(_){return"#ff2d95"}};
-function drawMediaFx(ctx,W,H,m,e,src,cx,cy,w,h0,fx,t){const sc=W/1920,S=Math.max(6,Math.min(h0,w*1.6)*.8),o={amt:1,fill:"#ffffff",stroke:"#000000",size:S/sc,ox:0,oy:0,spd:1,fm:"s",sm:"n",sw:0},n0=Math.max(1,Math.min(14,Math.round(w/Math.max(1,h0)*2.5)));
+function drawMediaFx(ctx,W,H,m,e,src,cx,cy,w,h0,fx,t){const t0=t,sc=W/1920,S=Math.max(6,Math.min(h0,w*1.6)*.8),o={amt:1,fill:"#ffffff",stroke:"#000000",size:S/sc,ox:0,oy:0,spd:1,fm:"s",sm:"n",sw:0},n0=Math.max(1,Math.min(14,Math.round(w/Math.max(1,h0)*2.5)));
   const G=[];for(let i=0;i<n0;i++)G.push({cx:cx-w/2+w*(i+.5)/n0,cy,cw:w/n0,k:i});const bot=cy+h0*.42;
   const one=(x,ex)=>{const wh=fx.wh?fx.wh(t,o.amt)||{}:{},c=fx.ch?fx.ch(0,1,t,o.amt,o)||{}:{},al=(c.a??1)*(wh.al??1)*(ex.al??1)*m.o;
     if(fx.under&&!ex.flat)fx.under(x,G,S,t,o,W,H);
@@ -979,19 +992,19 @@ function drawMediaFx(ctx,W,H,m,e,src,cx,cy,w,h0,fx,t){const sc=W/1920,S=Math.max
         tx.globalCompositeOperation="source-over";tx.clearRect(0,0,tw,th);try{tx.drawImage(src,0,0,tw,th)}catch(_){}tx.globalCompositeOperation="source-atop";tx.globalAlpha=.55;tx.fillStyle=c.col;tx.fillRect(0,0,tw,th);tx.globalAlpha=1;tx.globalCompositeOperation="source-over";im=tb}
       try{x.drawImage(im,-w/2,-h0/2,w,h0)}catch(_){}x.restore()}
     if(ex.flat)return;if(fx.over)fx.over(x,G,S,t,o,W,H);
-    if(fx.cursor&&Math.floor(t*2.5)%2===0&&t<1.2){x.fillStyle="#ffffff";x.fillRect(cx+w/2+S*.06,cy-h0*.42,S*.07,h0*.84)}
-    if(fx.drip)for(const q of G)for(let d=0;d<2;d++){const k=q.k,r=h(k*5.3+d*17);if(r>.55*o.amt+.1)continue;const x1=q.cx+q.cw*(h(k*9+d)-.5)*.8,del=h(k*2+d*3)*1.2,len=S*(.35+1.1*h(k+d*7))*o.amt*(1-(1-cl((t-del)/2.4))**2);if(len<=0)continue;
+    if(fx.cursor&&Math.floor((fx.cursorT??t)*2.5)%2===0&&(fx.cursorT??t)<1.2){x.fillStyle="#ffffff";x.fillRect(cx+w/2+S*.06,cy-h0*.42,S*.07,h0*.84)}
+    if(fx.drip)for(const q of G)for(let d=0;d<2;d++){const t=fx.dripT??t0,k=q.k,r=h(k*5.3+d*17);if(r>.55*o.amt+.1)continue;const x1=q.cx+q.cw*(h(k*9+d)-.5)*.8,del=h(k*2+d*3)*1.2,len=S*(.35+1.1*h(k+d*7))*o.amt*(1-(1-cl((t-del)/2.4))**2);if(len<=0)continue;
       const ww=S*(.05+.04*h(k*4+d)),gr=x.createLinearGradient(0,bot,0,bot+len);gr.addColorStop(0,"#b00018");gr.addColorStop(1,"#6e0010");x.fillStyle=gr;x.beginPath();x.moveTo(x1-ww/2,bot);x.lineTo(x1+ww/2,bot);x.lineTo(x1+ww*.4,bot+len);x.arc(x1,bot+len,ww*.75,0,Math.PI);x.closePath();x.fill()}
-    if(fx.liquid){const fc=avgCol(e);for(const q of G)for(let d=0;d<2;d++){const k=q.k;if(h(k*4.7+d*13)>.5*o.amt+.15)continue;const x1=q.cx+q.cw*(h(k*8+d)-.5)*.8,P=2.4+1.4*h(k*3+d),c0=t-h(k*2+d*5)*1.5;if(c0<0)continue;const f=(c0%P)/P,Lm=S*(.3+.7*h(k+d*9))*o.amt,ww=S*(.06+.05*h(k*6+d));
+    if(fx.liquid){const fc=avgCol(e),t=fx.liquidT??t0;for(const q of G)for(let d=0;d<2;d++){const k=q.k;if(h(k*4.7+d*13)>.5*o.amt+.15)continue;const x1=q.cx+q.cw*(h(k*8+d)-.5)*.8,P=2.4+1.4*h(k*3+d),c0=t-h(k*2+d*5)*1.5;if(c0<0)continue;const f=(c0%P)/P,Lm=S*(.3+.7*h(k+d*9))*o.amt,ww=S*(.06+.05*h(k*6+d));
       let len,dy=-1;if(f<.62)len=Lm*(1-(1-f/.62)**2);else{const qq=(f-.62)/.38;len=Lm*(1-.75*Math.min(1,qq*3));dy=bot+Lm+(qq*P)**2*S*3}
       x.fillStyle=fc;x.beginPath();x.moveTo(x1-ww*.55,bot);x.quadraticCurveTo(x1-ww*.35,bot+len*.6,x1-ww*.42,bot+len);x.arc(x1,bot+len,ww*.8,Math.PI,0,true);x.quadraticCurveTo(x1+ww*.35,bot+len*.6,x1+ww*.55,bot);x.closePath();x.fill();
       if(dy>0&&dy<H){x.globalAlpha=cl(1-(dy-bot-Lm)/(S*3));x.beginPath();x.ellipse(x1,dy,ww*.65,ww*.85,0,0,Math.PI*2);x.fill();x.globalAlpha=1}}}};
-  const base=x=>{if(fx.echo)for(let i=3;i>=1;i--){const q=((t*.9+i/3)%1);one(x,{s:1+q*.45*o.amt,al:(1-q)*.5,flat:1})}one(x,{})};
+  const base=x=>{const te=fx.echoT??t;if(fx.echo)for(let i=3;i>=1;i--){const q=((te*.9+i/3)%1);one(x,{s:1+q*.45*o.amt,al:(1-q)*.5,flat:1})}one(x,{})};
   const posts=fx.posts||(fx.post?[fx.post]:[]);if(!posts.length){base(ctx);return}
   const K=W+"x"+H,oL=LAY[K],oD={...DT};LAY[K]={cy,bw:w,size:S,nl:1,ay:cy,top:cy,lh:S*1.15,iw:w};DT.H=H;DT.ay=cy;
   try{let b=buf("mb"+W,W,H);{const x=b.getContext("2d");x.clearRect(0,0,W,H);base(x)}
     for(let i=0;i<posts.length;i++){const last=i===posts.length-1;let tg=ctx;if(!last){tg=buf("mpc"+(i%2)+W,W,H).getContext("2d");tg.clearRect(0,0,W,H)}
-      const pp=posts[i];if(pp&&pp.P)postFx(tg,b,W,H,t*pp.s,{...o,amt:o.amt*pp.a},sc,pp.P);else postFx(tg,b,W,H,t,o,sc,pp);if(!last)b=tg.canvas}}
+      const pp=posts[i];if(pp&&pp.P){if(pp.fix!=null)seeded(()=>postFx(tg,b,W,H,pp.fix,{...o,amt:o.amt*pp.a},sc,pp.P),1234+i);else postFx(tg,b,W,H,t*pp.s,{...o,amt:o.amt*pp.a},sc,pp.P)}else postFx(tg,b,W,H,t,o,sc,pp);if(!last)b=tg.canvas}}
   finally{if(oL)LAY[K]=oL;else delete LAY[K];Object.assign(DT,oD)}}
 function drawMedia(ctx,W,H,front,isPv,t,T){if(isPv&&!front)MB.length=st.M.length;
   for(let i=0;i<st.M.length;i++){const m=st.M[i];if(!!m.f!==front)continue;const e=MEL[m.id];if(!e||!e.w||!e.h)continue;
@@ -1039,7 +1052,7 @@ function merge(L){if(L.length===1)return L[0];const key=L.map(f=>f.id).join("+")
   const m={id:key,n:L.map(f=>f.n).join(" + "),d:""};
   if(chs.length)m.ch=(k,n,t,a,o)=>{const r={};for(const f of chs)comb(r,f.ch(k,n,t,a,o)||{});return r};
   if(whs.length)m.wh=(t,a)=>{const r={};for(const f of whs){const w=f.wh(t,a)||{};for(const q of ["x","y","r","py"])if(w[q]!=null)r[q]=(r[q]||0)+w[q];for(const q of ["s","al"])if(w[q]!=null)r[q]=(r[q]??1)*w[q];if(w.glow!=null&&w.glow>(r.glow||0)){r.glow=w.glow;r.gc=w.gc}}return r};
-  for(const q of ["drip","liquid","cursor","echo","mask"])if(L.some(f=>f[q]))m[q]=true;
+  for(const q of ["drip","liquid","cursor","echo","mask"])if(L.some(f=>f[q])){m[q]=true;const F=L.find(f=>f[q]);if(F[q+"T"]!=null)m[q+"T"]=F[q+"T"]}
   if(gl.length){m.glow=Math.max(...gl.map(f=>f.glow));m.gc=(gl.find(f=>f.gc)||{}).gc}
   if(un.length)m.under=(...A)=>un.forEach(f=>f.under(...A));if(ov.length)m.over=(...A)=>ov.forEach(f=>f.over(...A));
   const ps=L.filter(f=>f.post).map(f=>f.post);if(ps.length)m.posts=ps;
@@ -1558,10 +1571,14 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  let fxSel=null;const FXN=id=>(FX.find(f=>f.id===id)||{}).n||id;
  $("mdFxAdd").innerHTML='<option value="">+ Adicionar animação…</option>'+FX.filter(f=>f.id!=="nenhuma").map(f=>`<option value="${f.id}">${f.n}</option>`).join("");
  function fxUI(m){const L=$("mdFxL");L.innerHTML="";const fl=Array.isArray(m.fl)?m.fl:[];if(!fl.includes(fxSel))fxSel=fl[fl.length-1]||null;
-   for(const id of fl){const c=document.createElement("span");c.className="fxc";c.setAttribute("aria-current",id===fxSel);const a=document.createElement("button");a.type="button";a.textContent=FXN(id);a.title="Ajustar intensidade e velocidade";a.onclick=()=>{fxSel=id;fxUI(m)};
-     const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Tirar "+FXN(id));x.onclick=()=>{m.fl=fl.filter(q=>q!==id);if(m.fmp)delete m.fmp[id];if(!m.fl.length){delete m.fl;delete m.fmp}fxUI(m);save()};c.append(a,x);L.append(c)}
+   for(const id of fl){const c=document.createElement("span");c.className="fxc";c.setAttribute("aria-current",id===fxSel);const a=document.createElement("button");a.type="button";a.textContent=FXN(id);if(m.ffx&&m.ffx[id]!=null){const z=document.createElement("span");z.className="fxfix";z.textContent="📌";z.title="Fixa (parada)";a.append(z)}a.title="Ajustar esta animação";a.onclick=()=>{fxSel=id;fxUI(m)};
+     const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Tirar "+FXN(id));x.onclick=()=>{m.fl=fl.filter(q=>q!==id);if(m.fmp)delete m.fmp[id];if(m.ffx){delete m.ffx[id];if(!Object.keys(m.ffx).length)delete m.ffx}if(!m.fl.length){delete m.fl;delete m.fmp}fxUI(m);save()};c.append(a,x);L.append(c)}
    $("mdFxN").textContent=fl.length?fl.length+" de 6":"nenhuma";$("mdFxAdd").disabled=fl.length>=6;$("mdFxAdd").options[0].textContent=fl.length>=6?"Máximo de 6 animações":fl.length?"+ Juntar outra animação…":"+ Adicionar animação…";
-   $("mdFxCtl").classList.toggle("hide",!fxSel);if(fxSel){const q=(m.fmp&&m.fmp[fxSel])||[1,1];$("mdFxNm").textContent=FXN(fxSel);$("mdFxA").value=q[0];$("mdFxS").value=q[1];$("mdFxAV").textContent=(+q[0]).toFixed(1)+"×";$("mdFxSV").textContent=(+q[1]).toFixed(1)+"×"}}
+   $("mdFxCtl").classList.toggle("hide",!fxSel);if(fxSel){const q=(m.fmp&&m.fmp[fxSel])||[1,1],fz=m.ffx&&m.ffx[fxSel]!=null;$("mdFxNm").textContent=FXN(fxSel);$("mdFxA").value=q[0];$("mdFxS").value=q[1];$("mdFxAV").textContent=(+q[0]).toFixed(1)+"×";$("mdFxSV").textContent=(+q[1]).toFixed(1)+"×";
+     $("mdFxM0").setAttribute("aria-pressed",!fz);$("mdFxM1").setAttribute("aria-pressed",fz);$("mdFxSW").classList.toggle("hide",fz);$("mdFxPW").classList.toggle("hide",!fz);if(fz){$("mdFxP").value=m.ffx[fxSel];$("mdFxPV").textContent=(+m.ffx[fxSel]).toFixed(2)+" s"}}}
+ const setFix=on=>{const m=st.M[st.ms];if(!m||!fxSel)return;const was=!!(m.ffx&&m.ffx[fxSel]!=null);if(was===on)return;if(on){m.ffx=m.ffx||{};m.ffx[fxSel]=fixT(fxSel)}else{delete m.ffx[fxSel];if(!Object.keys(m.ffx).length)delete m.ffx}fxUI(m);save()};
+ $("mdFxM0").onclick=()=>setFix(false);$("mdFxM1").onclick=()=>setFix(true);
+ $("mdFxP").addEventListener("input",()=>{const m=st.M[st.ms];if(!m||!fxSel||!m.ffx)return;m.ffx[fxSel]=+$("mdFxP").value;$("mdFxPV").textContent=(+$("mdFxP").value).toFixed(2)+" s";save()});
  $("mdFxAdd").addEventListener("change",()=>{const m=st.M[st.ms],id=$("mdFxAdd").value;$("mdFxAdd").value="";if(!m||!id)return;const fl=Array.isArray(m.fl)?m.fl:[];if(!fl.includes(id)&&fl.length<6)m.fl=[...fl,id];fxSel=id;restart();fxUI(m);save()});
  for(const [k,j] of [["mdFxA",0],["mdFxS",1]])$(k).addEventListener("input",()=>{const m=st.M[st.ms];if(!m||!fxSel)return;m.fmp=m.fmp||{};const q=m.fmp[fxSel]||[1,1];q[j]=+$(k).value;m.fmp[fxSel]=q;$(k+"V").textContent=(+$(k).value).toFixed(1)+"×";save()});
  $("mdUp").onclick=()=>{const i=st.ms;if(i>=0&&i<st.M.length-1){[st.M[i+1],st.M[i]]=[st.M[i],st.M[i+1]];st.ms=i+1;ui();save()}};
