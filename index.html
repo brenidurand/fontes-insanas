@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796585940">
+<meta name="fi-ver" content="1796586469">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -130,6 +130,12 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .edbar label{margin:0}.edbar select{flex:1;width:auto}.edbar .chip{min-height:40px;padding:6px 16px}
 .pip{position:fixed;z-index:60;width:320px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--pink);background:#111;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none}
 .pip.drag{cursor:grabbing}
+.pipbg{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.18);opacity:0;transition:opacity .2s}
+.pip:hover .pipbg,.pipbg:focus-within{opacity:1}
+.pipbg button{all:unset;cursor:pointer;padding:4px 9px;font:600 11px Montserrat,sans-serif;color:#ddd}
+.pipbg button[aria-pressed=true]{background:var(--pink);color:#fff}
+.pipbg button:focus-visible{outline:2px solid var(--pink2);outline-offset:-2px}
+@media(hover:none){.pipbg{opacity:1}}
 .pipr.pipr2{left:auto;top:auto;right:0;bottom:0;transform:rotate(180deg)}
 .pip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pipx{all:unset;position:absolute;top:4px;right:4px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:700 18px/1 Montserrat,sans-serif;cursor:pointer;opacity:0;transition:opacity .2s}
@@ -162,7 +168,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 </head>
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe um dos cantos rosa para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span><span id="pipR2" class="pipr pipr2" title="Puxe para mudar o tamanho" aria-hidden="true"></span></div>
+<div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe um dos cantos rosa para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span><span id="pipR2" class="pipr pipr2" title="Puxe para mudar o tamanho" aria-hidden="true"></span><div class="pipbg" role="group" aria-label="Fundo da miniatura"><button data-bg="x" aria-pressed="true" title="Fundo xadrez">Xadrez</button><button data-bg="k" aria-pressed="false" title="Fundo preto">Preto</button><button data-bg="w" aria-pressed="false" title="Fundo branco">Branco</button></div></div>
 <div class="topbar" id="topbar" aria-hidden="true"><div class="tbin"><span class="tbname">Fontes Insanas</span><button class="chip theme" id="themeBtn2" aria-label="Alternar modo claro e escuro" tabindex="-1"></button></div></div>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
@@ -200,6 +206,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
       </div>
       <div class="cbox"><div class="chead"><b>Cores da transição</b></div>
         <div class="tcrow"><input type="color" id="tc1" value="#ff2d95" aria-label="Cor 1 da transição"><input type="color" id="tc2" value="#111111" aria-label="Cor 2 da transição"><input type="color" id="tc3" value="#ffffff" aria-label="Cor 3 da transição"></div>
+        <p class="sub">Combina com o seu texto <span style="font-weight:400">(teoria das cores, a partir das cores do texto e do contorno)</span></p><div class="chips" id="tcRec"></div>
         <p class="sub">Paletas prontas</p><div class="chips" id="tcPre"></div></div>
       <p class="now" id="trDesc" style="margin:12px 0"></p>
       <div class="fx" id="trg"></div>
@@ -663,9 +670,48 @@ const TR=[
    x.fillStyle=rgba(C[2],.55);x.beginPath();x.moveTo(-L,y0);x.quadraticCurveTo(0,y0-th*.12,L,y0);x.quadraticCurveTo(0,y0+th*.12,-L,y0);x.fill();x.restore()}x.restore()}},
  {id:"sangue",n:"Sangue",d:"sangue escorre do topo, cobre a tela e desce embora.",f:(x,W,H,p,C)=>{const n=22,cw=W/n,off=E3((p-.5)/.45)*H*1.45,gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,C[0]);gr.addColorStop(1,mix(C[0],"#000000",.45));x.fillStyle=gr;
    for(let i=0;i<n;i++){const s=h(i*4.1)*.1,len=H*1.3*(.82+.3*h(i*2.7))*E3((p-s)/.38);if(len<=0)continue;const X=i*cw;x.fillRect(X-.5,off-2,cw+1,len);x.beginPath();x.arc(X+cw/2,off+len,cw*.62,0,Math.PI*2);x.fill()}}},
- {id:"nevoa",n:"Névoa",d:"uma névoa densa toma a tela e se dissipa. Mistério.",f:(x,W,H,p,C)=>{const c=Math.sin(cl(p)*Math.PI);if(c<=.001)return;for(let i=0;i<18;i++){const cx=(h(i*3.3)*1.4-.2)*W+(p-.5)*W*(h(i)-.5),cy=h(i*7.1)*H,r=W*(.18+.2*h(i*5.5))*(.6+.8*c),g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rgba(C[2],.75*c));g.addColorStop(1,rgba(C[2],0));x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r)}x.fillStyle=rgba(C[2],c**4);x.fillRect(0,0,W,H)}}
+ {id:"nevoa",n:"Névoa",d:"uma névoa densa toma a tela e se dissipa. Mistério.",f:(x,W,H,p,C)=>{const c=Math.sin(cl(p)*Math.PI);if(c<=.001)return;for(let i=0;i<18;i++){const cx=(h(i*3.3)*1.4-.2)*W+(p-.5)*W*(h(i)-.5),cy=h(i*7.1)*H,r=W*(.18+.2*h(i*5.5))*(.6+.8*c),g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rgba(C[2],.75*c));g.addColorStop(1,rgba(C[2],0));x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r)}x.fillStyle=rgba(C[2],c**4);x.fillRect(0,0,W,H)}},
+ {id:"mar",n:"Onda do mar",d:"uma onda de água com espuma atravessa a tela e leva tudo embora.",f:(x,W,H,p,C)=>{const w0=W*.18,sp=W+2*w0;[[C[1],0,.12],[C[0],.08,.04]].forEach(([c,si,so],j)=>{const[a,b]=AB(p,si,so);if(a<=b)return;const xf=W+w0-a*sp,xb=W+w0-b*sp+w0*.5,
+   ed=(X,y,ph)=>X+Math.sin(y/H*Math.PI*2.2+p*9+ph)*w0*.3+Math.cos(y/H*7-p*14+ph)*w0*.1,g=x.createLinearGradient(xf,0,xf+W*.7,0);g.addColorStop(0,mix(c,"#ffffff",.25));g.addColorStop(1,c);x.fillStyle=g;x.beginPath();
+   for(let k=0;k<=36;k++){const y=k/36*H;x.lineTo(ed(xf,y,j),y)}for(let k=36;k>=0;k--){const y=k/36*H;x.lineTo(ed(xb,y,j+2),y)}x.fill();
+   if(j){x.strokeStyle=C[2];x.lineWidth=W*.012;x.lineJoin="round";for(const [X,ph,on] of [[xf,j,a<1],[xb,j+2,b>0]]){if(!on)continue;x.beginPath();for(let k=0;k<=36;k++){const y=k/36*H;x.lineTo(ed(X,y,ph),y)}x.stroke();x.fillStyle=C[2];
+     for(let k=0;k<26;k++){const y=h(k*3.1)*H,r=W*(.004+.01*h(k*7.7)),dx=(h(k*5.3)-.2)*w0*.6*(X===xf?1:-1);x.globalAlpha=.85;x.beginPath();x.arc(ed(X,y,ph)+dx,y,r,0,7);x.fill()}x.globalAlpha=1}
+     x.strokeStyle=rgba(C[2],.25);x.lineWidth=W*.004;for(let k=1;k<6;k++){const y=k/6*H+Math.sin(p*8+k)*H*.02;x.beginPath();x.moveTo(Math.max(0,xf+w0*.6),y);x.lineTo(Math.min(W,xb-w0*.6),y+Math.sin(k)*H*.01);x.stroke()}}})}},
+ {id:"splat",n:"Splat de tinta",d:"respingos de tinta brilhante estilo guerra de tinta explodem e cobrem a tela.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H);
+   for(let i=0;i<8;i++){const[a,b]=AB(p,h(i*2.3)*.14,h(i*6.1)*.14,.3),v=E3(a)*(1-b);if(v<=0)continue;const cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.9)*H:H/2,R=(i?D*(.12+.16*h(i*1.9)):D*.66)*v,col=i%2?C[1]:C[0];
+     x.fillStyle=col;x.beginPath();for(let k=0;k<=40;k++){const an=k/40*Math.PI*2,r=R*(1+.12*Math.sin(an*6+i)+.08*Math.sin(an*13+i*3));x.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.fill();
+     const n=9+Math.floor(h(i*4.4)*5);for(let k=0;k<n;k++){const an=h(i*17+k*3.3)*Math.PI*2,L=R*(1.25+.7*h(i+k*1.7)),w=R*(.07+.08*h(k*2.2+i));x.beginPath();x.moveTo(cx+Math.cos(an+.35)*R*.8,cy+Math.sin(an+.35)*R*.8);x.quadraticCurveTo(cx+Math.cos(an)*L*.8,cy+Math.sin(an)*L*.8,cx+Math.cos(an)*L,cy+Math.sin(an)*L);x.quadraticCurveTo(cx+Math.cos(an)*L*.8,cy+Math.sin(an)*L*.8,cx+Math.cos(an-.35)*R*.8,cy+Math.sin(an-.35)*R*.8);x.fill();
+       x.beginPath();x.arc(cx+Math.cos(an)*L,cy+Math.sin(an)*L,w*1.4,0,7);x.fill();if(h(k*9+i)<.6){x.beginPath();x.arc(cx+Math.cos(an+.15)*L*1.25,cy+Math.sin(an+.15)*L*1.25,w*.9,0,7);x.fill()}}
+     x.fillStyle=rgba(C[2],.28);x.beginPath();x.ellipse(cx-R*.3,cy-R*.35,R*.32,R*.14,-.6,0,7);x.fill();x.beginPath();x.arc(cx-R*.55,cy-R*.12,R*.06,0,7);x.fill()}}},
+ {id:"portal",n:"Portal",d:"braços em espiral giram e fecham a tela como um portal.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H)*.6,N=6,[a,b]=AB(p,0,0,.42),v=a-b;if(v<=0)return;const w=Math.PI*2/N*v*1.02;
+   for(let i=0;i<N;i++){const th=i*Math.PI*2/N+p*5;x.fillStyle=i%2?C[1]:C[0];x.beginPath();x.moveTo(W/2,H/2);for(let k=0;k<=24;k++){const r=k/24*D,an=th+r/D*2.6-w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}for(let k=24;k>=0;k--){const r=k/24*D,an=th+r/D*2.6+w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}x.fill()}
+   x.fillStyle=C[2];x.globalAlpha=v;x.beginPath();x.arc(W/2,H/2,D*.03*(1+v),0,7);x.fill()}},
+ {id:"choque",n:"Choque",d:"duas metades batem com um raio no meio e se separam.",f:(x,W,H,p,C)=>{const[a,b]=AB(p,0,0,.4),d=H*.62*(1-a+b),am=H*.08,n=12,sm=X=>X;
+   const seam=[];for(let k=0;k<=n;k++)seam.push([k/n*W,H/2+(k%2?-1:1)*am*(.5+h(k*3.3))]);
+   x.fillStyle=C[0];x.beginPath();x.moveTo(0,-2);for(const [X,Y] of seam)x.lineTo(X,Y-d);x.lineTo(W,-2);x.fill();
+   x.fillStyle=C[1];x.beginPath();x.moveTo(0,H+2);for(const [X,Y] of seam)x.lineTo(X,Y+d);x.lineTo(W,H+2);x.fill();
+   const gl=cl(1-d/(H*.15));if(gl>0){x.save();x.strokeStyle=C[2];x.shadowColor=C[2];x.shadowBlur=W*.02;x.lineWidth=W*.006*(.5+gl);x.globalAlpha=gl;x.beginPath();for(const [X,Y] of seam)x.lineTo(X,Y);x.stroke();x.restore()}}},
+ {id:"hexagonos",n:"Colmeia",d:"hexágonos de colmeia se espalham a partir do centro.",f:(x,W,H,p,C)=>{const r=W/14,dx=r*Math.sqrt(3),dy=r*1.5,M=Math.hypot(W,H)/2;
+   for(let j=-1;j<=H/dy+1;j++)for(let i=-1;i<=W/dx+1;i++){const cx=i*dx+(j%2?dx/2:0),cy=j*dy,s=Math.hypot(cx-W/2,cy-H/2)/M*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const R=r*1.05*v;
+     x.fillStyle=C[((i+j)%3+3)%3];x.beginPath();for(let k=0;k<6;k++){const an=Math.PI/6+k*Math.PI/3;x.lineTo(cx+Math.cos(an)*R,cy+Math.sin(an)*R)}x.fill()}}},
+ {id:"coracoes",n:"Corações",d:"corações crescem em ondas até cobrir a tela.",f:(x,W,H,p,C)=>{const g=W/8,rs=Math.ceil(H/g)+1;for(let i=-1;i<=8;i++)for(let j=-1;j<=rs;j++){const s=(i+j+2)/(10+rs)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const z=g*2.3*v,cx=i*g+g/2,cy=j*g+g*.75;
+   x.fillStyle=(i+j)%2?C[1]:C[0];x.beginPath();x.moveTo(cx,cy+z*.35);x.bezierCurveTo(cx-z*.9,cy-z*.2,cx-z*.45,cy-z*.85,cx,cy-z*.4);x.bezierCurveTo(cx+z*.45,cy-z*.85,cx+z*.9,cy-z*.2,cx,cy+z*.35);x.fill()}}},
+ {id:"filme",n:"Rolo de filme",d:"três tiras de filme de cinema passam e cobrem a tela.",f:(x,W,H,p,C)=>{const hh=H/3;for(let i=0;i<3;i++){const s=i*.07,[a,b]=AB(p,s,s);if(a<=b)continue;const L=i!==1,x0=L?b*W:W-a*W,x1=L?a*W:W-b*W,y=i*hh;
+   x.fillStyle=C[1];x.fillRect(x0,y-1,x1-x0,hh+2);x.save();x.beginPath();x.rect(x0,y,x1-x0,hh);x.clip();const fw=hh*1.25,ox=(L?x1:x0)%fw;
+   for(let X=ox-fw;X<W+fw;X+=fw){x.fillStyle=C[0];x.fillRect(X+fw*.08,y+hh*.2,fw*.84,hh*.6);x.fillStyle=C[2];for(let k=0;k<4;k++){x.fillRect(X+k*fw/4+fw*.06,y+hh*.05,fw*.12,hh*.08);x.fillRect(X+k*fw/4+fw*.06,y+hh*.87,fw*.12,hh*.08)}}x.restore()}}},
+ {id:"vidro",n:"Vidro quebrado",d:"cacos de vidro se montam na tela e depois estilhaçam caindo.",f:(x,W,H,p,C)=>{const nx=8,ny=5,V=[];for(let i=0;i<=nx;i++){V[i]=[];for(let j=0;j<=ny;j++){const jx=i&&i<nx?(h(i*7.1+j*3.3)-.5)*W/nx*.7:0,jy=j&&j<ny?(h(i*2.9+j*8.7)-.5)*H/ny*.7:0;V[i][j]=[i*W/nx+jx,j*H/ny+jy]}}
+   x.lineJoin="round";for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(const T of [[V[i][j],V[i+1][j],V[i+1][j+1]],[V[i][j],V[i+1][j+1],V[i][j+1]]]){const q=i*31+j*7+(T[1]===V[i+1][j]?0:13),ti=h(q)*.33,to=.5+h(q*1.7)*.25,v=E3((p-ti)/.12),f=cl((p-to)/.22);if(v<=0||f>=1)continue;
+     const cx=(T[0][0]+T[1][0]+T[2][0])/3,cy=(T[0][1]+T[1][1]+T[2][1])/3;x.save();x.translate(cx+(h(q*3)-.5)*W*.2*f,cy+f*f*H*1.6);x.rotate((h(q*5)-.5)*4*f);x.scale(v,v);
+     const col=mix(C[0],C[2],h(q*2.2)*.3);x.fillStyle=col;x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();for(const [X,Y] of T)x.lineTo(X-cx,Y-cy);x.closePath();x.fill();x.stroke();x.strokeStyle=rgba(C[2],.55);x.lineWidth=Math.max(1,W*.0015);x.stroke();x.restore()}}},
+ {id:"tunel",n:"Túnel",d:"anéis coloridos saem do centro como um túnel de zoom.",f:(x,W,H,p,C)=>{const R=Math.hypot(W,H)/2*1.02;for(let k=0;k<6;k++){const[a,b]=AB(p,k*.025,(5-k)*.025,.34);if(a<=b)continue;x.fillStyle=C[k%3];x.beginPath();x.arc(W/2,H/2,R*a,0,7);if(b>0){x.moveTo(W/2+R*b,H/2);x.arc(W/2,H/2,R*b,0,7)}x.fill("evenodd")}}}
 ];
-const TP=[["Breni",["#ff2d95","#111111","#ffffff"]],["Logo",["#4b4b9b","#dde01c","#c4bae0"]],["Terror",["#8a0010","#0b0b0b","#e8e8e8"]],["Neon",["#26e0ff","#b967ff","#ff2d95"]],["Fogo",["#ff3d00","#ffd23f","#1a0a00"]],["Gelo",["#7fd8ff","#0b3d91","#ffffff"]],["Tóxico",["#7dff6b","#0b0b0b","#d4ff00"]],["Pastel",["#ffafcc","#a2d2ff","#fdffb6"]],["Preto e branco",["#111111","#ffffff","#777777"]]];
+const TP=[["Breni",["#ff2d95","#111111","#ffffff"]],["Logo",["#4b4b9b","#dde01c","#c4bae0"]],["Terror",["#8a0010","#0b0b0b","#e8e8e8"]],["Neon",["#26e0ff","#b967ff","#ff2d95"]],["Fogo",["#ff3d00","#ffd23f","#1a0a00"]],["Gelo",["#7fd8ff","#0b3d91","#ffffff"]],["Tóxico",["#7dff6b","#0b0b0b","#d4ff00"]],["Pastel",["#ffafcc","#a2d2ff","#fdffb6"]],["Preto e branco",["#111111","#ffffff","#777777"]],
+ ["Dead by Daylight",["#b30000","#141414","#f2e6c9"]],["Hospital",["#9fd8c8","#2b3a3a","#f4f4f0"]],["Halloween",["#ff7a00","#1a0d26","#a64dff"]],["Pôr do sol",["#ff2d95","#ff9a3c","#2a0845"]],["Oceano",["#00c6ff","#0047ff","#e0fbff"]],
+ ["Floresta",["#2f9e44","#0b2f1a","#c6ff3e"]],["Uva",["#8e2de2","#4a00e0","#fa71cd"]],["Ouro",["#d4a017","#1c1406","#fff1a8"]],["Vampiro",["#ff1744","#2b0010","#ffd6de"]],["Galáxia",["#6a00ff","#0a0028","#ff00c8"]],
+ ["Menta",["#00f5d4","#073b4c","#f1fffb"]],["Cereja",["#ff0844","#ffb199","#3d0010"]],["Lava",["#ff4e00","#ec008c","#200000"]],["Vaporwave",["#ff71ce","#01cdfe","#b967ff"]],["Cyberpunk",["#fcee0a","#00f0ff","#ff2d95"]],
+ ["Aurora",["#00ffa3","#03e1ff","#dc1fff"]],["Brasil",["#00b341","#ffdf00","#0033a0"]],["Algodão doce",["#ffafcc","#a2d2ff","#ffffff"]],["Café",["#6f4e37","#2b1d14","#e6ccb2"]],["Militar",["#4b5320","#1e2412","#c2b280"]],
+ ["Retrô",["#ef476f","#ffd166","#118ab2"]],["Natal",["#c1121f","#0b6e4f","#fdf0d5"]],["Gamer RGB",["#ff0040","#00ff88","#3d7bff"]],["Pêssego",["#ffd6a5","#ff6b9d","#fff7ed"]],["Limão",["#fff700","#5cff00","#1b1b1b"]],
+ ["Lilás",["#c4bae0","#4b4b9b","#ffffff"]],["Céu",["#87ceeb","#ffffff","#4682b4"]],["Coral",["#ff6f61","#2e4057","#ffd3b6"]],["Esmeralda",["#00f260","#0575e6","#022c22"]],["Noite",["#0f2027","#2c5364","#e0e0e0"]]];
 if(!TR.some(r=>r.id===st.tr))st.tr="nenhuma";
 const curTr=()=>TR.find(r=>r.id===st.tr&&r.f)||null;
 const TC=()=>[$("tc1").value,$("tc2").value,$("tc3").value];
@@ -725,6 +771,24 @@ trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return
 $("tcPre").innerHTML=TP.map(([nm,c],i)=>`<button class="tcp" data-i="${i}" title="Paleta ${nm}"><i>${c.map(v=>`<b style="background:${v}"></b>`).join("")}</i>&nbsp;${nm}</button>`).join("");
 $("tcPre").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;TP[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
 $("exMode").addEventListener("input",()=>{goLabel();restart()});
+// cores recomendadas para a transição, combinando com as cores do texto (teoria das cores)
+let recKey="";
+const recPal=()=>{const o=opt(),cs=[...(o.fm!=="n"?o.fs:[]),...(o.sm!=="n"&&o.sw>0?o.ss:[])];if(!cs.length)cs.push("#ffffff");
+  const hs=cs.map(c=>[c,...toHsl(c)]),B=hs.find(([,H,S,L])=>S>18&&L>12&&L<92),dark=hs.reduce((a,b)=>b[3]<a[3]?b:a)[0],light=hs.reduce((a,b)=>b[3]>a[3]?b:a)[0];
+  const own=[cs[0],cs.find(c=>c!==cs[0])||(toHsl(cs[0])[2]>50?"#111111":"#ffffff"),cs[2]||(toHsl(cs[0])[2]>50?"#111111":"#ffffff")];
+  const out=[["Cores do seu texto",own]];
+  if(B){const[c0,H,S,L]=B,s=Math.max(S,55),l=Math.min(Math.max(L,35),70),dk=toHex(H,35,8),lt=toHex(H,25,96);
+    out.push(["Complementar",[c0,toHex(H+180,s,l),L>55?dk:lt]],["Análoga",[toHex(H-30,s,l),c0,toHex(H+30,s,l)]],["Triádica",[c0,toHex(H+120,s,l),toHex(H+240,s,l)]],
+      ["Complementar dividida",[c0,toHex(H+150,s,l),toHex(H+210,s,l)]],["Monocromática",[toHex(H,S,Math.max(10,L-30)),c0,toHex(H,S,Math.min(95,L+30))]],["Contraste",[c0,dk,lt]])}
+  else{const d=toHsl(dark)[2]<40?dark:"#111111",li=toHsl(light)[2]>60?light:"#ffffff";
+    out.push(["Neutro do texto",[d,li,"#777777"]],["Neutro + rosa",["#ff2d95",d,li]],["Neutro + ciano",["#26e0ff",d,li]],["Neutro + amarelo",["#ffd23f",d,li]],["Neutro + vermelho",["#e0102a",d,li]],["Neutro + roxo",["#9b5de5",d,li]])}
+  return out};
+const recUpdate=()=>{const R=recPal(),key=JSON.stringify(R);if(key===recKey)return;recKey=key;st.rec=R;
+  $("tcRec").innerHTML=R.map(([nm,c],i)=>`<button class="tcp" data-i="${i}" title="${nm}: ${c.join(", ")}"><i>${c.map(v=>`<b style="background:${v}"></b>`).join("")}</i>&nbsp;${nm}</button>`).join("")};
+$("tcRec").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;st.rec[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
+for(const k of ids)if(/^(fill|stroke)|^sw$/.test(k))$(k).addEventListener("input",recUpdate);
+recUpdate();
+
 for(const k of ["trDur","trWhere"])$(k).addEventListener("input",restart);
 
 const fit=()=>{const d=Math.min(2,devicePixelRatio||1);for(const c of [pv,...tiles.map(t=>t.c),...trTiles.map(t=>t.c)]){const w=Math.round(c.clientWidth*d),hh=Math.round(c.clientHeight*d);if(w&&(c.width!==w||c.height!==hh)){c.width=w;c.height=hh}}};
@@ -844,7 +908,7 @@ $("go").onclick=async()=>{
   sp.addEventListener("click",e=>e.preventDefault());
   sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();edit()}})}
 }
-{const pv0=document.querySelectorAll(".pvbg button");try{st.bg=localStorage.getItem("fi_bg")||"x"}catch(e){st.bg="x"}
+{const pv0=document.querySelectorAll(".pvbg button,.pipbg button");try{st.bg=localStorage.getItem("fi_bg")||"x"}catch(e){st.bg="x"}
  const setBg=b=>{st.bg=b;pv0.forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===b));try{localStorage.setItem("fi_bg",b)}catch(e){}};
  pv0.forEach(x=>x.onclick=()=>setBg(x.dataset.bg));setBg(st.bg);
  const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
@@ -905,7 +969,7 @@ $("edOk").addEventListener("mousedown",e=>e.preventDefault());$("edOk").onclick=
  const show=()=>{const on=away&&!closed;P.classList.toggle("hide",!on);if(on)place()};
  new IntersectionObserver(es=>{for(const e of es){away=!e.isIntersecting;if(!away)closed=false;show()}},{threshold:.12}).observe($("stage"));
  addEventListener("resize",()=>{if(!P.classList.contains("hide"))place()});
- P.addEventListener("pointerdown",e=>{if(e.target.closest(".pipx"))return;const r=P.getBoundingClientRect();d={m:e.target===R?"r":e.target===R2?"r2":"m",sx:e.clientX,sy:e.clientY,x:r.left,y:r.top,w:r.width,h:r.height,mv:false};P.setPointerCapture(e.pointerId);P.classList.add("drag");e.preventDefault()});
+ P.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=P.getBoundingClientRect();d={m:e.target===R?"r":e.target===R2?"r2":"m",sx:e.clientX,sy:e.clientY,x:r.left,y:r.top,w:r.width,h:r.height,mv:false};P.setPointerCapture(e.pointerId);P.classList.add("drag");e.preventDefault()});
  P.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>4)d.mv=true;if(!d.mv)return;
    if(d.m==="m"){ps.x=d.x+dx;ps.y=d.y+dy}else if(d.m==="r2"){ps.w=Math.max(140,Math.min(innerWidth-16,d.w+(dx+dy*16/9)/2));ps.x=d.x;ps.y=d.y}else{const nw=Math.max(140,Math.min(innerWidth-16,d.w-(dx+dy*16/9)/2));ps.w=nw;ps.x=d.x+d.w-nw;ps.y=d.y+d.h-nw*9/16}place()});
  const end=()=>{if(!d)return;P.classList.remove("drag");if(d.mv){const r=P.getBoundingClientRect();ps.x=r.left;ps.y=r.top;ps.w=r.width;keep()}else $("stage").scrollIntoView({behavior:"smooth",block:"center"});d=null};
