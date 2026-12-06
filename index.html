@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796599226">
+<meta name="fi-ver" content="1796599339">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1320,6 +1320,11 @@ const fontReady=async()=>{try{await document.fonts.load(fstr(opt(),80))}catch(e)
 ids.forEach(i=>$(i).addEventListener("input",()=>{if(i==="font")fillWeights();labels();save();if(i==="font"||i==="wt"||i==="ital")fontReady()}));
 $("play").onclick=()=>{st.play=!st.play;$("play").textContent=st.play?"Pausar":"Tocar";if(st.play)st.t0=performance.now()-st.tp*1000};
 $("restart").onclick=()=>{st.t0=performance.now();st.tp=0};
+// espaço = tocar/pausar (menos quando estiver digitando)
+{const typing=t=>t&&(t.isContentEditable||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||(t.tagName==="INPUT"&&!/^(range|button|checkbox|radio|color|file|submit|reset)$/.test(t.type||"")));let ate=false;
+ addEventListener("keydown",e=>{if(e.code!=="Space"&&e.key!==" ")return;if(e.ctrlKey||e.metaKey||e.altKey||typing(e.target)||document.querySelector("dialog[open]"))return;e.preventDefault();e.stopPropagation();ate=true;if(e.repeat)return;
+   if(VIEW&&$("vPlay"))$("vPlay").click();else $("play").click()},true);
+ addEventListener("keyup",e=>{if((e.code==="Space"||e.key===" ")&&ate){ate=false;e.preventDefault();e.stopPropagation()}},true)}
 
 // QuickTime .mov com codec PNG (RGBA, com transparência): um único arquivo que o Premiere importa direto
 function mov(frames,W,H,fps,A){
