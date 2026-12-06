@@ -17,7 +17,9 @@
 :root{color-scheme:dark;--bg:#0d0c0f;--panel:#17161a;--line:#2b2a30;--ink:#eeeceb;--mut:#a3a0a6;--pink:#ff2d95;--pink2:#ff5cb0;--field:#0f0e11;--chipbg:#111013;--box:#121115;--edge:#3a3940;--edge2:#4a4850;--track:#26252a;--tilebg:#141317;--shine:#ffffff}
 :root[data-ui=light]{color-scheme:light;--bg:#f3f2f5;--panel:#ffffff;--line:#e3e1e7;--ink:#17161a;--mut:#5c5862;--pink2:#d6006f;--field:#ffffff;--chipbg:#ffffff;--box:#faf9fb;--edge:#cdc9d2;--edge2:#a19ca8;--track:#e6e4ea;--tilebg:#2a2830;--shine:#ffc4e2}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}
+body{background:transparent}
+html,body{margin:0;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header h1{font:800 clamp(32px,4.6vw,48px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
@@ -92,6 +94,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .sug i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge)}
 .sug:hover i{border-color:var(--ink)}
 .hide{display:none!important}
+.panel{background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 .val.ed{cursor:ew-resize;padding:0 4px;margin-right:-4px;border-radius:5px;touch-action:none;user-select:none}
 .val.ed:hover{background:var(--track);color:var(--pink2)}
 .val.ed:focus-visible{outline:2px solid var(--pink2)}
@@ -115,6 +119,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 </style>
 </head>
 <body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
 <p class="made">Feito por: <a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></p></div>
@@ -488,7 +493,7 @@ function frame(now){
   const W=pv.width,H=pv.height;
   if(W){ground(pctx,W,H);render(pctx,W,H,t,o,cur(),W/1920)}
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
-  const to={...o,text:"BOO!",pos:"c",size:560,sw:Math.min(o.sw,10)};
+  const to={...o,text:"BRENI",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
   for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
     render(x,c.width,c.height,ENTRY.has(tl.f.id)?tt:tt+3,to,tl.f,c.width/1920)}
   requestAnimationFrame(frame)}
@@ -579,6 +584,31 @@ $("go").onclick=async()=>{
  const setTheme=m=>{document.documentElement.dataset.ui=m;$("themeBtn").innerHTML=m==="light"?MOON+"Modo escuro":SUN+"Modo claro";try{localStorage.setItem("fi_ui",m)}catch(e){}};
  let m0="dark";try{m0=localStorage.getItem("fi_ui")||"dark"}catch(e){}setTheme(m0);
  $("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.ui==="light"?"dark":"light")}
+// fundo animado: luas da logo do Breni (contorno preto, brilho lilás, crateras e sombras empilhadas índigo + amarelo)
+{const c=$("bgfx"),x=c.getContext("2d"),IND="#4b4b9b",YEL="#dde01c",LAV="#c4bae0",GRY="#cfcfd4";
+ let W=0,H=0,D=1,M=[],S=[],last=0;
+ const make=()=>{const n=Math.max(5,Math.min(11,Math.round(W*H/(D*D)/150000)));M=Array.from({length:n},(_,i)=>{const r=(16+62*h(i*3.3)**1.6)*D;
+   return{x:h(i*7.7),y:h(i*1.9),r,v:(5+14*h(i*5.2))*D*(1-r/(110*D)),a:(8+26*h(i*2.6))*D,f:.12+.25*h(i*9.4),p:h(i)*6.3,sp:(h(i*4.4)-.5)*.25,
+     cr:Array.from({length:2+Math.floor(h(i*8.8)*3)},(_,j)=>[h(i*11+j)*6.3,.25+.45*h(i*13+j),.1+.14*h(i*17+j)])}})};
+ const size=()=>{D=Math.min(1.5,devicePixelRatio||1);W=Math.round(innerWidth*D);H=Math.round(innerHeight*D);c.width=W;c.height=H;make();S=Array.from({length:34},(_,i)=>({x:h(i*21.3),y:h(i*31.7),r:(2+3*h(i*5.9))*D,f:.8+1.6*h(i*3.1),p:h(i*7.3)*6.3,c:i%3?YEL:LAV}))};
+ const moon=(px,py,r,rot,m)=>{
+   x.fillStyle=YEL;x.beginPath();x.arc(px+r*.2,py+r*.2,r,0,7);x.fill();
+   x.fillStyle=IND;x.beginPath();x.arc(px+r*.1,py+r*.1,r,0,7);x.fill();
+   x.fillStyle="#000";x.beginPath();x.arc(px,py,r,0,7);x.fill();
+   x.fillStyle="#fff";x.beginPath();x.arc(px,py,r*.8,0,7);x.fill();
+   x.save();x.beginPath();x.arc(px,py,r*.8,0,7);x.clip();x.fillStyle=GRY;
+   for(const [an,dd,sz] of m.cr){x.beginPath();x.arc(px+Math.cos(an+rot)*dd*r*.8,py+Math.sin(an+rot)*dd*r*.8,sz*r,0,7);x.fill()}x.restore();
+   x.strokeStyle=LAV;x.lineCap="round";x.lineWidth=r*.09;x.beginPath();x.arc(px,py,r*.6,.15,1.45);x.stroke()};
+ const draw=now=>{const t=now/1000;x.clearRect(0,0,W,H);
+   const lt=document.documentElement.dataset.ui==="light";
+   for(const s2 of S){const tw=.5+.5*Math.sin(t*s2.f+s2.p);x.globalAlpha=(lt?.55:.45)*tw;x.fillStyle=s2.c;const q=s2.r*(0.6+0.6*tw),sx=s2.x*W,sy=s2.y*H;x.beginPath();x.moveTo(sx,sy-q*2.2);x.quadraticCurveTo(sx,sy,sx+q*2.2,sy);x.quadraticCurveTo(sx,sy,sx,sy+q*2.2);x.quadraticCurveTo(sx,sy,sx-q*2.2,sy);x.quadraticCurveTo(sx,sy,sx,sy-q*2.2);x.fill()}
+   x.globalAlpha=lt?.85:.7;
+   for(const m of M){const span=H+m.r*3,py=((m.y*span-t*m.v)%span+span)%span-m.r*1.5,px=m.x*W+Math.sin(t*m.f+m.p)*m.a;moon(px,py,m.r,t*m.sp,m)}
+   x.globalAlpha=1};
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const loop=now=>{if(now-last>40){last=now;draw(now)}requestAnimationFrame(loop)};
+ size();addEventListener("resize",size);if(reduce)draw(0);else requestAnimationFrame(loop);
+ const mo=new MutationObserver(()=>{if(reduce)draw(0)});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-ui"]})}
 labels();sel(st.fx);fit();fontReady();requestAnimationFrame(frame);
 }
 </script>
