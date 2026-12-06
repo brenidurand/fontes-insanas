@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796596162">
+<meta name="fi-ver" content="1796596613">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -153,6 +153,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .md.drg b.gr{cursor:grabbing}.mdlist.sorting .md{transition:transform .12s}
 .mdhint{font:500 12px Montserrat,sans-serif;color:var(--mut);margin:10px 0 0}
 .md span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.md i{font:500 11px Montserrat,sans-serif;color:var(--mut);font-style:normal}
+#sdList .md canvas{background:#1b1020;width:96px}
 .md[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}.md:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
 .szrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:12px}
 .lockb{all:unset;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;margin-bottom:2px;border-radius:10px;border:1px solid var(--line);background:var(--chipbg);color:var(--mut)}
@@ -313,7 +314,7 @@ body.dropping .dropov{display:grid}
     <p class="now" id="desc" style="flex-basis:100%"></p>
   </div>
   <div class="panel gap">
-    <div class="tabs" role="tablist" aria-label="Animações e transições"><button role="tab" id="tab-fx" aria-selected="true" aria-controls="paneFx">Animações</button><button role="tab" id="tab-tr" aria-selected="false" aria-controls="paneTr">Transições</button><button role="tab" id="tab-dw" aria-selected="false" aria-controls="paneDw">Deformar</button><button role="tab" id="tab-md" aria-selected="false" aria-controls="paneMd">Imagens e vídeos</button></div>
+    <div class="tabs" role="tablist" aria-label="Animações e transições"><button role="tab" id="tab-fx" aria-selected="true" aria-controls="paneFx">Animações</button><button role="tab" id="tab-tr" aria-selected="false" aria-controls="paneTr">Transições</button><button role="tab" id="tab-dw" aria-selected="false" aria-controls="paneDw">Deformar</button><button role="tab" id="tab-md" aria-selected="false" aria-controls="paneMd">Imagens e vídeos</button><button role="tab" id="tab-sd" aria-selected="false" aria-controls="paneSd">Sons</button></div>
     <div id="paneFx" role="tabpanel" aria-labelledby="tab-fx">
     <div class="fxhead"><div class="mixw"><span class="mixl">Mesclar animações</span><span class="seg"><button id="mix-0" aria-pressed="true">Desligado</button><button id="mix-1" aria-pressed="false">Ligado</button></span></div></div>
     <p class="mixinfo hide" id="mixInfo" role="status"></p>
@@ -387,6 +388,22 @@ body.dropping .dropov{display:grid}
       </div>
       <p class="lymsg hide" id="mdMsg" role="status"></p>
     </div>
+    <div id="paneSd" class="hide" role="tabpanel" aria-labelledby="tab-sd">
+      <p class="mixinfo">Coloque músicas e efeitos sonoros (MP3, WAV, OGG, M4A…), separados das imagens e vídeos. Eles tocam na prévia e vão juntos no <b>.mov</b> e no <b>.mp4</b> exportados (o GIF não tem som).</p>
+      <label class="drop" id="sdDrop" tabindex="0" role="button" aria-label="Adicionar som: clique para escolher ou arraste arquivos de áudio aqui"><input type="file" id="sdFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple hidden>+ Adicionar som<span>clique para escolher, ou arraste/cole arquivos de áudio (em qualquer lugar da página)</span></label>
+      <div class="mdlist" id="sdList"></div>
+      <div id="sdCtl" class="hide">
+        <div class="row"><div><label for="sdVol">Volume <span class="val" id="sdVolV"></span></label><input type="range" id="sdVol" min="0" max="200" step="1" value="100"></div>
+          <div><label for="sdAt">Começa em <span class="val" id="sdAtV"></span></label><input type="range" id="sdAt" min="0" max="20" step="0.05" value="0"></div></div>
+        <div class="row"><div><label for="sdCut">Pular o começo do som <span class="val" id="sdCutV"></span></label><input type="range" id="sdCut" min="0" max="10" step="0.05" value="0"></div>
+          <div><label>Repetir até o fim</label><span class="seg"><button id="sdLoop0" type="button" aria-pressed="true">Não</button><button id="sdLoop1" type="button" aria-pressed="false">Sim</button></span></div></div>
+        <div class="row"><div><label for="sdFi">Aparecer aos poucos <span class="val" id="sdFiV"></span></label><input type="range" id="sdFi" min="0" max="5" step="0.1" value="0"></div>
+          <div><label for="sdFo">Sumir aos poucos <span class="val" id="sdFoV"></span></label><input type="range" id="sdFo" min="0" max="5" step="0.1" value="0"></div></div>
+        <div class="lyact"><button class="chip" id="sdMute" type="button" aria-pressed="false">🔇 Silenciar</button><button class="chip" id="sdFitDur" type="button">⏱ Ajustar a duração ao som</button><button class="chip" id="sdDel" type="button">Excluir</button></div>
+        <p class="sub" style="margin:6px 0 0;font-weight:500">O som toca junto com a prévia (Pausar também pausa o som). A <b>duração</b> do vídeo fica nas configurações de exportação.</p>
+      </div>
+      <p class="lymsg hide" id="sdMsg" role="status"></p>
+    </div>
   </div>
 </section>
 
@@ -431,7 +448,7 @@ body.dropping .dropov{display:grid}
       <div id="exBgW" class="hide row" style="margin-top:12px"><div><label for="exBg" id="exBgL">Fundo</label><select id="exBg" style="width:100%"><option value="t" id="exBgT">Transparente</option><option value="#00b140">Verde (chroma key)</option><option value="#000000">Preto</option><option value="#ffffff">Branco</option></select></div><div id="gifWW"><label for="gifW">Tamanho do GIF</label><select id="gifW" style="width:100%"><option value="480">Pequeno (480 px)</option><option value="640" selected>Médio (640 px)</option><option value="960">Grande (960 px)</option></select></div></div>
     <p class="now" id="fmtInfo" style="margin:10px 0 0"></p>
     <div class="row row3">
-      <div><label for="dur">Duração <span class="val" id="durV"></span></label><input type="range" id="dur" min="1" max="20" step="0.5" value="3"></div>
+      <div><label for="dur">Duração <span class="val" id="durV"></span></label><input type="range" id="dur" min="1" max="60" step="0.5" value="3"></div>
       <div><label for="fps">Quadros/s</label><select id="fps"><option>30</option><option>60</option><option>24</option></select></div>
       <div><label for="res">Resolução</label><select id="res"><option value="1920">1080p</option><option value="1280">720p</option><option value="2560">1440p</option></select></div>
     </div>
@@ -665,7 +682,7 @@ if(saved.font&&FONTS.some(f=>f[0]===saved.font))$("font").value=saved.font;
 ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
 fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
-st.tr=saved.tr||"nenhuma";st.tab=["tr","dw","md"].includes(saved.tab)?saved.tab:"fx";st.M=Array.isArray(saved.media)?saved.media.filter(m=>m&&m.id):[];st.ms=-1;st.mix=!!saved.mix;st.mp=saved.mp&&typeof saved.mp==="object"?saved.mp:{};st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,6):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
+st.tr=saved.tr||"nenhuma";st.tab=["tr","dw","md","sd"].includes(saved.tab)?saved.tab:"fx";st.M=Array.isArray(saved.media)?saved.media.filter(m=>m&&m.id):[];st.S=Array.isArray(saved.sounds)?saved.sounds.filter(a=>a&&a.id):[];st.ss=-1;st.ms=-1;st.mix=!!saved.mix;st.mp=saved.mp&&typeof saved.mp==="object"?saved.mp:{};st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,6):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
 st.L=Array.isArray(saved.layers)&&saved.layers.length>1?saved.layers.map(q=>({mp:q.mp||{},v:q.v||{},fx:q.fx||"nenhuma",list:Array.isArray(q.list)?q.list:[],mix:!!q.mix})):[{v:{},fx:"nenhuma",list:[],mix:false}];st.act=Math.min(st.L.length-1,Math.max(0,saved.act|0));
 const snap=()=>({v:Object.fromEntries(LIDS.map(i=>[i,$(i).value])),fx:st.fx,list:[...st.list],mix:st.mix,mp:JSON.parse(JSON.stringify(st.mp))});
 // histórico para desfazer/refazer: guarda o estado inteiro um instante depois de cada mudança
@@ -702,7 +719,7 @@ $("frSwap").onclick=()=>setFrame({w:st.frame.h,h:st.frame.w,k:"cus"});
 addEventListener("pointerdown",()=>{HI.flush();HI.hold=true},true);
 {const up=()=>{if(!HI.hold)return;HI.hold=false;setTimeout(()=>HI.flush(),0)};addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);addEventListener("blur",up)}
 addEventListener("keydown",e=>{if(!e.ctrlKey&&!e.metaKey&&e.key&&e.key.length>1&&!["Shift","Alt","Control","Meta"].includes(e.key))HI.flush()},true);
-const save=()=>{try{const s={frame:st.frame,fx:st.fx,mix:st.mix,list:st.list,mp:st.mp,tr:st.tr,tab:st.tab,media:st.M.map(m=>({...m}))};if(st.L.length>1){st.L[st.act]=snap();s.layers=st.L.map(q=>({v:q.v,fx:q.fx,list:q.list,mix:q.mix,mp:q.mp||{}}));s.act=st.act}ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s));HI.note(s);st.coopNote&&st.coopNote()}catch(e){}};
+const save=()=>{try{const s={frame:st.frame,fx:st.fx,mix:st.mix,list:st.list,mp:st.mp,tr:st.tr,tab:st.tab,media:st.M.map(m=>({...m})),sounds:(st.S||[]).map(a=>({...a}))};if(st.L.length>1){st.L[st.act]=snap();s.layers=st.L.map(q=>({v:q.v,fx:q.fx,list:q.list,mix:q.mix,mp:q.mp||{}}));s.act=st.act}ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s));HI.note(s);st.coopNote&&st.coopNote()}catch(e){}};
 const wpOpt=v=>{const cv=v("dCurve").split(",").map(Number).map(v=>isFinite(v)?v:0);while(cv.length<5)cv.push(0);const w={arc:+v("dArc"),bulge:+v("dBulge"),persp:+v("dPersp"),wave:+v("dWave"),skew:+v("dSkew"),rot:+v("dRot"),sw:+v("dSW")/100,sh:+v("dSH")/100,follow:v("dFollow")!=="0",cv:cv.slice(0,5)};
   return(w.arc||w.bulge||w.persp||w.wave||w.skew||w.rot||w.sw!==1||w.sh!==1||w.cv.some(v=>v))?w:null};
 const opt=g=>{const v=g?(id=>g[id]??DEF[id]):(id=>$(id).value),f=fobj(v("font"));return{text:v("txt")||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:v("wt"),it:v("ital")==="1",pos:v("pos"),size:+v("size"),fill:v("fill"),stroke:v("stroke"),fm:v("fillMode"),fs:Array.from({length:+v("fillN")},(_,i)=>v(i?"fill"+(i+1):"fill")),fa:+v("fillAng"),sm:v("strokeMode"),ss:Array.from({length:+v("strokeN")},(_,i)=>v(i?"stroke"+(i+1):"stroke")),sa:+v("strokeAng"),sw:+v("sw"),ls:+v("ls")/100,amt:+v("amt"),spd:+v("spd"),shadow:v("shadow")==="1",sh:{t:v("shType"),c:v("shCol"),op:+v("shOp")/100,bl:+v("shBlur"),d:+v("shDir")*Math.PI/180,ds:+v("shDist")},wp:wpOpt(v),ox:+v("offX")/100,oy:+v("offY")/100}};
@@ -1139,8 +1156,8 @@ fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return
   if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 
 // ---------- abas e transições
-const setTab=tb=>{st.tab=tb;for(const [b,p,k] of [["tab-fx","paneFx","fx"],["tab-tr","paneTr","tr"],["tab-dw","paneDw","dw"],["tab-md","paneMd","md"]]){$(b).setAttribute("aria-selected",tb===k);$(p).classList.toggle("hide",tb!==k)}$("whl").classList.toggle("hide",tb!=="dw");WH.forEach(e=>e.classList.toggle("hide",tb!=="dw"));requestAnimationFrame(fit);save()};
-$("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");$("tab-dw").onclick=()=>setTab("dw");$("tab-md").onclick=()=>setTab("md");
+const setTab=tb=>{st.tab=tb;for(const [b,p,k] of [["tab-fx","paneFx","fx"],["tab-tr","paneTr","tr"],["tab-dw","paneDw","dw"],["tab-md","paneMd","md"],["tab-sd","paneSd","sd"]]){$(b).setAttribute("aria-selected",tb===k);$(p).classList.toggle("hide",tb!==k)}$("whl").classList.toggle("hide",tb!=="dw");WH.forEach(e=>e.classList.toggle("hide",tb!=="dw"));requestAnimationFrame(fit);save()};
+$("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");$("tab-dw").onclick=()=>setTab("dw");$("tab-md").onclick=()=>setTab("md");$("tab-sd").onclick=()=>setTab("sd");
 // ---------- deformar
 const DWP=[["Arco para cima",{dArc:55}],["Arco para baixo",{dArc:-55}],["Arco suave",{dArc:28}],["Ponte",{dArc:-30,dFollow:"0"}],["Inflado",{dBulge:70}],["Apertado",{dBulge:-55}],["Perspectiva",{dPersp:65}],["Perspectiva ao contrário",{dPersp:-65}],["Bandeira",{dWave:70}],["Onda dupla",{dCurve:"0,1.1,0,-1.1,0",dFollow:"1"}],["Subindo",{dCurve:"1.2,.6,0,-.6,-1.2",dArc:0}],["Itálico forte",{dSkew:-22}],["Torto",{dRot:-8,dSkew:-10}],["Esticado",{dSH:160,dSW:85}],["Achatado",{dSH:60,dSW:120}]];
 const DWZ={dArc:0,dBulge:0,dPersp:0,dWave:0,dSkew:0,dRot:0,dSW:100,dSH:100,dFollow:"1",dCurve:"0,0,0,0,0"};
@@ -1211,7 +1228,7 @@ const ENTRY=new Set(["impacto","pop","queda","pixel","sangue","maquina","redemoi
 function frame(now){
   const o=opt(),dur=+$("dur").value,mode=st.edit||st.trOff?"texto":$("exMode").value;
   if(st.play)st.tp=(now-st.t0)/1000;
-  const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));
+  const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));st.sndTick&&st.sndTick(T,st.play&&!document.hidden&&mode!=="trans");
   const W=pv.width,H=pv.height;
   if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),SCF(W,H),mode);syncEd(o);whPos();st.mdSel&&st.mdSel();st.txSel&&st.txSel()}
   st.pipDraw&&st.pipDraw();
@@ -1315,11 +1332,26 @@ function mp4(ch,W,H,fps,avcC,A){
   const moov=box("moov",mvhd,box("trak",tkhd,box("mdia",mdhd,hdlr,box("minf",vmhd,dinf,box("stbl",stsd,stts,stss,stsc,stsz,stco)))),...atrak);
   return new Blob([...ftyp,...mdat,...moov],{type:"video/mp4"})}
 // som dos vídeos colocados no projeto: mistura tudo em PCM 48 kHz
-async function audioMix(dur){const rate=48000,act=st.M.filter(m=>m.snd&&MEL[m.id]&&MEL[m.id].k==="v");if(!act.length)return null;
+// ---------- SONS: arquivos de áudio separados (tocam na prévia e vão no .mov/.mp4)
+const SEL={};
+async function mkSound(id,blob){const ab=await new OfflineAudioContext(2,1,48000).decodeAudioData(await blob.arrayBuffer());const el=new Audio();el.preload="auto";el.src=URL.createObjectURL(blob);const e={blob,ab,d:ab.duration,el,g:null};SEL[id]=e;return e}
+let ACX=null;const acx=()=>{if(!ACX){try{ACX=new AudioContext()}catch(e){}}if(ACX&&ACX.state==="suspended")ACX.resume().catch(()=>{});return ACX};
+addEventListener("pointerdown",()=>{if(ACX&&ACX.state==="suspended")ACX.resume().catch(()=>{})},true);
+const gainOf=e=>{if(e.g)return e.g;const c=acx();if(!c)return null;try{const s=c.createMediaElementSource(e.el),g=c.createGain();s.connect(g).connect(c.destination);e.g=g}catch(_){}return e.g};
+function sPos(a,e,T,dur){const at=+a.at||0,cut=Math.min(+a.cut||0,Math.max(0,e.d-.05)),local=T-at;if(local<0)return null;const L=Math.max(.05,e.d-cut),end=a.loop?dur-at:Math.min(L,dur-at);if(local>=end)return null;return{p:cut+(a.loop?local%L:local),local,end}}
+function sGain(a,local,end){let g=a.mute?0:(a.vol??1);if(a.fi>0)g*=Math.min(1,local/a.fi);if(a.fo>0)g*=Math.max(0,Math.min(1,(end-local)/a.fo));return Math.max(0,g)}
+st.sndTick=(T,playing)=>{if(!st.S)return;const dur=+$("dur").value,act=navigator.userActivation?navigator.userActivation.hasBeenActive:true,used=new Set();
+  for(const a of st.S){const e=SEL[a.id];if(!e||used.has(a.id))continue;used.add(a.id);const q=playing&&act?sPos(a,e,T,dur):null;
+    if(!q){if(!e.el.paused)e.el.pause();continue}const g=gainOf(e),v=sGain(a,q.local,q.end);if(g){g.gain.value=v;e.el.volume=1}else e.el.volume=Math.min(1,v);
+    if(e.el.paused||Math.abs(e.el.currentTime-q.p)>.3){try{e.el.currentTime=q.p}catch(_){}e.el.play().catch(()=>{})}}
+  for(const id in SEL)if(!used.has(id)&&!SEL[id].el.paused)SEL[id].el.pause()};
+async function audioMix(dur){const rate=48000,act=st.M.filter(m=>m.snd&&MEL[m.id]&&MEL[m.id].k==="v"),sn=(st.S||[]).filter(a=>!a.mute&&SEL[a.id]&&SEL[a.id].ab);if(!act.length&&!sn.length)return null;
   const n=Math.max(1,Math.round(dur*rate)),L=new Float32Array(n),R=new Float32Array(n);let any=false;
   for(const m of act){const e=MEL[m.id];if(e.ab===undefined){try{const oc=new OfflineAudioContext(2,1,rate);e.ab=await oc.decodeAudioData(await e.blob.arrayBuffer())}catch(err){e.ab=null}}
     const ab=e.ab;if(!ab)continue;any=true;const a=ab.getChannelData(0),b=ab.numberOfChannels>1?ab.getChannelData(1):a,len=Math.max(1,Math.min(ab.length,Math.round(e.d*rate))),v=m.vol??1;
     for(let i=0;i<n;i++){const j=i%len;L[i]+=a[j]*v;R[i]+=b[j]*v}}
+  const D=+$("dur").value;for(const a of sn){const e=SEL[a.id],ab=e.ab,sr=ab.sampleRate,c0=ab.getChannelData(0),c1=ab.numberOfChannels>1?ab.getChannelData(1):c0;any=true;
+    for(let i=0;i<n;i++){const q=sPos(a,e,i/rate,D);if(!q)continue;const j=Math.min(ab.length-1,Math.floor(q.p*sr)),g=sGain(a,q.local,q.end);L[i]+=c0[j]*g;R[i]+=c1[j]*g}}
   if(!any)return null;for(let i=0;i<n;i++){L[i]=Math.max(-1,Math.min(1,L[i]));R[i]=Math.max(-1,Math.min(1,R[i]))}return{L,R,rate,n}}
 async function encAudio(A){if(!window.AudioEncoder)return null;
   for(const codec of ["mp4a.40.2","opus"]){const cfg={codec,sampleRate:A.rate,numberOfChannels:2,bitrate:192000};try{if(!(await AudioEncoder.isConfigSupported(cfg)).supported)continue}catch(e){continue}
@@ -1580,7 +1612,7 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
     const L0=st.L;st.L=[st.L[st.act]];st.act=0;
     for(const i of ids)if(i!=="wt"&&i!=="ital")$(i).dispatchEvent(new Event("input"));
     st.L=L0;st.act=Math.min(L0.length-1,s.act|0);
-    st.fx=s.fx||"nenhuma";st.list=[...(s.list||[])];st.mix=!!s.mix;st.mp=JSON.parse(JSON.stringify(s.mp||{}));st.tr=s.tr||"nenhuma";setFrame(s.frame||{w:1920,h:1080,k:"yt"},true);st.M=(s.media||[]).map(m=>({...m}));if(st.ms>=st.M.length)st.ms=st.M.length-1;st.mdUI&&st.mdUI();
+    st.fx=s.fx||"nenhuma";st.list=[...(s.list||[])];st.mix=!!s.mix;st.mp=JSON.parse(JSON.stringify(s.mp||{}));st.tr=s.tr||"nenhuma";setFrame(s.frame||{w:1920,h:1080,k:"yt"},true);st.M=(s.media||[]).map(m=>({...m}));st.S=(s.sounds||[]).map(a=>({...a}));if(st.ss>=st.S.length)st.ss=st.S.length-1;st.sdUI&&setTimeout(st.sdUI,0);st.sdEnsure&&setTimeout(st.sdEnsure,0);if(st.ms>=st.M.length)st.ms=st.M.length-1;st.mdUI&&st.mdUI();
     refreshSel();refreshTr();goLabel();st.lyDraw&&st.lyDraw();edKey="";restart();fontReady();save()}finally{HI.mute=0}HI.cur=j;HI.ui()};
  st.applyState=apply;
  const undo=()=>{save();HI.flush();
@@ -1707,7 +1739,7 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  $("mdBgOrig").onclick=async()=>{const m=st.M[st.ms];if(!m||!m.og)return;if(!MEL[m.og]){const b=await IDB.get(m.og);if(b)await mkMedia(m.og,b)}m.id=m.og;delete m.og;delete m.bgt;delete m.bgi;ui();save();msg("Imagem original de volta.")};
  st.mdDelete=()=>$("mdDel").onclick();
  $("mdDel").onclick=()=>{if(st.ms<0)return;st.M.splice(st.ms,1);st.ms=Math.min(st.ms,st.M.length-1);ui();save();msg("Excluído. Use Desfazer se quiser de volta.")};
- const add=async files=>{const fs=[...files].filter(f=>/^(image|video)\//.test(f.type));if(!fs.length){msg("Esse arquivo não é imagem, GIF nem vídeo.");return}setTab("md");
+ const add=async files=>{const au=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(f.name||""));if(au.length&&st.sdAdd)st.sdAdd(au);const fs=[...files].filter(f=>/^(image|video)\//.test(f.type)&&!au.includes(f));if(!fs.length){if(!au.length)msg("Esse arquivo não é imagem, GIF, vídeo nem som.");return}setTab("md");
    for(const f of fs){const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);msg(`Carregando ${f.name}…`);
      try{const e=await mkMedia(id,f);try{await IDB.put(id,f)}catch(_){}st.coopBlob&&st.coopBlob(id);
        const n=st.M.length,m={id,n:f.name,x:n?((n%3)-1)*.18:0,y:n?.12*((n%2)?1:-1):0,s:.5,r:0,o:1,f:false,ax:1,ay:1,fh:false,fv:false,snd:false,vol:1};st.M.push(m);st.ms=st.M.length-1;ui();save();
@@ -1724,7 +1756,7 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  addEventListener("dragleave",e=>{if(!isF(e))return;if(--dc<=0){dc=0;document.body.classList.remove("dropping")}});
  addEventListener("drop",e=>{if(!isF(e))return;e.preventDefault();dc=0;document.body.classList.remove("dropping");add(e.dataTransfer.files)});
  // ao abrir: recarrega os arquivos guardados e apaga os que não são mais usados
- (async()=>{try{const keep=new Set(st.M.map(m=>m.id));try{for(const q of (JSON.parse(localStorage.getItem("fi_proj")||"{}").list||[]))if(q&&q.s)for(const m of (JSON.parse(q.s).media||[])){keep.add(m.id);if(m.og)keep.add(m.og)}}catch(e){}for(const m of st.M)if(m.og)keep.add(m.og);for(const m of st.M){const b=await IDB.get(m.id);if(b)await mkMedia(m.id,b);ui()}
+ (async()=>{try{const keep=new Set(st.M.map(m=>m.id));try{for(const q of (JSON.parse(localStorage.getItem("fi_proj")||"{}").list||[]))if(q&&q.s)for(const m of (JSON.parse(q.s).media||[])){keep.add(m.id);if(m.og)keep.add(m.og)}}catch(e){}for(const m of st.M)if(m.og)keep.add(m.og);for(const a of st.S||[])keep.add(a.id);try{for(const q of (JSON.parse(localStorage.getItem("fi_proj")||"{}").list||[]))if(q&&q.s)for(const a of (JSON.parse(q.s).sounds||[]))keep.add(a.id)}catch(e){}try{const so=JSON.parse(localStorage.getItem("fi_proj_solo")||"null");if(so)for(const q of so.list||[])if(q&&q.s){const z=JSON.parse(q.s);for(const m of z.media||[])keep.add(m.id);for(const a of z.sounds||[])keep.add(a.id)}}catch(e){}for(const m of st.M){const b=await IDB.get(m.id);if(b)await mkMedia(m.id,b);ui()}
    st.M=st.M.filter(m=>MEL[m.id]);ui();for(const k of await IDB.keys())if(!keep.has(k))IDB.del(k)}catch(e){st.M=st.M.filter(m=>MEL[m.id]);ui()}})();
  ui()}
 addEventListener("pointerdown",e=>{if(!e.target.closest("#stagew,#paneMd,#lyw,#paneDw"))st.pick=null},true);
@@ -1733,6 +1765,29 @@ st.deselect=()=>{st.pick=null;if(st.ms>=0){st.ms=-1;st.mdUI&&st.mdUI()}if(docume
 addEventListener("pointerdown",e=>{if(e.button!==0)return;const t=e.target;if(!(t instanceof Element)||t.closest("#stagew,button,input,select,textarea,label,a,summary,option,[role=option],[role=listbox],.pick,.msel,.md,.fxc,.tile,.seg,dialog,.coopbar,.pip,.edbar,kbd"))return;st.deselect()});
 addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;const t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable||(t.tagName==="INPUT"&&!["range","color","checkbox","radio","button"].includes(t.type))))return;
   const p=st.pick;if(!p)return;e.preventDefault();if(p.t==="m"){if(st.M[st.ms])st.mdDelete();st.pick=st.M[st.ms]?{t:"m"}:null}else if(p.t==="t"){st.delLayer();st.pick=null}});
+{const msg=t=>{const m=$("sdMsg");m.textContent=t;m.classList.remove("hide");clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.add("hide"),4500)};
+ const fmt=v=>(+v).toFixed(v<10?2:1).replace(".",",")+" s";
+ const wave=(c,e)=>{const x=c.getContext("2d");c.width=128;c.height=36;x.clearRect(0,0,128,36);if(!e)return;const d=e.ab.getChannelData(0),st2=Math.max(1,Math.floor(d.length/128));x.fillStyle="#ff2d95";
+   for(let i=0;i<128;i++){let mx=0;for(let j=i*st2;j<Math.min(d.length,(i+1)*st2);j+=8)mx=Math.max(mx,Math.abs(d[j]));const hh=Math.max(1,mx*34);x.fillRect(i,18-hh/2,1,hh)}};
+ const ui=()=>{const L=$("sdList");L.innerHTML="";st.S.forEach((a,i)=>{const e=SEL[a.id],b=document.createElement("button");b.type="button";b.className="md";b.setAttribute("aria-pressed",i===st.ss);b.innerHTML="<canvas></canvas><span></span><i></i>";
+     b.querySelector("span").textContent=(a.mute?"🔇 ":"🔊 ")+(a.n||"som");b.querySelector("i").textContent=e?fmt(e.d):"carregando…";wave(b.querySelector("canvas"),e);b.onclick=()=>{st.ss=i;ui()};L.append(b)});
+   const a=st.S[st.ss],e=a&&SEL[a.id];$("sdCtl").classList.toggle("hide",!a);if(!a)return;const D=+$("dur").value;
+   $("sdVol").value=Math.round((a.vol??1)*100);$("sdVolV").textContent=$("sdVol").value+"%";$("sdAt").max=Math.max(.5,D-.1);$("sdAt").value=a.at||0;$("sdAtV").textContent=fmt(a.at||0);
+   $("sdCut").max=e?Math.max(.05,e.d-.1).toFixed(2):10;$("sdCut").value=a.cut||0;$("sdCutV").textContent=fmt(a.cut||0);$("sdFi").value=a.fi||0;$("sdFiV").textContent=fmt(a.fi||0);$("sdFo").value=a.fo||0;$("sdFoV").textContent=fmt(a.fo||0);
+   $("sdLoop0").setAttribute("aria-pressed",!a.loop);$("sdLoop1").setAttribute("aria-pressed",!!a.loop);$("sdMute").setAttribute("aria-pressed",!!a.mute);$("sdMute").textContent=a.mute?"🔊 Tirar do silêncio":"🔇 Silenciar"};
+ st.sdUI=ui;$("dur").addEventListener("input",()=>{if(st.tab==="sd")ui()});
+ st.sdEnsure=async()=>{for(const a of st.S)if(!SEL[a.id]){try{const b=await IDB.get(a.id);if(b){await mkSound(a.id,b);ui()}else st.needMedia&&st.needMedia(a.id)}catch(e){}}};
+ const ch=(k,f,lab)=>$(k).addEventListener("input",()=>{const a=st.S[st.ss];if(!a)return;f(a,+$(k).value);$(k+"V").textContent=lab($(k).value);save()});
+ ch("sdVol",(a,v)=>a.vol=v/100,v=>v+"%");ch("sdAt",(a,v)=>a.at=v,fmt);ch("sdCut",(a,v)=>a.cut=v,fmt);ch("sdFi",(a,v)=>a.fi=v,fmt);ch("sdFo",(a,v)=>a.fo=v,fmt);
+ const tg=(k,f)=>$(k).onclick=()=>{const a=st.S[st.ss];if(!a)return;f(a);ui();save()};tg("sdLoop0",a=>a.loop=false);tg("sdLoop1",a=>a.loop=true);tg("sdMute",a=>a.mute=!a.mute);
+ $("sdDel").onclick=()=>{if(st.ss<0)return;st.S.splice(st.ss,1);st.ss=Math.min(st.ss,st.S.length-1);ui();save();msg("Som excluído. Use Desfazer se quiser de volta.")};
+ $("sdFitDur").onclick=()=>{const a=st.S[st.ss],e=a&&SEL[a.id];if(!e)return;const want=Math.min(60,Math.max(1,Math.ceil(((+a.at||0)+e.d-(+a.cut||0))*2)/2));$("dur").value=want;$("dur").dispatchEvent(new Event("input",{bubbles:true}));ui();msg(`Duração do vídeo ajustada para ${fmt(want)}.`+(want>=60?" (o máximo é 60 s)":""))};
+ const add=async files=>{setTab("sd");for(const f of files){const id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);msg(`Carregando ${f.name||"som"}…`);
+     try{const e=await mkSound(id,f);try{await IDB.put(id,f)}catch(_){}st.coopBlob&&st.coopBlob(id);st.S.push({id,n:f.name||"som",vol:1,at:0,cut:0,loop:false,fi:0,fo:0,mute:false});st.ss=st.S.length-1;ui();save();
+       const D=+$("dur").value;msg(`${f.name||"Som"} adicionado (${fmt(e.d)}).`+(e.d>D+.05?` O vídeo dura ${fmt(D)}: use “Ajustar a duração ao som” para caber tudo.`:""))}catch(err){msg(`Não deu para abrir ${f.name||"esse arquivo"}. Tente MP3, WAV, OGG ou M4A.`)}}};
+ st.sdAdd=add;$("sdFile").addEventListener("change",e=>{add([...e.target.files]);e.target.value=""});
+ $("sdDrop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("sdFile").click()}});
+ (async()=>{for(const a of st.S){try{const b=await IDB.get(a.id);if(b)await mkSound(a.id,b)}catch(e){}}ui()})();ui()}
 // ---------- girar com o mouse (fora dos cantos) e caixa de transformação do texto: mover, aumentar, esticar e girar como nas imagens
 function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.target.closest("u");if(!u||!box.contains(u))return;const o=start();if(!o)return;e.preventDefault();e.stopPropagation();u.setPointerCapture(e.pointerId);
   const a0=Math.atan2(e.clientY-o.cy,e.clientX-o.cx);const mv=ev=>{let r=o.r0+(Math.atan2(ev.clientY-o.cy,ev.clientX-o.cx)-a0)*180/Math.PI;r=((r+180)%360+360)%360-180;
@@ -1774,7 +1829,7 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    try{const it={"text/plain":new Blob([txt],{type:"text/plain"})};if(pay.k==="m"){const png=await pngOf(pay.m);if(png)it["image/png"]=png}await navigator.clipboard.write([new ClipboardItem(it)])}catch(err){try{await navigator.clipboard.writeText(txt)}catch(_){}}
    toast(pay.k==="m"?`Copiado: ${pay.m.n||"arquivo"}. Cole com Ctrl+V (pode ser em outro projeto).`:"Texto copiado com o estilo e as animações. Cole com Ctrl+V.")},true);
  const putPay=async pay=>{if(!pay||typeof pay!=="object")return false;if(pay.k==="m"&&pay.m&&typeof pay.m.id==="string")return await st.mdPut(pay.m);if(pay.k==="t"&&pay.L&&pay.L.v){const ok=st.lyPut(pay.L);if(ok)toast("Texto colado.");return ok}return false};
- document.addEventListener("paste",async e=>{const cd=e.clipboardData;if(!cd)return;const txt=cd.getData("text/plain")||"",fs=[...(cd.files||[])].filter(f=>/^(image|video)\//.test(f.type));
+ document.addEventListener("paste",async e=>{const cd=e.clipboardData;if(!cd)return;const txt=cd.getData("text/plain")||"",fs=[...(cd.files||[])].filter(f=>/^(image|video|audio)\//.test(f.type));
    if(txt.startsWith(MK)){e.preventDefault();let pay=null;try{pay=JSON.parse(txt.slice(MK.length))}catch(_){}if(await putPay(pay))return;if(fs.length){st.mdAdd(fs);return}if(iclip&&await putPay(iclip))return;toast("Não deu para colar esse elemento aqui.");return}
    if(fs.length){e.preventDefault();let n=0;const named=fs.map(f=>f.name&&!/^image\.(png|jpe?g|gif|webp)$/i.test(f.name)?f:new File([f],`Colado ${new Date().toLocaleTimeString("pt-BR").replace(/:/g,"-")}${++n>1?" ("+n+")":""}.${(f.type.split("/")[1]||"png").replace("jpeg","jpg")}`,{type:f.type}));
      st.mdAdd(named);toast(named.length>1?`${named.length} arquivos colados no projeto.`:"Imagem colada no projeto.");return}
@@ -1850,8 +1905,8 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
  const blobs={};
  st.coopBlob=async id=>{if(!room)return;try{const b=await IDB.get(id)||MEL[id]?.blob;if(!b)return;const m=st.M.find(q=>q.id===id);bcast({t:"blob",id,type:b.type,name:m?.n||"",data:await b.arrayBuffer()})}catch(e){}};
  const asked=new Set();st.needMedia=id=>{if(!room||asked.has(id))return;asked.add(id);bcast({t:"need",id})};
- const gotBlob=async m=>{if(typeof m.id!=="string"||!/^(image|video)\//.test(m.type||"")||!(m.data instanceof ArrayBuffer||ArrayBuffer.isView(m.data)))return;if(MEL[m.id])return;
-   const b=new Blob([m.data],{type:m.type});try{await IDB.put(m.id,b)}catch(e){}try{await mkMedia(m.id,b);st.mdUI&&st.mdUI()}catch(e){}};
+ const gotBlob=async m=>{if(typeof m.id!=="string"||!/^(image|video|audio)\//.test(m.type||"")||!(m.data instanceof ArrayBuffer||ArrayBuffer.isView(m.data)))return;if(MEL[m.id])return;
+   const b=new Blob([m.data],{type:m.type});try{await IDB.put(m.id,b)}catch(e){}if(/^audio\//.test(m.type)){if(!SEL[m.id])try{await mkSound(m.id,b);st.sdUI&&st.sdUI()}catch(e){}return}try{await mkMedia(m.id,b);st.mdUI&&st.mdUI()}catch(e){}};
  // ----- quem está na sala
  const bar=$("coopBar");
  const drawBar=()=>{bar.classList.toggle("hide",!room);bar.innerHTML="";if(!room)return;const h=document.createElement("div");h.className="ch";h.innerHTML=`<span>Sala ${room.code} · ${room.members.size}/${MAX}</span>`;const b=document.createElement("button");b.textContent="Abrir";b.onclick=open;h.append(b);bar.append(h);
@@ -1877,7 +1932,7 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    if(m.t==="state"&&typeof m.j==="string"){if(room.host)bcast(m,from);if(!m.pid||m.pid===st.proj.cur())applyRemote(m.j);else st.proj.store(m.pid,m.j);return}
    if(m.t==="pall"&&m.D){if(room.host)bcast(m,from);gotPall(m.D);return}
    if(m.t==="blob"){if(room.host)bcast(m,from);gotBlob(m);return}
-   if(m.t==="need"){if(MEL[m.id]){IDB.get(m.id).then(b=>{b=b||MEL[m.id]?.blob;if(b)b.arrayBuffer().then(data=>send(conn,{t:"blob",id:m.id,type:b.type,name:"",data}))})}else if(room.host)bcast(m,from);return}
+   if(m.t==="need"){if(MEL[m.id]||SEL[m.id]){IDB.get(m.id).then(b=>{b=b||MEL[m.id]?.blob||SEL[m.id]?.blob;if(b)b.arrayBuffer().then(data=>send(conn,{t:"blob",id:m.id,type:b.type,name:"",data}))})}else if(room.host)bcast(m,from);return}
    if(m.t==="prof"&&room.host){const p=m.p||{};room.members.set(from,{nick:esc(p.nick),av:okA(p.av),style:okS(p.style),color:okC(p.color)});drawBar();bcast(membersMsg());for(const [id,pp] of room.members)if(curs.has(id))curEl(id,pp);return}
    if(m.t==="members"&&!room.host){room.members=new Map((m.list||[]).slice(0,MAX).map(q=>[String(q.id),{nick:esc(q.p?.nick),av:okA(q.p?.av),style:okS(q.p?.style),color:okC(q.p?.color),host:!!q.p?.host}]));drawBar();for(const [id,c] of curs){if(!room.members.has(id)){c.remove();curs.delete(id)}else curEl(id,room.members.get(id))}return}
    if(m.t==="welcome"&&!room.host){room.me=String(m.you);if(m.D&&typeof m.pid==="string"){st.proj.backup();st.coopMute=1;try{st.proj.load(m.D,m.pid)}finally{st.coopMute=0}lastJ=stateJ();room.solo=true}else if(typeof m.j==="string")applyRemote(m.j);
