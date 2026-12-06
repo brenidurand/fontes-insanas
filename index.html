@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796586469">
+<meta name="fi-ver" content="1796586679">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -648,6 +648,21 @@ const E3=x=>{x=cl(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2};
 const AB=(p,si=0,so=0,d=.35)=>[E3((p-si)/d),E3((p-.5-so)/d)];
 const rgba=(c,a)=>{const[r,g,b]=hex(c);return`rgba(${r},${g},${b},${a})`};
 const starP=(x,cx,cy,R,rot)=>{for(let i=0;i<10;i++){const r=i%2?R*.5:R,an=rot+i*Math.PI/5-Math.PI/2,X=cx+Math.cos(an)*r,Y=cy+Math.sin(an)*r;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath()};
+// tinta de verdade: bolinhas desfocadas e cortadas viram uma mancha líquida arredondada (efeito "goo")
+const splatCircles=(cx,cy,R,sd,out,fing=1)=>{out.push([cx,cy,R]);const n=Math.round((7+h(sd*1.3)*4)*fing);
+  for(let k=0;k<n;k++){const an=(k+h(sd*7+k)*.6)/n*Math.PI*2,L=R*(.18+.42*h(sd*3.1+k*2.7)),wn=R*(.12+.07*h(sd+k*5.3)),tip=wn*(1.25+.35*h(sd*2+k));
+    for(let q=0;q<=7;q++){const d=R*.8+(L+R*.2)*q/7;out.push([cx+Math.cos(an)*d,cy+Math.sin(an)*d,wn*(1+.35*(1-q/7))])}
+    out.push([cx+Math.cos(an)*(R+L),cy+Math.sin(an)*(R+L),tip]);
+    if(h(sd*9+k*1.9)<.45){const dd=R+L+tip*2.4+R*.2*h(k+sd),rr=tip*(.45+.4*h(k*3+sd));out.push([cx+Math.cos(an+.07)*dd,cy+Math.sin(an+.07)*dd,rr])}}
+  for(let k=0;k<5;k++){const an=h(sd*11+k)*Math.PI*2,dd=R*(1.55+.7*h(sd*13+k));out.push([cx+Math.cos(an)*dd,cy+Math.sin(an)*dd,R*(.035+.05*h(sd*17+k))])}};
+function goo(x,W,H,groups){const k=Math.min(1,800/W),mw=Math.round(W*k),mh=Math.round(H*k),bl=Math.max(1.5,mw*.007),pd=Math.ceil(bl*3),cw=mw+2*pd,ch=mh+2*pd;
+  const a=buf("ga"+cw+"x"+ch,cw,ch),ax=a.getContext("2d"),b=buf("gb"+cw+"x"+ch,cw,ch),bx=b.getContext("2d",{willReadFrequently:true});
+  for(const [col,cs] of groups){if(!cs.length)continue;ax.clearRect(0,0,cw,ch);ax.fillStyle="#fff";ax.beginPath();
+    for(const [cx,cy,r] of cs){const R=r*k;if(R<.35)continue;ax.moveTo(cx*k+pd+R,cy*k+pd);ax.arc(cx*k+pd,cy*k+pd,R,0,7)}ax.fill();
+    bx.globalCompositeOperation="source-over";bx.clearRect(0,0,cw,ch);bx.filter=`blur(${bl}px)`;bx.drawImage(a,0,0);bx.filter="none";
+    const id=bx.getImageData(0,0,cw,ch),d=id.data;for(let i=0;i<d.length;i+=4){const v=(d[i+3]-118)*9;d[i]=d[i+1]=d[i+2]=255;d[i+3]=v<0?0:v>255?255:v}bx.putImageData(id,0,0);
+    bx.globalCompositeOperation="source-in";bx.fillStyle=col;bx.fillRect(0,0,cw,ch);bx.globalCompositeOperation="source-over";
+    x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(b,pd,pd,mw,mh,0,0,W,H);x.restore()}}
 const TR=[
  {id:"nenhuma",n:"Sem transição",d:"nenhuma transição, só o texto."},
  {id:"varredura",n:"Varredura",d:"três faixas inclinadas cruzam a tela e revelam o próximo corte.",f:(x,W,H,p,C)=>{const sk=H*.55,sp=W+2*sk,cs=[C[1],C[2],C[0]];for(let j=0;j<3;j++){const[a,b]=AB(p,j*.07,(2-j)*.07);if(a<=b)continue;const xa=-sk+a*sp,xb=-sk+b*sp;x.fillStyle=cs[j];x.beginPath();x.moveTo(xb-sk,H);x.lineTo(xa-sk,H);x.lineTo(xa,0);x.lineTo(xb,0);x.fill()}}},
@@ -657,7 +672,7 @@ const TR=[
  {id:"persiana",n:"Persiana",d:"a tela fecha e abre como uma persiana de janela.",f:(x,W,H,p,C)=>{const N=10,cw=W/N;for(let i=0;i<N;i++){const s=i/(N-1)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const w=cw*v+1,x0=i*cw+(cw-w)/2;x.fillStyle=C[0];x.fillRect(x0,0,w,H);x.fillStyle=rgba(C[2],.35);x.fillRect(x0,0,Math.max(1,w*.08),H);x.fillStyle=rgba(C[1],.4);x.fillRect(x0+w*.92,0,Math.max(1,w*.08),H)}}},
  {id:"pixels",n:"Pixels",d:"quadradinhos coloridos pipocam até cobrir a tela, como jogo antigo.",f:(x,W,H,p,C)=>{const g=W/16,R=Math.ceil(H/g);for(let i=0;i<16;i++)for(let j=0;j<R;j++){const ti=h(i*7.3+j*1.9)*.38,to=.52+h(i*3.1+j*5.7)*.38,v=E3((p-ti)/.1)*(1-E3((p-to)/.1));if(v<=0)continue;const z=(g+1)*v;x.fillStyle=C[Math.floor(h(i+j*13.7)*3)];x.fillRect(i*g+(g-z)/2,j*g+(g-z)/2,z,z)}}},
  {id:"ziguezague",n:"Zigue-zague",d:"uma borda serrilhada sobe e atravessa a tela.",f:(x,W,H,p,C)=>{const am=H*.06,n=16,sp=H+2.4*am;for(const [c,si,so] of [[C[1],0,.1],[C[0],.1,0]]){const[a,b]=AB(p,si,so);if(a<=b)continue;const yF=H+1.2*am-a*sp,yB=H+1.2*am-b*sp;x.fillStyle=c;x.beginPath();for(let k=0;k<=n;k++)x.lineTo(k*W/n,yF+(k%2?-am:am));for(let k=n;k>=0;k--)x.lineTo(k*W/n,yB+(k%2?-am:am));x.fill()}}},
- {id:"tinta",n:"Tinta",d:"manchas de tinta explodem pela tela e depois secam.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H);for(let i=0;i<9;i++){const[a,b]=AB(p,h(i*1.7)*.12,h(i*9.1)*.12),v=a-b;if(v<=0)continue;const cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.3)*H:H/2,R=(i?D*(.3+.35*h(i*2.2)):D*.62)*v;x.fillStyle=i%3===1?C[1]:i%3===2?C[2]:C[0];x.beginPath();for(let k=0;k<=48;k++){const an=k/48*Math.PI*2,r=R*(1+.1*Math.sin(an*5+i*2)+.06*Math.sin(an*11+i));x.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.fill()}}},
+ {id:"tinta",n:"Tinta",d:"manchas de tinta líquida explodem pela tela, com gotas espirrando, e depois encolhem.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H),cs=[];for(let i=0;i<7;i++){const[a,b]=AB(p,h(i*1.7)*.12,h(i*9.1)*.12,.32),v=a*(1-b);if(v<=0)continue;const cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.3)*H:H/2,R=(i?D*(.07+.09*h(i*2.2)):D*.56)*v;splatCircles(cx,cy,R,i*5+3,cs)}goo(x,W,H,[[C[0],cs]])}},
  {id:"losangos",n:"Losangos",d:"losangos crescem em diagonal e fecham a tela.",f:(x,W,H,p,C)=>{const g=W/12,cs=Math.ceil(W/g)+1,rs=Math.ceil(H/g)+1;for(let i=0;i<=cs;i++)for(let j=0;j<=rs;j++){const s=(i+j)/(cs+rs)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const r=g*1.03*v,cx=i*g,cy=j*g;x.fillStyle=(i+j)%2?C[1]:C[0];x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.fill()}}},
  {id:"quadrados",n:"Quadrados",d:"quadrados giram e crescem até encaixar uns nos outros.",f:(x,W,H,p,C)=>{const g=W/9,rs=Math.ceil(H/g)+1;for(let i=0;i<10;i++)for(let j=0;j<rs;j++){const s=(i+j)/(10+rs)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const z=g*1.45*v;x.save();x.translate(i*g+g/2,j*g+g/2);x.rotate((1-v)*Math.PI/2);x.fillStyle=C[(i+j)%3];x.fillRect(-z/2,-z/2,z,z);x.restore()}}},
  {id:"flash",n:"Flash",d:"raios de luz giram e explodem num clarão.",f:(x,W,H,p,C)=>{const c=cl(1-Math.abs(p-.5)/.5),D=Math.hypot(W,H);if(c<=0)return;x.save();x.translate(W/2,H/2);x.rotate(p*1.2);x.fillStyle=rgba(C[0],c*.85);for(let k=0;k<16;k++){const an=k/16*Math.PI*2,w=.09*c+.02;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(an-w)*D,Math.sin(an-w)*D);x.lineTo(Math.cos(an+w)*D,Math.sin(an+w)*D);x.fill()}x.restore();x.fillStyle=rgba(C[2],c**3);x.fillRect(0,0,W,H)}},
@@ -677,12 +692,9 @@ const TR=[
    if(j){x.strokeStyle=C[2];x.lineWidth=W*.012;x.lineJoin="round";for(const [X,ph,on] of [[xf,j,a<1],[xb,j+2,b>0]]){if(!on)continue;x.beginPath();for(let k=0;k<=36;k++){const y=k/36*H;x.lineTo(ed(X,y,ph),y)}x.stroke();x.fillStyle=C[2];
      for(let k=0;k<26;k++){const y=h(k*3.1)*H,r=W*(.004+.01*h(k*7.7)),dx=(h(k*5.3)-.2)*w0*.6*(X===xf?1:-1);x.globalAlpha=.85;x.beginPath();x.arc(ed(X,y,ph)+dx,y,r,0,7);x.fill()}x.globalAlpha=1}
      x.strokeStyle=rgba(C[2],.25);x.lineWidth=W*.004;for(let k=1;k<6;k++){const y=k/6*H+Math.sin(p*8+k)*H*.02;x.beginPath();x.moveTo(Math.max(0,xf+w0*.6),y);x.lineTo(Math.min(W,xb-w0*.6),y+Math.sin(k)*H*.01);x.stroke()}}})}},
- {id:"splat",n:"Splat de tinta",d:"respingos de tinta brilhante estilo guerra de tinta explodem e cobrem a tela.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H);
-   for(let i=0;i<8;i++){const[a,b]=AB(p,h(i*2.3)*.14,h(i*6.1)*.14,.3),v=E3(a)*(1-b);if(v<=0)continue;const cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.9)*H:H/2,R=(i?D*(.12+.16*h(i*1.9)):D*.66)*v,col=i%2?C[1]:C[0];
-     x.fillStyle=col;x.beginPath();for(let k=0;k<=40;k++){const an=k/40*Math.PI*2,r=R*(1+.12*Math.sin(an*6+i)+.08*Math.sin(an*13+i*3));x.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.fill();
-     const n=9+Math.floor(h(i*4.4)*5);for(let k=0;k<n;k++){const an=h(i*17+k*3.3)*Math.PI*2,L=R*(1.25+.7*h(i+k*1.7)),w=R*(.07+.08*h(k*2.2+i));x.beginPath();x.moveTo(cx+Math.cos(an+.35)*R*.8,cy+Math.sin(an+.35)*R*.8);x.quadraticCurveTo(cx+Math.cos(an)*L*.8,cy+Math.sin(an)*L*.8,cx+Math.cos(an)*L,cy+Math.sin(an)*L);x.quadraticCurveTo(cx+Math.cos(an)*L*.8,cy+Math.sin(an)*L*.8,cx+Math.cos(an-.35)*R*.8,cy+Math.sin(an-.35)*R*.8);x.fill();
-       x.beginPath();x.arc(cx+Math.cos(an)*L,cy+Math.sin(an)*L,w*1.4,0,7);x.fill();if(h(k*9+i)<.6){x.beginPath();x.arc(cx+Math.cos(an+.15)*L*1.25,cy+Math.sin(an+.15)*L*1.25,w*.9,0,7);x.fill()}}
-     x.fillStyle=rgba(C[2],.28);x.beginPath();x.ellipse(cx-R*.3,cy-R*.35,R*.32,R*.14,-.6,0,7);x.fill();x.beginPath();x.arc(cx-R*.55,cy-R*.12,R*.06,0,7);x.fill()}}},
+ {id:"splat",n:"Splat de tinta",d:"respingos de tinta de duas cores explodem, estilo guerra de tinta, e cobrem a tela.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H),G=[[C[0],[]],[C[1],[]],[C[2],[]]];
+   for(let i=0;i<9;i++){const[a,b]=AB(p,h(i*2.3)*.14,h(i*6.1)*.14,.3),v=a*(1-b);if(v<=0)continue;const pop=1+.15*Math.sin(cl(v)*Math.PI),cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.9)*H:H/2,R=(i?D*(.06+.09*h(i*1.9)):D*.56)*v*pop;
+     splatCircles(cx,cy,R,i*7+1,G[i===0?0:i%3===0?2:i%2][1])}goo(x,W,H,G)}},
  {id:"portal",n:"Portal",d:"braços em espiral giram e fecham a tela como um portal.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H)*.6,N=6,[a,b]=AB(p,0,0,.42),v=a-b;if(v<=0)return;const w=Math.PI*2/N*v*1.02;
    for(let i=0;i<N;i++){const th=i*Math.PI*2/N+p*5;x.fillStyle=i%2?C[1]:C[0];x.beginPath();x.moveTo(W/2,H/2);for(let k=0;k<=24;k++){const r=k/24*D,an=th+r/D*2.6-w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}for(let k=24;k>=0;k--){const r=k/24*D,an=th+r/D*2.6+w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}x.fill()}
    x.fillStyle=C[2];x.globalAlpha=v;x.beginPath();x.arc(W/2,H/2,D*.03*(1+v),0,7);x.fill()}},
