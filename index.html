@@ -31,6 +31,12 @@ header h1{font:800 clamp(32px,4.6vw,48px)/1.05 Montserrat,sans-serif;letter-spac
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 @media(prefers-reduced-motion:reduce){.by{animation:none}}
 .theme{display:inline-flex;align-items:center;gap:8px}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tbin{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:1320px){.tbin{padding:6px 0}}
+.tbname{font:800 15px Montserrat,sans-serif;letter-spacing:-.01em}
+.topbar .chip{min-height:36px;padding:5px 12px;font-size:13px}
+.stage{scroll-margin-top:70px}
 .theme svg{width:18px;height:18px}
 .pvbg{display:inline-flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -106,6 +112,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .edbar label{margin:0}.edbar select{flex:1;width:auto}.edbar .chip{min-height:40px;padding:6px 16px}
 .pip{position:fixed;z-index:60;width:320px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--pink);background:#111;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none}
 .pip.drag{cursor:grabbing}
+.pipr.pipr2{left:auto;top:auto;right:0;bottom:0;transform:rotate(180deg)}
 .pip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pipx{all:unset;position:absolute;top:4px;right:4px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:700 18px/1 Montserrat,sans-serif;cursor:pointer;opacity:0;transition:opacity .2s}
 .pip:hover .pipx,.pipx:focus-visible{opacity:1}.pipx:focus-visible{outline:2px solid var(--pink2)}
@@ -137,11 +144,11 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 </head>
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe o canto para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span></div>
+<div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe um dos cantos rosa para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span><span id="pipR2" class="pipr pipr2" title="Puxe para mudar o tamanho" aria-hidden="true"></span></div>
+<div class="topbar"><div class="tbin"><span class="tbname">Fontes Insanas</span><button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button></div></div>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
 <p class="made">Feito por: <a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></p></div>
-<button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button>
 </div></header>
 
 <main class="band" style="padding-top:14px"><div class="wrap">
@@ -605,7 +612,7 @@ function frame(now){
   if(W){ground(pctx,W,H);render(pctx,W,H,t,o,st.edit?FX[0]:cur(),W/1920);syncEd(o)}
   st.pipDraw&&st.pipDraw();
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
-  const to={...o,text:"BRENI",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
+  const to={...o,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
   for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
     render(x,c.width,c.height,ENTRY.has(tl.f.id)?tt:tt+3,to,tl.f,c.width/1920)}
   requestAnimationFrame(frame)}
@@ -738,18 +745,18 @@ $("font").addEventListener("input",()=>{$("edFont").value=$("font").value});
 $("edOk").addEventListener("mousedown",e=>e.preventDefault());$("edOk").onclick=()=>{ted.blur();$("edOk").blur()};
 
 // ---------- miniatura flutuante (picture in picture) quando a prévia sai da tela
-{const P=$("pip"),pc=$("pipc"),px=pc.getContext("2d"),R=$("pipR");let ps={w:320,x:null,y:null},closed=false,away=false,d=null;
+{const P=$("pip"),pc=$("pipc"),px=pc.getContext("2d"),R=$("pipR"),R2=$("pipR2");let ps={w:320,x:null,y:null},closed=false,away=false,d=null;
  try{Object.assign(ps,JSON.parse(localStorage.getItem("fi_pip")||"{}"))}catch(e){}
- const place=()=>{const vw=innerWidth,vh=innerHeight,w=Math.max(140,Math.min(ps.w,vw-16,(vh-16)*16/9)),hh=w*9/16;
-   const x=Math.min(Math.max(8,ps.x==null?vw-w-16:ps.x),vw-w-8),y=Math.min(Math.max(8,ps.y==null?vh-hh-16:ps.y),vh-hh-8);
+ const place=()=>{const vw=innerWidth,vh=innerHeight,w=Math.max(140,Math.min(ps.w,vw-16,(vh-64)*16/9)),hh=w*9/16;
+   const x=Math.min(Math.max(8,ps.x==null?vw-w-16:ps.x),vw-w-8),y=Math.min(Math.max(56,ps.y==null?vh-hh-16:ps.y),vh-hh-8);
    Object.assign(P.style,{width:w+"px",left:x+"px",top:y+"px"})};
  const keep=()=>{try{localStorage.setItem("fi_pip",JSON.stringify(ps))}catch(e){}};
  const show=()=>{const on=away&&!closed;P.classList.toggle("hide",!on);if(on)place()};
  new IntersectionObserver(es=>{for(const e of es){away=!e.isIntersecting;if(!away)closed=false;show()}},{threshold:.12}).observe($("stage"));
  addEventListener("resize",()=>{if(!P.classList.contains("hide"))place()});
- P.addEventListener("pointerdown",e=>{if(e.target.closest(".pipx"))return;const r=P.getBoundingClientRect();d={m:e.target===R?"r":"m",sx:e.clientX,sy:e.clientY,x:r.left,y:r.top,w:r.width,h:r.height,mv:false};P.setPointerCapture(e.pointerId);P.classList.add("drag");e.preventDefault()});
+ P.addEventListener("pointerdown",e=>{if(e.target.closest(".pipx"))return;const r=P.getBoundingClientRect();d={m:e.target===R?"r":e.target===R2?"r2":"m",sx:e.clientX,sy:e.clientY,x:r.left,y:r.top,w:r.width,h:r.height,mv:false};P.setPointerCapture(e.pointerId);P.classList.add("drag");e.preventDefault()});
  P.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>4)d.mv=true;if(!d.mv)return;
-   if(d.m==="m"){ps.x=d.x+dx;ps.y=d.y+dy}else{const nw=Math.max(140,Math.min(innerWidth-16,d.w-(dx+dy*16/9)/2));ps.w=nw;ps.x=d.x+d.w-nw;ps.y=d.y+d.h-nw*9/16}place()});
+   if(d.m==="m"){ps.x=d.x+dx;ps.y=d.y+dy}else if(d.m==="r2"){ps.w=Math.max(140,Math.min(innerWidth-16,d.w+(dx+dy*16/9)/2));ps.x=d.x;ps.y=d.y}else{const nw=Math.max(140,Math.min(innerWidth-16,d.w-(dx+dy*16/9)/2));ps.w=nw;ps.x=d.x+d.w-nw;ps.y=d.y+d.h-nw*9/16}place()});
  const end=()=>{if(!d)return;P.classList.remove("drag");if(d.mv){const r=P.getBoundingClientRect();ps.x=r.left;ps.y=r.top;ps.w=r.width;keep()}else $("stage").scrollIntoView({behavior:"smooth",block:"center"});d=null};
  P.addEventListener("pointerup",end);P.addEventListener("pointercancel",end);
  $("pipX").onclick=()=>{closed=true;show()};
