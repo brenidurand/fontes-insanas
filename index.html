@@ -92,6 +92,16 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .sug i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge)}
 .sug:hover i{border-color:var(--ink)}
 .hide{display:none!important}
+.dots{position:relative;height:20px;margin-top:-2px}
+.dot{all:unset;position:absolute;top:0;width:22px;height:20px;transform:translateX(-50%);cursor:pointer;display:grid;place-items:center}
+.dot i{display:block;width:9px;height:9px;border-radius:50%;background:var(--edge2);transition:transform .15s}
+.dot:hover i{background:var(--pink2);transform:scale(1.25)}
+.dot[aria-pressed=true] i{background:var(--pink);box-shadow:0 0 0 3px rgba(255,45,149,.28)}
+.dot:focus-visible{outline:2px solid var(--pink2);border-radius:6px}
+.val.ed{cursor:ew-resize;padding:0 4px;margin-right:-4px;border-radius:5px;touch-action:none;user-select:none}
+.val.ed:hover{background:var(--track);color:var(--pink2)}
+.val.ed:focus-visible{outline:2px solid var(--pink2)}
+.vedit{float:right;width:76px;font:600 14px Montserrat,sans-serif;background:var(--field);color:var(--ink);border:1px solid var(--pink);border-radius:6px;padding:1px 6px;text-align:right}
 .addc{all:unset;cursor:pointer;margin-top:10px;padding:9px 14px;border:1px dashed var(--edge2);border-radius:8px;font:600 13px Montserrat,sans-serif;color:var(--ink);min-height:24px}
 .addc:hover{border-color:var(--pink)}.addc:focus-visible{outline:2px solid var(--pink2)}
 .angrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
@@ -141,9 +151,6 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
       <div><label for="ital">Estilo</label><select id="ital"><option value="0">Normal</option><option value="1">Itálico</option></select></div>
       <div><label for="pos">Posição no vídeo</label><select id="pos"><option value="c">Centro</option><option value="b">Embaixo</option><option value="t">Em cima</option></select></div>
     </div>
-    <div id="cFill"></div>
-    <div id="cStroke"></div>
-    <div id="cShadow"></div>
     <div class="row">
       <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="40" max="240" value="120"></div>
       <div><label for="sw">Contorno <span class="val" id="swV"></span></label><input type="range" id="sw" min="0" max="20" value="6"></div>
@@ -155,6 +162,9 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
       <div><label for="amt">Intensidade <span class="val" id="amtV"></span></label><input type="range" id="amt" min="0.2" max="2" step="0.1" value="1"></div>
       <div><label for="spd">Velocidade <span class="val" id="spdV"></span></label><input type="range" id="spd" min="0.3" max="2" step="0.1" value="1"></div>
     </div>
+    <div id="cFill"></div>
+    <div id="cStroke"></div>
+    <div id="cShadow"></div>
   </div>
   <div class="panel gap">
     <h2>Exportar para o Premiere</h2>
@@ -547,6 +557,33 @@ $("go").onclick=async()=>{
   catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||"Não deu para baixar aqui. Tente abrir a página no navegador do computador."}
   finally{$("go").disabled=false}};
 
+// bolinhas de valores prontos + número clicável/arrastável em todas as barras
+{const A=[0,45,90,135,180,270];
+ const PRESET={size:[60,90,120,150,180,220],sw:[0,3,6,10,15,20],ls:[-10,0,15,30,50,80],amt:[.5,.8,1,1.3,1.6,2],spd:[.5,.8,1,1.5,2],dur:[2,3,5,10,15,20],shOp:[25,50,70,85,100],shBlur:[0,8,15,30,45,60],shDist:[0,6,15,30,50,80],fillAng:A,strokeAng:A,shDir:A};
+ const dec=st=>(String(st).split(".")[1]||"").length;
+ const fit=(r,v)=>{const mn=+r.min,mx=+r.max,st=+r.step||1;v=Math.min(mx,Math.max(mn,v));v=Math.round((v-mn)/st)*st+mn;return +v.toFixed(dec(st))};
+ const put=(r,v)=>{r.value=fit(r,v);r.dispatchEvent(new Event("input",{bubbles:true}))};
+ const all=[];
+ for(const id in PRESET){const r=$(id);if(!r)continue;const mn=+r.min,mx=+r.max;
+  const d=document.createElement("div");d.className="dots";
+  d.innerHTML=PRESET[id].map(v=>`<button class="dot" data-v="${v}" title="${v}" aria-label="Usar ${v}" style="left:calc(8px + (100% - 16px) * ${(v-mn)/(mx-mn)})"><i></i></button>`).join("");
+  r.after(d);d.addEventListener("click",e=>{const b=e.target.closest(".dot");if(b)put(r,+b.dataset.v)});all.push([r,d]);
+  const sp=$(id+"V");if(!sp)continue;
+  sp.classList.add("ed");sp.tabIndex=0;sp.setAttribute("role","button");sp.title="Clique para digitar, ou arraste para os lados";
+  let sx=null,sv=0,moved=false;
+  const edit=()=>{const inp=document.createElement("input");inp.className="vedit";inp.inputMode="decimal";inp.value=r.value;inp.setAttribute("aria-label","Valor");sp.style.display="none";sp.after(inp);inp.focus();inp.select();
+   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=parseFloat(inp.value.replace(",","."));if(!isNaN(v))put(r,v)}inp.remove();sp.style.display=""};
+   inp.addEventListener("input",()=>{const neg=+r.min<0;let v=inp.value.replace(/[^0-9.,-]/g,"");if(!neg)v=v.replace(/-/g,"");else v=v.replace(/(?!^)-/g,"");inp.value=v});
+   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fin(true)}else if(e.key==="Escape"){e.preventDefault();fin(false)}});
+   inp.addEventListener("blur",()=>fin(true));inp.addEventListener("click",e=>e.preventDefault())};
+  sp.addEventListener("pointerdown",e=>{e.preventDefault();sx=e.clientX;sv=+r.value;moved=false;sp.setPointerCapture(e.pointerId)});
+  sp.addEventListener("pointermove",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;if(moved)put(r,sv+dx*(mx-mn)/250*(e.shiftKey?.25:1))});
+  sp.addEventListener("pointerup",()=>{if(sx!==null&&!moved)edit();sx=null});
+  sp.addEventListener("pointercancel",()=>{sx=null});
+  sp.addEventListener("click",e=>e.preventDefault());
+  sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();edit()}})}
+ const upd=()=>{for(const [r,d] of all)d.querySelectorAll(".dot").forEach(b=>b.setAttribute("aria-pressed",Math.abs(+b.dataset.v-+r.value)<1e-6))};
+ document.addEventListener("input",()=>requestAnimationFrame(upd),true);document.addEventListener("click",()=>requestAnimationFrame(upd),true);upd()}
 {const pv0=document.querySelectorAll(".pvbg button");try{st.bg=localStorage.getItem("fi_bg")||"x"}catch(e){st.bg="x"}
  const setBg=b=>{st.bg=b;pv0.forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===b));try{localStorage.setItem("fi_bg",b)}catch(e){}};
  pv0.forEach(x=>x.onclick=()=>setBg(x.dataset.bg));setBg(st.bg);
