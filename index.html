@@ -74,7 +74,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .chead b{font:700 14px Montserrat,sans-serif}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
-.seg button{all:unset;cursor:pointer;padding:8px 14px;min-height:28px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
+.seg button{all:unset;cursor:pointer;padding:8px 12px;min-height:28px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--pink);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--pink2);outline-offset:-2px}
 .crow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
@@ -147,6 +147,9 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
     <div class="row">
       <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="40" max="240" value="120"></div>
       <div><label for="sw">Contorno <span class="val" id="swV"></span></label><input type="range" id="sw" min="0" max="20" value="6"></div>
+    </div>
+    <div class="row" style="grid-template-columns:minmax(0,1fr)">
+      <div><label for="ls">Espaçamento entre letras <span class="val" id="lsV"></span></label><input type="range" id="ls" min="-10" max="80" step="1" value="0"></div>
     </div>
     <div class="row">
       <div><label for="amt">Intensidade <span class="val" id="amtV"></span></label><input type="range" id="amt" min="0.2" max="2" step="0.1" value="1"></div>
@@ -263,7 +266,7 @@ const MAXC=5;
 function colorUI(p,title,d){
   const slot=i=>i===1?p:p+i;
   $("c"+p[0].toUpperCase()+p.slice(1)).outerHTML=`<div class="cbox" id="box-${p}">
-   <div class="chead"><b>${title}</b><div class="seg"><button id="${p}-s" aria-pressed="true">Sólido</button><button id="${p}-g" aria-pressed="false">Degradê</button></div><input type="hidden" id="${p}Mode" value="s"><input type="hidden" id="${p}N" value="2"></div>
+   <div class="chead"><b>${title}</b><div class="seg"><button id="${p}-s" aria-pressed="true">Sólido</button><button id="${p}-g" aria-pressed="false">Degradê</button><button id="${p}-n" aria-pressed="false" title="Sem cor (transparente)">Nenhuma</button></div><input type="hidden" id="${p}Mode" value="s"><input type="hidden" id="${p}N" value="2"></div>
    ${[1,2,3,4,5].map(i=>`<div class="crow" id="${p}R${i}"${i>1?' data-g="1"':""}><input type="color" id="${slot(i)}" value="${d[i-1]}" aria-label="${title}: cor ${i}"><input class="hex" id="${slot(i)}Hex" value="${d[i-1]}" maxlength="7" aria-label="${title}: HEX da cor ${i}" spellcheck="false">${i===2?`<button class="swap" id="${p}Swap" title="Inverter a ordem das cores" aria-label="Inverter a ordem das cores">⇄</button>`:i>2?`<button class="swap" data-rm="${i}" title="Remover cor ${i}" aria-label="Remover cor ${i}">✕</button>`:"<span></span>"}</div>`).join("")}
    <div id="${p}G" class="hide">
     <button class="addc" id="${p}Add">+ Adicionar cor</button>
@@ -281,12 +284,12 @@ function colorUI(p,title,d){
     $(p+"Sug").innerHTML=suggest(src).map(([nm,v])=>`<button class="sug" data-c="${v}" title="${nm} ${v}"><i style="background:${v}"></i>${nm}</button>`).join("")};
   const paintC=()=>{$(p+"Bar").style.background=css();$(p+"AngC").querySelectorAll("button").forEach(b=>b.style.background=`linear-gradient(${+b.dataset.a+90}deg,${cols().join(",")})`)};
   const angSync=angleWire(p+"Ang",paintC);
-  const refresh=()=>{const g=$(p+"Mode").value==="g",n=+$(p+"N").value;$(p+"-s").setAttribute("aria-pressed",!g);$(p+"-g").setAttribute("aria-pressed",g);$(p+"G").classList.toggle("hide",!g);
-    for(let i=1;i<=MAXC;i++){$(p+"R"+i).classList.toggle("hide",i>1&&(!g||i>n));$(slot(i)+"Hex").value=$(slot(i)).value;$(slot(i)+"Hex").classList.remove("bad")}
+  const refresh=()=>{const md=$(p+"Mode").value,g=md==="g",none=md==="n",n=+$(p+"N").value;$(p+"-s").setAttribute("aria-pressed",md==="s");$(p+"-g").setAttribute("aria-pressed",g);$(p+"-n").setAttribute("aria-pressed",none);$(p+"G").classList.toggle("hide",!g);
+    for(let i=1;i<=MAXC;i++){$(p+"R"+i).classList.toggle("hide",none||(i>1&&(!g||i>n)));$(slot(i)+"Hex").value=$(slot(i)).value;$(slot(i)+"Hex").classList.remove("bad")}
     $(p+"Add").classList.toggle("hide",n>=MAXC);$(p+"Add").textContent=`+ Adicionar cor (${n} de ${MAXC})`;
     angSync();sug()};
   $(p+"Pre").innerHTML=PRESETS.map(([nm,c],i)=>`<button class="pre" data-i="${i}" title="${nm} (${c.length} cores)" aria-label="Degradê ${nm}" style="background:linear-gradient(90deg,${c.join(",")});${c.length>2?"width:58px":""}"></button>`).join("");
-  $(p+"-s").onclick=()=>set(p+"Mode","s");$(p+"-g").onclick=()=>set(p+"Mode","g");
+  $(p+"-s").onclick=()=>set(p+"Mode","s");$(p+"-g").onclick=()=>set(p+"Mode","g");$(p+"-n").onclick=()=>set(p+"Mode","n");
   $(p+"Add").onclick=()=>{const n=+$(p+"N").value;if(n>=MAXC)return;const prev=$(slot(n)).value,[H,S,L]=toHsl(prev);$(slot(n+1)).value=toHex(H+40,Math.max(S,55),Math.min(Math.max(L,35),70));set(p+"N",n+1);set(slot(n+1),$(slot(n+1)).value)};
   $("box-"+p).addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const r=+b.dataset.rm,n=+$(p+"N").value;for(let i=r;i<n;i++)$(slot(i)).value=$(slot(i+1)).value;set(p+"N",n-1);set(p,$(p).value)});
   $(p+"Swap").onclick=()=>{const c=cols().reverse();c.forEach((v,i)=>$(slot(i+1)).value=v);set(p,c[0])};
@@ -322,7 +325,7 @@ const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1
  $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
  $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
  for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
-const ids=["txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
+const ids=["txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -335,9 +338,9 @@ ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
 fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
 const save=()=>{try{const s={fx:st.fx};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
-const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
+const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,ls:+$("ls").value/100,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
-const labels=()=>{$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s"};
+const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s"};
 
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
@@ -351,7 +354,8 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   const lines=o.text.split("\n"),ends=[];
   const ay=o.pos==="t"?H*.17:o.pos==="b"?H*.83:H*.5;
   const top=ay-(lines.length-1)*lh/2;
-  const bw=Math.max(...lines.map(L=>ctx.measureText(L).width),1),bh=lines.length*lh*.8;
+  const SP=(o.ls||0)*size,LW=L=>ctx.measureText(L).width+Math.max(0,L.length-1)*SP,PX=(L,i)=>ctx.measureText(L.slice(0,i)).width+i*SP;
+  const bw=Math.max(...lines.map(L=>LW(L)),1),bh=lines.length*lh*.8;
   const paint=(g,cs,ang,ox,oy)=>{if(g!=="g")return cs[0];const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),hl=Math.abs(bw/2*dx)+Math.abs(bh/2*dy)||1,mx=W/2-ox,my=ay-oy;
     const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
   const n=o.text.replace(/\n/g,"").length;
@@ -359,9 +363,9 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   const S=(wh.s??1)*(ex.s??1),R=wh.r??0,PY=(wh.py??0)*size,cR=Math.cos(R),sR=Math.sin(R);
   let k=0;
   for(let li=0;li<lines.length;li++){
-    const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
+    const L=lines[li],lw=LW(L),x0=W/2-lw/2,cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){
-      const cw=ctx.measureText(L[i]).width,cx=x0+ctx.measureText(L.slice(0,i)).width+cw/2;
+      const cw=ctx.measureText(L[i]).width,cx=x0+PX(L,i)+cw/2;
       ends[k]=[cx+cw/2,cy];
       if(L[i]===" ")continue;
       const c=fx.ch?fx.ch(k,n,t,o.amt,o):{};
@@ -376,34 +380,34 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
       ctx.rotate(c.r??0);
       if(c.k)ctx.transform(1,0,c.k,1,0,0);
       ctx.scale((c.s??1)*(c.sx??1),(c.s??1)*(c.sy??1));
-      const ch=c.t??L[i],col=ex.col||c.col||paint(o.fm,o.fs,o.fa,cx,cy);
+      const noF=o.fm==="n",noS=o.sm==="n"||o.sw<=0;
+      const ch=c.t??L[i],col=noF?null:ex.col||c.col||paint(o.fm,o.fs,o.fa,cx,cy);
       if(ex.shPass){const m=ctx.getTransform(),N=Math.max(1,Math.min(90,Math.ceil(o.sh.ds*sc/1.2))),ox=Math.cos(o.sh.d)*o.sh.ds*sc,oy=Math.sin(o.sh.d)*o.sh.ds*sc;
         ctx.fillStyle=ctx.strokeStyle=o.sh.c;ctx.lineWidth=o.sw*2*sc;
-        for(let j=1;j<=N;j++){ctx.setTransform(m.a,m.b,m.c,m.d,m.e+ox*j/N,m.f+oy*j/N);if(o.sw>0)ctx.strokeText(ch,0,0);ctx.fillText(ch,0,0)}
+        for(let j=1;j<=N;j++){ctx.setTransform(m.a,m.b,m.c,m.d,m.e+ox*j/N,m.f+oy*j/N);if(!noS)ctx.strokeText(ch,0,0);if(!noF)ctx.fillText(ch,0,0)}
         ctx.restore();continue}
       if(o.shadow&&o.sh.t==="p"&&!ex.flat){const [r,g2,b2]=hex(o.sh.c);ctx.shadowColor=`rgba(${r},${g2},${b2},${o.sh.op})`;ctx.shadowOffsetX=Math.cos(o.sh.d)*o.sh.ds*sc;ctx.shadowOffsetY=Math.sin(o.sh.d)*o.sh.ds*sc;ctx.shadowBlur=o.sh.bl*sc}
-      if(o.sw>0&&!ex.flat){ctx.lineWidth=o.sw*2*sc;ctx.strokeStyle=paint(o.sm,o.ss,o.sa,cx,cy);ctx.strokeText(ch,0,0);ctx.shadowColor="transparent"}
+      if(!noS&&!ex.flat){ctx.lineWidth=o.sw*2*sc;ctx.strokeStyle=paint(o.sm,o.ss,o.sa,cx,cy);ctx.strokeText(ch,0,0);ctx.shadowColor="transparent"}
       const g=fx.glow??wh.glow;
       if(g){ctx.shadowColor=fx.gc||wh.gc||o.fill;ctx.shadowBlur=size*.35*g;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0}
-      ctx.fillStyle=col;ctx.fillText(ch,0,0);
-      if(g)ctx.fillText(ch,0,0);
+      if(!noF){ctx.fillStyle=col;ctx.fillText(ch,0,0);if(g)ctx.fillText(ch,0,0)}
       ctx.restore();
     }
   }
   if(ex.shPass)return;
-  if(fx.cursor&&Math.floor(t*2.5)%2===0){const vis=Math.min(n,Math.floor(t*16));const p=vis>0?ends[vis-1]:[W/2-ctx.measureText(lines[0]).width/2,top];
-    ctx.fillStyle=o.fill;ctx.fillRect(p[0]+size*.06,p[1]-size*.42,size*.07,size*.84)}
-  if(fx.drip){k=0;for(let li=0;li<lines.length;li++){const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
+  if(fx.cursor&&Math.floor(t*2.5)%2===0){const vis=Math.min(n,Math.floor(t*16));const p=vis>0?ends[vis-1]:[W/2-LW(lines[0])/2,top];
+    ctx.fillStyle=o.fm==="n"?o.stroke:o.fill;ctx.fillRect(p[0]+size*.06,p[1]-size*.42,size*.07,size*.84)}
+  if(fx.drip){k=0;for(let li=0;li<lines.length;li++){const L=lines[li],lw=LW(L),x0=W/2-lw/2,cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){if(L[i]===" ")continue;for(let d=0;d<2;d++){const r=h(k*5.3+d*17);if(r>.55*o.amt+.1)continue;
-      const cw=ctx.measureText(L[i]).width,x=x0+ctx.measureText(L.slice(0,i)).width+cw*(.25+.5*h(k*9+d));
+      const cw=ctx.measureText(L[i]).width,x=x0+PX(L,i)+cw*(.25+.5*h(k*9+d));
       const del=h(k*2+d*3)*1.2,len=size*(.35+1.1*h(k+d*7))*o.amt*(1-(1-cl((t-del)/2.4))**2);if(len<=0)continue;
       const w=size*(.05+.04*h(k*4+d)),y=cy+size*.28;
       const gr=ctx.createLinearGradient(0,y,0,y+len);gr.addColorStop(0,"#b00018");gr.addColorStop(1,"#6e0010");
       ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w*.4,y+len);ctx.arc(x,y+len,w*.75,0,Math.PI);ctx.closePath();ctx.fill();
       ctx.fillStyle="rgba(255,120,130,.35)";ctx.fillRect(x-w*.25,y,w*.15,len*.8)}}}}
-  if(fx.liquid){k=0;const fc=paint(o.fm,o.fs,o.fa,0,0);for(let li=0;li<lines.length;li++){const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
+  if(fx.liquid){k=0;const fc=o.fm==="n"?(o.sm==="n"?"rgba(0,0,0,0)":paint(o.sm,o.ss,o.sa,0,0)):paint(o.fm,o.fs,o.fa,0,0);for(let li=0;li<lines.length;li++){const L=lines[li],lw=LW(L),x0=W/2-lw/2,cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){if(L[i]===" ")continue;for(let d=0;d<2;d++){if(h(k*4.7+d*13)>.5*o.amt+.15)continue;
-      const cw=ctx.measureText(L[i]).width,x=x0+ctx.measureText(L.slice(0,i)).width+cw*(.2+.6*h(k*8+d));
+      const cw=ctx.measureText(L[i]).width,x=x0+PX(L,i)+cw*(.2+.6*h(k*8+d));
       const P=2.4+1.4*h(k*3+d),c=t-h(k*2+d*5)*1.5;if(c<0)continue;const f=(c%P)/P;
       const Lmax=size*(.3+.7*h(k+d*9))*o.amt,w=size*(.06+.05*h(k*6+d)),y=cy+size*.3;
       let len,dropY=-1;if(f<.62)len=Lmax*(1-(1-f/.62)**2);else{const q=(f-.62)/.38;len=Lmax*(1-.75*Math.min(1,q*3));dropY=y+Lmax+(q*P)**2*size*3}
@@ -478,7 +482,7 @@ function frame(now){
   if(st.play)st.tp=(now-st.t0)/1000;
   const t=(st.tp%Math.max(dur,1))*o.spd;
   const W=pv.width,H=pv.height;
-  if(W){ground(pctx,W,H);render(pctx,W,H,t,{...o,pos:"c"},cur(),W/1920)}
+  if(W){ground(pctx,W,H);render(pctx,W,H,t,o,cur(),W/1920)}
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
   const to={...o,text:"BOO!",pos:"c",size:560,sw:Math.min(o.sw,10)};
   for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
