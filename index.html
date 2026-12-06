@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796599339">
+<meta name="fi-ver" content="1796599571">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -154,11 +154,15 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .mdhint{font:500 12px Montserrat,sans-serif;color:var(--mut);margin:10px 0 0}
 .md span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.md i{font:500 11px Montserrat,sans-serif;color:var(--mut);font-style:normal}
 .sfxc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sfxc .chip[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
-.tlw{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px;user-select:none;-webkit-user-select:none;box-shadow:0 -6px 28px rgba(0,0,0,.45)}
-.tlw.min .tlbody,.tlw.min .tlclip,.tlw.min .tlhint{display:none}.tlw.min{max-height:none}
+.tlw{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px;user-select:none;-webkit-user-select:none;box-shadow:0 -6px 28px rgba(0,0,0,.45)}
+.tlw.min .tlmain,.tlw.min .tlclip,.tlw.min .tlhint{display:none}.tlw.min{max-height:none}
 .tlbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;font:600 12px Montserrat,sans-serif;color:var(--mut)}
 .tlbar .seg button{font-size:12px}.tltime{font:700 13px ui-monospace,monospace;color:var(--ink)}.tlzl input{width:90px;vertical-align:middle}.tlhint{flex-basis:100%;font-weight:500}
-.tlbody{overflow:auto;max-height:280px;position:relative;border-radius:8px;background:rgba(0,0,0,.18)}
+.tlmain{display:flex;gap:10px;align-items:stretch}.tlmon{flex:none;display:flex;flex-direction:column;gap:6px;align-items:center}
+.tlmon canvas{display:block;aspect-ratio:var(--ar,16/9);width:min(40vw,calc(210px * var(--arn,1.7778)));max-height:210px;object-fit:contain;background:#000;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.tlmonb{display:flex;gap:6px;align-items:center}.tlmonb .chip{padding:4px 12px}
+.tlbody{flex:1;min-width:0;overflow:auto;max-height:250px;position:relative;border-radius:8px;background:rgba(0,0,0,.18)}
+@media (max-width:760px){.tlmain{flex-direction:column}.tlmon canvas{width:min(92vw,calc(170px * var(--arn,1.7778)))}}
 .tlin{position:relative;min-width:100%}
 .tlrow,.tlruler{display:flex;height:30px;border-top:1px solid var(--line)}.tlruler{height:20px;border-top:0}
 .tlname{position:sticky;left:0;z-index:3;width:110px;flex:none;display:flex;align-items:center;padding:0 6px;font:600 11.5px Montserrat,sans-serif;color:var(--ink);background:var(--chipbg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box;border-right:1px solid var(--line)}
@@ -172,7 +176,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .tlw.cut .tlc,.tlw.cut .tlh{cursor:crosshair}
 .tlhead{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pink);pointer-events:none;z-index:4}
 .tlhead:before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--pink)}
-.tlcutl{position:absolute;top:20px;bottom:0;width:0;border-left:2px dashed #fff;pointer-events:none;z-index:4}
+.tlcutl{position:absolute;top:20px;bottom:0;width:0;border-left:2px dashed #fff;pointer-events:none;z-index:4}.tlcutl.snap{border-left-color:var(--pink);border-left-style:solid}
 .tlghost{position:fixed;z-index:9999;pointer-events:none;padding:4px 9px;border-radius:7px;background:var(--pink);color:#fff;font:700 12px Montserrat,sans-serif;transform:translate(12px,12px)}
 .tlw.drop .tlbody{outline:2px dashed var(--pink);outline-offset:-2px}
 .tlclip{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
@@ -365,7 +369,7 @@ body.dropping .dropov{display:grid}
       <button class="chip" id="tlSplit" type="button" title="Divide o pedaço selecionado onde está a agulha">✂ Dividir na agulha</button><span class="tltime" id="tlTime">0,00 s</span><button class="chip" id="tlMin" type="button" title="Recolher ou abrir a timeline" style="margin-left:auto">▾ Recolher</button>
       <label class="tlzl">Zoom <input type="range" id="tlZoom" min="1" max="8" step="0.5" value="1"></label>
       <span class="tlhint">Arraste textos, imagens e sons das listas (ou arquivos do PC) para cá · Delete apaga o pedaço · Alt desliga o ímã</span></div>
-     <div class="tlbody" id="tlBody"><div class="tlin" id="tlIn"><div class="tlruler"><div class="tlname">⏱ Tempo</div><div class="tlticks" id="tlTicks"></div></div><div id="tlTracks"></div><div class="tlhead" id="tlHead"></div><div class="tlcutl hide" id="tlCutL"></div></div></div>
+     <div class="tlmain"><div class="tlmon"><canvas id="tlMon" title="Clique para tocar/pausar (ou aperte espaço)"></canvas><div class="tlmonb"><button class="chip" id="tlStart" type="button" title="Voltar ao começo">⏮</button><button class="chip" id="tlPP" type="button" title="Tocar/pausar (espaço)">⏸</button><span class="tltime" id="tlTime2">0,00 s</span></div></div><div class="tlbody" id="tlBody"><div class="tlin" id="tlIn"><div class="tlruler"><div class="tlname">⏱ Tempo</div><div class="tlticks" id="tlTicks"></div></div><div id="tlTracks"></div><div class="tlhead" id="tlHead"></div><div class="tlcutl hide" id="tlCutL"></div></div></div></div>
      <div class="tlclip hide" id="tlClip"><div class="tlbar" style="margin:0"><b id="tlCN" style="color:var(--ink)"></b><span id="tlCT"></span><button class="chip" id="tlCDel" type="button">Excluir pedaço</button></div><div id="tlCFx"></div></div>
     </div>
   </div>
@@ -1307,7 +1311,7 @@ function frame(now){
   const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));st.sndTick&&st.sndTick(T,st.play&&!document.hidden&&mode!=="trans");st.tlTick&&st.tlTick(T);
   const W=pv.width,H=pv.height;
   if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),SCF(W,H),mode);syncEd(o);whPos();st.mdSel&&st.mdSel();st.txSel&&st.txSel()}
-  st.pipDraw&&st.pipDraw();
+  st.pipDraw&&st.pipDraw();st.tlMon&&st.tlMon();
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
   const to={...o,wp:null,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
   if(st.tab==="tr"){const C=TC(),pp=reduce||st.trOff?.3:((now/1000)%2.6)/2;for(const tl of trTiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
@@ -1957,13 +1961,17 @@ addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;c
  TK.addEventListener("pointerup",()=>seek=false);TK.addEventListener("pointercancel",()=>seek=false);
  // pedaços: selecionar, mover, aparar, cortar
  TRK.addEventListener("pointerdown",e=>{if(e.button!==0)return;const row=e.target.closest(".tlrow");if(!row||e.target.closest(".tlname"))return;const k=row.dataset.k,i=+row.dataset.i,cd=e.target.closest(".tlc"),t=tOfX(e.clientX);
-   if(tool==="c"){if(cd)split(k,i,+cd.dataset.j,t);return}
+   if(tool==="c"){if(cd){const q=razor(e.clientX);split(k,i,+cd.dataset.j,q.t)}return}
    if(!cd){select(null);return}
    const j=+cd.dataset.j,L=getC(k,i);if(!(sel&&sel.k===k&&sel.i===i&&sel.j===j)){sel={k,i,j};clipUI()}TRK.querySelectorAll(".tlc.sel").forEach(x=>x.classList.remove("sel"));cd.classList.add("sel");
    const h=e.target.closest(".tlh");drag={k,i,j,L0:L,x0:e.clientX,mode:h?(h.classList.contains("l")?"l":"r"):"m",el:cd,mv:false};e.preventDefault();try{TRK.setPointerCapture(e.pointerId)}catch(_){}});
+ const nowT=()=>st.tp%Math.max(tlDur(),1);
+ // lâmina (C): gruda na agulha e nas pontas dos pedaços
+ const razor=x=>{const t=tOfX(x),r=IN.getBoundingClientRect(),px=x-r.left;let best=null,bd=12;const ph=nowT();{const d=Math.abs(xOfT(ph)-px);if(d<=bd){bd=d;best=ph}}
+   if(best==null&&!window.event?.altKey)for(const el of els())for(const c of getC(el.k,el.i))for(const v of [c.s,c.e]){const d=Math.abs(xOfT(v)-px);if(d<bd*.6){bd=d;best=v}}return best==null?{t,snap:false}:{t:best,snap:true}};
  const edges=(k,i,j)=>{const out=[0,tlDur(),st.tp%Math.max(tlDur(),1)];for(const el of els())getC(el.k,el.i).forEach((c,jj)=>{if(el.k===k&&el.i===i&&jj===j)return;out.push(c.s,c.e)});return out};
  TRK.addEventListener("pointermove",e=>{
-   if(tool==="c"&&!drag){if(e.target.closest(".tlc")){CL.classList.remove("hide");CL.style.left=xOfT(tOfX(e.clientX))+"px"}else CL.classList.add("hide")}
+   if(tool==="c"&&!drag){if(e.target.closest(".tlc")){const q=razor(e.clientX);CL.classList.remove("hide");CL.classList.toggle("snap",q.snap);CL.style.left=xOfT(q.t)+"px"}else CL.classList.add("hide")}
    if(!drag)return;if(!drag.mv&&Math.abs(e.clientX-drag.x0)<3)return;drag.mv=true;const D=tlDur(),dt=(e.clientX-drag.x0)/lw()*D;
    const L=JSON.parse(JSON.stringify(drag.L0)),c=L[drag.j],c0=drag.L0[drag.j],prev=drag.j>0?L[drag.j-1].e:0,next=drag.j<L.length-1?L[drag.j+1].s:D,len=c0.e-c0.s;
    const th=8/lw()*D,E=e.altKey?[]:edges(drag.k,drag.i,drag.j),sn=v=>{let b=v,bd=th;for(const x of E){const d=Math.abs(x-v);if(d<bd){bd=d;b=x}}return b};
@@ -1992,7 +2000,13 @@ addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;c
  W0.addEventListener("drop",e=>{if(st.tlOn)st.tlDrop={t:tOfX(e.clientX),at:Date.now()}});
  const newCheck=()=>{const ids=new Set([...st.M.map(m=>"m:"+m.id),...(st.S||[]).map(a=>"a:"+a.id)]);
    if(known&&st.tlDrop&&Date.now()-st.tlDrop.at<15000)for(const id of ids)if(!known.has(id)){const k=id[0],x=id.slice(2),i=k==="m"?st.M.findIndex(m=>m.id===x):st.S.findIndex(a=>a.id===x);if(i>=0)placeAt(k,i,st.tlDrop.t)}known=ids};
- st.tlTick=T=>{if(!st.tlOn)return;newCheck();if(!drag&&mkSig()!==sig)ui();const D=tlDur();HD.style.left=xOfT(Math.min(D,T))+"px";$("tlTime").textContent=fmt(T)+" / "+fmt(D)};
+ const MON=$("tlMon"),mx=MON.getContext("2d");
+ st.tlMon=()=>{if(!st.tlOn||W0.classList.contains("min"))return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(MON.clientWidth*d),h=Math.round(MON.clientHeight*d);if(!w||!h)return;if(MON.width!==w||MON.height!==h){MON.width=w;MON.height=h}
+   mx.clearRect(0,0,w,h);try{mx.drawImage(pv,0,0,w,h)}catch(e){}};
+ MON.onclick=()=>$("play").click();$("tlPP").onclick=()=>$("play").click();$("tlStart").onclick=()=>$("restart").click();
+ st.tlTick=T=>{if(!st.tlOn)return;newCheck();if(!drag&&mkSig()!==sig)ui();const D=tlDur(),hx=xOfT(Math.min(D,T));HD.style.left=hx+"px";const tx=fmt(T)+" / "+fmt(D);$("tlTime").textContent=tx;$("tlTime2").textContent=tx;$("tlPP").textContent=st.play?"⏸":"▶";
+   // a timeline acompanha a agulha enquanto toca
+   if(st.play&&!drag&&!seek){const L0=BODY.scrollLeft+NW+10,R0=BODY.scrollLeft+BODY.clientWidth-20;if(hx>R0||hx<L0)BODY.scrollLeft=Math.max(0,hx-NW-20)}};
  show()}
 // ---------- girar com o mouse (fora dos cantos) e caixa de transformação do texto: mover, aumentar, esticar e girar como nas imagens
 function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.target.closest("u");if(!u||!box.contains(u))return;const o=start();if(!o)return;e.preventDefault();e.stopPropagation();u.setPointerCapture(e.pointerId);
