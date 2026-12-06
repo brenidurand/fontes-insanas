@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796587855">
+<meta name="fi-ver" content="1796587975">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -400,6 +400,9 @@ function angleWire(id,onPaint){const r=$(id),nn=$(id+"N"),C=$(id+"C");
   C.addEventListener("click",e=>{const b=e.target.closest("button");if(b){r.value=b.dataset.a;r.dispatchEvent(new Event("input"))}});
   return sync}
 const MAXC=5;
+// lista recolhível com setinha: mostra 8 itens fechada e todos aberta; lembra o estado
+function collapsible(btn,list,total,key,what){const setO=open=>{$(btn).setAttribute("aria-expanded",open);$(list).classList.toggle("closed",!open);$(btn+"").querySelector(".cnt").textContent=open?"(clique para esconder)":`(mostrando 8 de ${total}, clique para ver ${what})`;try{localStorage.setItem(key,open?"1":"0")}catch(e){}};
+  let o0=false;try{o0=localStorage.getItem(key)==="1"}catch(e){}setO(o0);$(btn).onclick=()=>setO($(btn).getAttribute("aria-expanded")!=="true")}
 function colorUI(p,title,d){
   const slot=i=>i===1?p:p+i;
   $("c"+p[0].toUpperCase()+p.slice(1)).outerHTML=`<div class="cbox" id="box-${p}">
@@ -410,7 +413,7 @@ function colorUI(p,title,d){
     <div class="gbar" id="${p}Bar"></div>
     ${angleUI(p+"Ang","Ângulo do degradê",0)}
     <p class="sub" id="${p}SugT"></p><div class="chips" id="${p}Sug"></div>
-    <p class="sub">Degradês prontos</p><div class="chips" id="${p}Pre"></div>
+    <button class="more" id="${p}More" type="button" aria-expanded="false" aria-controls="${p}Pre"><span class="arw" aria-hidden="true">▸</span> Degradês prontos <span class="cnt" id="${p}Cnt"></span></button><div class="chips closed" id="${p}Pre"></div>
    </div></div>`;
   const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("input"))};
   const cols=()=>{const n=+$(p+"N").value;return Array.from({length:n},(_,i)=>$(slot(i+1)).value)};
@@ -426,6 +429,7 @@ function colorUI(p,title,d){
     $(p+"Add").classList.toggle("hide",n>=MAXC);$(p+"Add").textContent=`+ Adicionar cor (${n} de ${MAXC})`;
     angSync();sug()};
   $(p+"Pre").innerHTML=PRESETS.map(([nm,c],i)=>`<button class="pre" data-i="${i}" title="${nm} (${c.length} cores)" aria-label="Degradê ${nm}" style="background:linear-gradient(90deg,${c.join(",")});${c.length>2?"width:58px":""}"></button>`).join("");
+  collapsible(p+"More",p+"Pre",PRESETS.length,"fi_deg_"+p,"todos");
   $(p+"-s").onclick=()=>set(p+"Mode","s");$(p+"-g").onclick=()=>set(p+"Mode","g");$(p+"-n").onclick=()=>set(p+"Mode","n");
   $(p+"Add").onclick=()=>{const n=+$(p+"N").value;if(n>=MAXC)return;const prev=$(slot(n)).value,[H,S,L]=toHsl(prev);$(slot(n+1)).value=toHex(H+40,Math.max(S,55),Math.min(Math.max(L,35),70));set(p+"N",n+1);set(slot(n+1),$(slot(n+1)).value)};
   $("box-"+p).addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const r=+b.dataset.rm,n=+$(p+"N").value;for(let i=r;i<n;i++)$(slot(i)).value=$(slot(i+1)).value;set(p+"N",n-1);set(p,$(p).value)});
@@ -794,8 +798,7 @@ const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id==
 const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
 trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;selTr(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 $("tcPre").innerHTML=TP.map(([nm,c],i)=>`<button class="tcp" data-i="${i}" title="Paleta ${nm}"><i>${c.map(v=>`<b style="background:${v}"></b>`).join("")}</i>&nbsp;${nm}</button>`).join("");
-{const setMore=open=>{$("tcMore").setAttribute("aria-expanded",open);$("tcPre").classList.toggle("closed",!open);$("tcCnt").textContent=open?"(clique para esconder)":`(mostrando 8 de ${TP.length}, clique para ver todas)`;try{localStorage.setItem("fi_pal",open?"1":"0")}catch(e){}};
- let o0=false;try{o0=localStorage.getItem("fi_pal")==="1"}catch(e){}setMore(o0);$("tcMore").onclick=()=>setMore($("tcMore").getAttribute("aria-expanded")!=="true")}
+collapsible("tcMore","tcPre",TP.length,"fi_pal","todas");
 $("tcPre").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;TP[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
 $("exMode").addEventListener("input",()=>{goLabel();restart()});
 // cores recomendadas para a transição, combinando com as cores do texto (teoria das cores)
