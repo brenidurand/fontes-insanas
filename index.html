@@ -22,7 +22,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserr
 .wrap{max-width:1240px;margin:0 auto}
 header h1{font:800 clamp(32px,4.6vw,48px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.by{display:inline-block;margin:6px 0 0;font:300 17px Montserrat,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--pink);background:linear-gradient(100deg,var(--pink) 0%,var(--pink) 40%,var(--shine) 50%,var(--pink) 60%,var(--pink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,45,149,.35))}
+.made{margin:6px 0 0;font:300 17px/1.4 Montserrat,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.by{display:inline-block;font:300 17px Montserrat,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--pink);background:linear-gradient(100deg,var(--pink) 0%,var(--pink) 40%,var(--shine) 50%,var(--pink) 60%,var(--pink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,45,149,.35))}
 .by:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
 .by:focus-visible{outline:2px solid var(--pink2);outline-offset:3px;border-radius:4px}
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
@@ -112,7 +113,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 <body>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
-<a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></div>
+<p class="made">Feito por: <a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></p></div>
 <button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button>
 </div></header>
 
