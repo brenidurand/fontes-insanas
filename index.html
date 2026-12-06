@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796595416">
+<meta name="fi-ver" content="1796595919">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -142,7 +142,10 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .fxc button{all:unset;cursor:pointer;padding:5px 4px 5px 11px;font:600 12.5px Montserrat,sans-serif;color:var(--ink)}.fxc button+button{padding:5px 10px 5px 6px;color:var(--mut);font-size:15px;line-height:1}
 .fxc button+button:hover{color:var(--pink2)}.fxc[aria-current=true]{border-color:var(--pink);background:rgba(255,45,149,.16)}.fxc button:focus-visible{outline:2px solid var(--pink2);outline-offset:-2px}
 .mdfxm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 13px Montserrat,sans-serif}.fxc .fxfix{font-size:11px;margin-left:4px;opacity:.8}
-.mdfxadd select{width:100%}
+.pick{position:relative}.pki{width:100%;box-sizing:border-box}
+.pkl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 14px 36px rgba(0,0,0,.5);padding:4px}
+.pko{padding:7px 10px;border-radius:7px;cursor:pointer;display:flex;flex-direction:column;gap:1px}.pko b{font:700 13px Montserrat,sans-serif;color:var(--ink)}.pko span{font:500 11.5px Montserrat,sans-serif;color:var(--mut)}
+.pko[aria-selected=true],.pko:hover{background:rgba(255,45,149,.16)}.pke{padding:10px;font:500 13px Montserrat,sans-serif;color:var(--mut)}
 .mdbg{margin:12px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .mdck{display:flex!important;gap:8px;align-items:flex-start;margin-top:10px!important;font:500 12.5px Montserrat,sans-serif!important;color:var(--mut)}
 .md{touch-action:none;user-select:none}.md b.gr{font:700 14px/1 monospace;color:var(--mut);cursor:grab;letter-spacing:-2px;padding:0 2px}
@@ -187,6 +190,9 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .rcur .rl i{width:20px;height:20px;border-radius:50%;background:#333 center/cover;display:grid;place-items:center;font:800 10px Montserrat,sans-serif;font-style:normal}
 .msel{position:absolute;left:0;top:0;z-index:6;border:1.5px solid #ff2d95;box-sizing:border-box;pointer-events:none;transform-origin:50% 50%}
 .msel i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;box-sizing:border-box;background:#fff;border:2px solid #ff2d95;border-radius:3px;pointer-events:auto;touch-action:none}
+.msel u{position:absolute;width:28px;height:28px;pointer-events:auto;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M19 12a7 7 0 1 1-2.05-4.95' fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M19 12a7 7 0 1 1-2.05-4.95' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M20.5 3.5v5h-5z' fill='%23fff' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 12 12, grab}
+.msel u[data-r=nw]{left:-30px;top:-30px}.msel u[data-r=ne]{right:-30px;top:-30px}.msel u[data-r=se]{right:-30px;bottom:-30px}.msel u[data-r=sw]{left:-30px;bottom:-30px}
+.tsel{border-style:dashed;border-color:#22d3ee}.tsel i{border-color:#22d3ee}
 .msel i[data-h=nw]{left:0;top:0;cursor:nwse-resize}.msel i[data-h=n]{left:50%;top:0;cursor:ns-resize}.msel i[data-h=ne]{left:100%;top:0;cursor:nesw-resize}.msel i[data-h=e]{left:100%;top:50%;cursor:ew-resize}
 .msel i[data-h=se]{left:100%;top:100%;cursor:nwse-resize}.msel i[data-h=s]{left:50%;top:100%;cursor:ns-resize}.msel i[data-h=sw]{left:0;top:100%;cursor:nesw-resize}.msel i[data-h=w]{left:0;top:50%;cursor:ew-resize}
 .msel i[data-h=n],.msel i[data-h=s],.msel i[data-h=e],.msel i[data-h=w]{border-radius:50%}
@@ -288,7 +294,7 @@ body.dropping .dropov{display:grid}
 <div class="grid">
 <section>
   <div class="stagew" id="stagew">
-   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas><svg class="gdl" id="gdl" aria-hidden="true"></svg><div class="msel hide" id="mdSel" aria-hidden="true"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div><svg class="whl hide" id="whl" aria-hidden="true"><polyline id="whp" fill="none" stroke="#ff2d95" stroke-width="2" stroke-dasharray="6 5"/></svg>
+   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas><svg class="gdl" id="gdl" aria-hidden="true"></svg><div class="msel hide" id="mdSel" aria-hidden="true"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i><u data-r="nw"></u><u data-r="ne"></u><u data-r="se"></u><u data-r="sw"></u></div><div class="msel tsel hide" id="txSel" aria-hidden="true"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i><u data-r="nw"></u><u data-r="ne"></u><u data-r="se"></u><u data-r="sw"></u></div><svg class="whl hide" id="whl" aria-hidden="true"><polyline id="whp" fill="none" stroke="#ff2d95" stroke-width="2" stroke-dasharray="6 5"/></svg>
     <textarea id="ted" class="ted" spellcheck="false" aria-label="Escreva o texto da legenda direto na prévia" title="Clique para escrever"></textarea>
     <span class="edhint" aria-hidden="true">✎ Clique no texto para escrever · arraste para mover</span></div>
    <div class="edbar" id="edbar"><label for="edFont">Fonte</label><select id="edFont" aria-label="Fonte"></select><button class="chip" id="edOk" type="button">Pronto</button></div>
@@ -330,8 +336,8 @@ body.dropping .dropov{display:grid}
       <p class="sub" style="margin-top:0">Modelos prontos</p><div class="dwchips" id="dwPre"></div>
       <div class="row"><div><label for="dArc">Arco <span class="val" id="dArcV"></span></label><input type="range" id="dArc" min="-100" max="100" step="1" value="0"></div><div><label for="dBulge">Inflar <span class="val" id="dBulgeV"></span></label><input type="range" id="dBulge" min="-100" max="100" step="1" value="0"></div></div>
       <div class="row"><div><label for="dPersp">Perspectiva <span class="val" id="dPerspV"></span></label><input type="range" id="dPersp" min="-100" max="100" step="1" value="0"></div><div><label for="dWave">Onda <span class="val" id="dWaveV"></span></label><input type="range" id="dWave" min="-100" max="100" step="1" value="0"></div></div>
-      <div class="row"><div><label for="dSkew">Inclinar <span class="val" id="dSkewV"></span></label><input type="range" id="dSkew" min="-60" max="60" step="1" value="0"></div><div><label for="dRot">Girar <span class="val" id="dRotV"></span></label><input type="range" id="dRot" min="-45" max="45" step="1" value="0"></div></div>
-      <div class="row"><div><label for="dSW">Largura <span class="val" id="dSWV"></span></label><input type="range" id="dSW" min="50" max="200" step="1" value="100"></div><div><label for="dSH">Altura <span class="val" id="dSHV"></span></label><input type="range" id="dSH" min="50" max="200" step="1" value="100"></div></div>
+      <div class="row"><div><label for="dSkew">Inclinar <span class="val" id="dSkewV"></span></label><input type="range" id="dSkew" min="-60" max="60" step="1" value="0"></div><div><label for="dRot">Girar <span class="val" id="dRotV"></span></label><input type="range" id="dRot" min="-180" max="180" step="1" value="0"></div></div>
+      <div class="row"><div><label for="dSW">Largura <span class="val" id="dSWV"></span></label><input type="range" id="dSW" min="10" max="400" step="1" value="100"></div><div><label for="dSH">Altura <span class="val" id="dSHV"></span></label><input type="range" id="dSH" min="10" max="400" step="1" value="100"></div></div>
       <div class="row"><div><label for="dFollow">Letras giram junto com a curva</label><select id="dFollow"><option value="1">Sim</option><option value="0">Não</option></select></div><div style="display:flex;align-items:flex-end;gap:8px"><button class="chip" id="dFlat" type="button">Zerar pontos</button><button class="chip" id="dZero" type="button">Zerar tudo</button></div></div>
       <input type="hidden" id="dCurve" value="0,0,0,0,0">
     </div>
@@ -354,11 +360,19 @@ body.dropping .dropov{display:grid}
         </div>
         <div class="mdfx" id="mdFxW"><div class="mdfxh"><b>🎬 Animações deste arquivo</b><span id="mdFxN"></span></div>
           <div class="mdfxl" id="mdFxL"></div>
-          <div class="mdfxadd"><select id="mdFxAdd" aria-label="Adicionar animação a este arquivo"></select></div>
+          <div class="mdfxadd" id="mdFxAdd"></div>
           <div class="hide" id="mdFxCtl" style="margin-top:10px"><div class="mdfxm"><span><b id="mdFxNm"></b>:</span><span class="seg"><button id="mdFxM0" type="button" aria-pressed="true">Animada</button><button id="mdFxM1" type="button" aria-pressed="false">Fixa (parada)</button></span></div>
             <div class="row" style="margin-top:8px"><div><label for="mdFxA">Intensidade <span class="val" id="mdFxAV"></span></label><input type="range" id="mdFxA" min="0.1" max="2.5" step="0.1" value="1"></div>
             <div id="mdFxSW"><label for="mdFxS">Velocidade <span class="val" id="mdFxSV"></span></label><input type="range" id="mdFxS" min="0.2" max="3" step="0.1" value="1"></div>
             <div id="mdFxPW" class="hide"><label for="mdFxP" title="Qual momento da animação fica congelado">Pose <span class="val" id="mdFxPV"></span></label><input type="range" id="mdFxP" min="0" max="3" step="0.05" value="1"></div></div></div></div>
+        <div class="mdfx" id="mdTrW"><div class="mdfxh"><b>🎞️ Transições deste arquivo</b><span id="mdTrN"></span></div>
+          <div class="mdfxl" id="mdTrL"></div><div class="mdfxadd" id="mdTrAdd"></div>
+          <div class="hide" id="mdTrCtl" style="margin-top:10px"><div class="mdfxm"><span><b id="mdTrNm"></b>:</span><span class="seg"><button id="mdTrM0" type="button" aria-pressed="true">Animada</button><button id="mdTrM1" type="button" aria-pressed="false">Fixa (parada)</button></span></div>
+            <div class="row" style="margin-top:8px"><div><label for="mdTrA">Intensidade <span class="val" id="mdTrAV"></span></label><input type="range" id="mdTrA" min="0.1" max="1" step="0.05" value="1"></div>
+            <div id="mdTrSW"><label for="mdTrS">Velocidade <span class="val" id="mdTrSV"></span></label><input type="range" id="mdTrS" min="0.2" max="3" step="0.1" value="1"></div>
+            <div id="mdTrPW" class="hide"><label for="mdTrP">Pose <span class="val" id="mdTrPV"></span></label><input type="range" id="mdTrP" min="0" max="1" step="0.01" value="0.3"></div></div>
+            <div class="row" id="mdTrWW" style="margin-top:8px"><div><label for="mdTrWh">Quando</label><select id="mdTrWh"><option value="i">Na entrada</option><option value="f">Na saída</option><option value="a">Na entrada e na saída</option></select></div><div></div></div>
+            <p class="sub" style="margin:6px 0 0;font-weight:500">A transição acontece dentro do arquivo, com as cores e a duração escolhidas na aba <b>Transições</b>.</p></div></div>
         <div id="mdBgW" class="mdbg hide"><div class="lyact" style="margin-top:0"><button class="chip go2" id="mdBg" type="button">✨ Remover fundo</button><button class="chip hide" id="mdBgOrig" type="button">↺ Voltar ao original</button></div>
           <div id="mdBgT" class="hide" style="margin-top:10px"><label for="mdBgS">Força da remoção <span class="val" id="mdBgSV"></span></label><input type="range" id="mdBgS" min="5" max="120" step="1" value="42">
           <label class="mdck"><input type="checkbox" id="mdBgIn" checked> Apagar também o xadrez/fundo que ficou preso por dentro (ex.: o meio de um círculo)</label></div>
@@ -367,7 +381,7 @@ body.dropping .dropov{display:grid}
         <div id="mdSndW" class="hide" style="margin-top:12px"><div class="row" style="margin-top:0"><div><label>Som do vídeo</label><span class="seg"><button id="mdSnd0" type="button" aria-pressed="true">Desligado</button><button id="mdSnd1" type="button" aria-pressed="false">Ligado</button></span></div>
           <div><label for="mdVol">Volume <span class="val" id="mdVolV"></span></label><input type="range" id="mdVol" min="0" max="100" step="1" value="100"></div></div>
           <p class="sub" style="margin:6px 0 0;font-weight:500">Com o som ligado, ele toca na prévia e vai junto no <b>.mov</b> e no <b>.mp4</b> exportados (o GIF não tem som).</p></div>
-        <p class="sub" style="margin:10px 0 0;font-weight:500">Na prévia: arraste para mover. Puxe um canto ou uma borda para aumentar <b>só para aquele lado</b>, sem deformar. Segure <kbd>Alt</kbd> para aumentar <b>igual para todos os lados</b>, ou <kbd>Shift</kbd> para <b>esticar</b> (deformar) só aquele lado. <kbd>Ctrl</kbd> desliga o ímã. <kbd>Delete</kbd> apaga o que você clicou.</p>
+        <p class="sub" style="margin:10px 0 0;font-weight:500">Na prévia: arraste para mover. Para <b>girar</b>, pare o mouse logo fora de um canto e arraste (<kbd>Shift</kbd> gira de 15 em 15°). Puxe um canto ou uma borda para aumentar <b>só para aquele lado</b>, sem deformar. Segure <kbd>Alt</kbd> para aumentar <b>igual para todos os lados</b>, ou <kbd>Shift</kbd> para <b>esticar</b> (deformar) só aquele lado. <kbd>Ctrl</kbd> desliga o ímã. <kbd>Delete</kbd> apaga o que você clicou.</p>
         <div class="lyact"><button class="chip" id="mdC" type="button">Centralizar</button><button class="chip" id="mdFit" type="button">Tela inteira</button><button class="chip" id="mdUp" type="button">Trazer para frente</button><button class="chip" id="mdDown" type="button">Mandar para trás</button><button class="chip" id="mdDel" type="button">Excluir</button></div>
       </div>
       <p class="lymsg hide" id="mdMsg" role="status"></p>
@@ -391,11 +405,11 @@ body.dropping .dropov{display:grid}
       <div><label for="pos">Posição no vídeo</label><select id="pos"><option value="c">Centro</option><option value="b">Embaixo</option><option value="t">Em cima</option></select></div>
     </div>
     <div class="row">
-      <div><label for="offX">Mover para os lados <span class="val" id="offXV"></span></label><input type="range" id="offX" min="-50" max="50" step="0.1" value="0"></div>
-      <div><label for="offY">Mover para cima/baixo <span class="val" id="offYV"></span></label><input type="range" id="offY" min="-50" max="50" step="0.1" value="0"></div>
+      <div><label for="offX">Mover para os lados <span class="val" id="offXV"></span></label><input type="range" id="offX" min="-100" max="100" step="0.1" value="0"></div>
+      <div><label for="offY">Mover para cima/baixo <span class="val" id="offYV"></span></label><input type="range" id="offY" min="-100" max="100" step="0.1" value="0"></div>
     </div>
     <div class="row">
-      <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="40" max="240" value="120"></div>
+      <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="10" max="600" value="120"></div>
       <div><label for="sw">Contorno <span class="val" id="swV"></span></label><input type="range" id="sw" min="0" max="20" value="6"></div>
     </div>
     <div class="row" style="grid-template-columns:minmax(0,1fr)">
@@ -694,6 +708,16 @@ const opt=g=>{const v=g?(id=>g[id]??DEF[id]):(id=>$(id).value),f=fobj(v("font"))
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
 const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s";$("offXV").textContent=Math.round($("offX").value)+"%";$("offYV").textContent=Math.round($("offY").value)+"%";for(const k of ["dArc","dBulge","dPersp","dWave"])$(k+"V").textContent=$(k).value;for(const k of ["dSkew","dRot"])$(k+"V").textContent=$(k).value+"°";for(const k of ["dSW","dSH"])$(k+"V").textContent=$(k).value+"%"};
 
+function mkPick(box,items,onPick,ph){box.classList.add("pick");box.innerHTML='<input type="search" class="pki" autocomplete="off" spellcheck="false"><div class="pkl hide" role="listbox"></div>';
+  const inp=box.querySelector("input"),L=box.querySelector(".pkl"),norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),all=[...items].sort((a,b)=>a.n.localeCompare(b.n,"pt",{sensitivity:"base"}));let act=0,cur=[];
+  inp.placeholder=ph;inp.setAttribute("aria-label",ph);
+  const show=()=>{const q=norm(inp.value.trim());cur=all.filter(i=>!q||norm(i.n).includes(q)||norm(i.d).includes(q));act=Math.max(0,Math.min(act,cur.length-1));L.innerHTML=cur.length?"":'<div class="pke">Nada encontrado</div>';
+    cur.forEach((it,j)=>{const d=document.createElement("div");d.className="pko";d.setAttribute("role","option");d.setAttribute("aria-selected",j===act);d.innerHTML="<b></b><span></span>";d.querySelector("b").textContent=it.n;d.querySelector("span").textContent=it.d||"";d.onmousedown=e=>{e.preventDefault();pick(it.id)};L.append(d)});L.classList.remove("hide")};
+  const pick=id=>{inp.value="";L.classList.add("hide");inp.blur();onPick(id)};
+  inp.addEventListener("focus",()=>{act=0;show()});inp.addEventListener("input",()=>{act=0;show()});inp.addEventListener("blur",()=>setTimeout(()=>L.classList.add("hide"),150));
+  inp.addEventListener("keydown",e=>{const mv=d=>{e.preventDefault();act=Math.max(0,Math.min(cur.length-1,act+d));show();L.children[act]?.scrollIntoView({block:"nearest"})};
+    if(e.key==="ArrowDown")mv(1);else if(e.key==="ArrowUp")mv(-1);else if(e.key==="Enter"){e.preventDefault();if(cur[act])pick(cur[act].id)}else if(e.key==="Escape"){L.classList.add("hide");inp.blur()}});
+  return{set disabled(v){inp.disabled=v},set ph(v){inp.placeholder=v;inp.setAttribute("aria-label",v)}}}
 const SCF=(W,H)=>Math.sqrt(W*H/2073600);
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
@@ -1041,8 +1065,12 @@ function drawMediaFx(ctx,W,H,m,e,src,cx,cy,w,h0,fx,t){const t0=t,sc=SCF(W,H),S=M
 function drawMedia(ctx,W,H,front,isPv,t,T){if(isPv&&!front)MB.length=st.M.length;
   for(let i=0;i<st.M.length;i++){const m=st.M[i];if(!!m.f!==front)continue;const e=MEL[m.id];if(!e||!e.w||!e.h)continue;
     const k=Math.min(W/e.w,H/e.h)*m.s,w=e.w*k*(m.ax??1),h=e.h*k*(m.ay??1),cx=W/2+m.x*W,cy=H/2+m.y*H;
-    const fx=mFx(m);if(fx&&T!=null){ctx.save();try{drawMediaFx(ctx,W,H,m,e,mSrc(e,t),cx,cy,w,h,fx,T)}catch(err){}ctx.restore()}
+    const trs=T!=null&&Array.isArray(m.tl)&&m.tl.length?m.tl.slice(0,6).map(id=>{const tr=TR.find(r=>r.id===id&&r.f),q=(m.ts&&m.ts[id])||{};return tr?{tr,s:Math.max(.2,+q.s||1),a:q.a??1,w:q.w||"a",fix:q.fix}:null}).filter(Boolean):null;
+    let hid=false;const Du=+$("dur").value,Tb=+$("trDur").value;if(trs)for(const q of trs)if(q.fix==null){const Tt=Tb/q.s;if(q.w!=="f"&&T<Tt/2)hid=true;if(q.w!=="i"&&T>Du-Tt/2)hid=true}
+    const fx=hid?null:mFx(m);if(hid){}else if(fx&&T!=null){ctx.save();try{drawMediaFx(ctx,W,H,m,e,mSrc(e,t),cx,cy,w,h,fx,T)}catch(err){}ctx.restore()}
     else{ctx.save();ctx.globalAlpha=m.o;ctx.translate(cx,cy);if(m.r)ctx.rotate(m.r*Math.PI/180);if(m.fh||m.fv)ctx.scale(m.fh?-1:1,m.fv?-1:1);try{ctx.drawImage(mSrc(e,t),-w/2,-h/2,w,h)}catch(_){}ctx.restore()}
+    if(trs)for(const q of trs){let p=null;if(q.fix!=null)p=q.fix;else{const Tt=Tb/q.s;if(q.w!=="f"&&T<Tt)p=T/Tt;else if(q.w!=="i"&&T>Du-Tt)p=(T-(Du-Tt))/Tt}if(p==null||w<2||h<2)continue;
+      ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,q.a));ctx.translate(cx,cy);if(m.r)ctx.rotate(m.r*Math.PI/180);ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip();ctx.translate(-w/2,-h/2);try{drawTr(ctx,Math.round(w),Math.round(h),p,q.tr,TC())}catch(_){}ctx.restore()}
     if(isPv)MB[i]={cx,cy,w,h,ox:m.x*W,oy:m.y*H}}}
 async function mediaAt(t){EXT=t;for(const m of st.M){const e=MEL[m.id];if(!e||e.k!=="v")continue;const v=e.el,q=t%e.d;v.pause();if(Math.abs(v.currentTime-q)<.001&&v.readyState>=2)continue;
     await new Promise(ok=>{let done=false;const h=()=>{if(done)return;done=true;v.removeEventListener("seeked",h);ok()};v.addEventListener("seeked",h);v.currentTime=q;setTimeout(h,2000)})}}
@@ -1184,7 +1212,7 @@ function frame(now){
   if(st.play)st.tp=(now-st.t0)/1000;
   const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));
   const W=pv.width,H=pv.height;
-  if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),SCF(W,H),mode);syncEd(o);whPos();st.mdSel&&st.mdSel()}
+  if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),SCF(W,H),mode);syncEd(o);whPos();st.mdSel&&st.mdSel();st.txSel&&st.txSel()}
   st.pipDraw&&st.pipDraw();
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
   const to={...o,wp:null,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
@@ -1474,9 +1502,9 @@ ted.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();ted.b
      const sx=snap(1,bx+ox,[0,-b.w/2,b.w/2],tx),sy=snap(0,by+oy,[0,-b.h/2,b.h/2],ty);
      if(sx){ox+=sx.d;G.push({x:1,v:sx.t.v,c:sx.t.c})}if(sy){oy+=sy.d;G.push({x:0,v:sy.t.v,c:sy.t.c})}
      const cx=bx+ox,cy=by+oy;for(const q of dg.o){for(const v of [q.cx,q.cx-q.w/2,q.cx+q.w/2])if(!G.some(g=>g.x&&Math.abs(g.v-v)<1)&&[cx,cx-b.w/2,cx+b.w/2].some(a=>Math.abs(a-v)<1))G.push({x:1,v});for(const v of [q.cy,q.cy-q.h/2,q.cy+q.h/2])if(!G.some(g=>!g.x&&Math.abs(g.v-v)<1)&&[cy,cy-b.h/2,cy+b.h/2].some(a=>Math.abs(a-v)<1))G.push({x:0,v})}}
-   guides(G);if(dg.h.t==="m"){const m=st.M[dg.i];if(m){m.x=Math.max(-1,Math.min(1,ox/W));m.y=Math.max(-1,Math.min(1,oy/H))}return}const cl2=v=>Math.max(-50,Math.min(50,v));$("offX").value=cl2(ox/W*100).toFixed(2);$("offY").value=cl2(oy/H*100).toFixed(2);labels()});
+   guides(G);if(dg.h.t==="m"){const m=st.M[dg.i];if(m){m.x=Math.max(-1,Math.min(1,ox/W));m.y=Math.max(-1,Math.min(1,oy/H))}return}const cl2=v=>Math.max(-100,Math.min(100,v));$("offX").value=cl2(ox/W*100).toFixed(2);$("offY").value=cl2(oy/H*100).toFixed(2);labels()});
  const end=e=>{if(!dg)return;const d=dg;dg=null;gd.innerHTML="";ted.classList.remove("dragging");try{ted.releasePointerCapture(e.pointerId)}catch(_){}
-   st.pick=d.h.t==="m"?{t:"m"}:d.mv?{t:"t"}:null;
+   st.pick=d.h.t==="m"?{t:"m"}:{t:"t"};
    if(d.h.t==="m"){st.ms=d.i;if(!d.mv&&st.tab!=="md")setTab("md");st.mdUI&&st.mdUI();save();return}
    if(d.mv){$("offX").dispatchEvent(new Event("input"));$("offY").dispatchEvent(new Event("input"))}else{st.goLayer&&st.goLayer(d.i);ted.focus()}};
  ted.addEventListener("pointerup",end);ted.addEventListener("pointercancel",end)}
@@ -1566,7 +1594,7 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  const thumb=(c,e)=>{const x=c.getContext("2d");c.width=128;c.height=72;x.clearRect(0,0,128,72);if(!e)return;const k=Math.min(128/e.w,72/e.h);try{x.drawImage(e.k==="a"?e.fr[0]:e.el,(128-e.w*k)/2,(72-e.h*k)/2,e.w*k,e.h*k)}catch(_){}};
  const ui=()=>{const L=$("mdList");L.innerHTML="";$("mdHint").classList.toggle("hide",st.M.length<2);for(let i=st.M.length-1;i>=0;i--){const m=st.M[i],b=document.createElement("button");b.type="button";b.className="md";b.dataset.i=i;b.setAttribute("aria-pressed",i===st.ms);b.innerHTML='<b class="gr" aria-hidden="true">⋮⋮</b><canvas></canvas><span></span><i></i>';
      b.title="Clique para selecionar. Arraste para mudar a ordem (em cima = na frente).";b.querySelector("span").textContent=m.n||"arquivo";b.querySelector("i").textContent=kindName(MEL[m.id]);thumb(b.querySelector("canvas"),MEL[m.id]);b.onclick=()=>{if(sorted){sorted=false;return}st.ms=i;st.pick={t:"m"};ui()};L.append(b)}
-   const m=st.M[st.ms];$("mdCtl").classList.toggle("hide",!m);if(m){sz(m);$("mdR").value=m.r;$("mdO").value=Math.round(m.o*100);$("mdZ").value=m.f?"1":"0";$("mdUp").disabled=st.ms===st.M.length-1;fxUI(m);$("mdDown").disabled=st.ms===0;const e0=MEL[m.og||m.id]||MEL[m.id];$("mdBgW").classList.toggle("hide",!(e0&&e0.k==="i"));$("mdBgOrig").classList.toggle("hide",!m.og);$("mdBgT").classList.toggle("hide",!m.og);$("mdBg").textContent=m.og?"✨ Refazer remoção":"✨ Remover fundo";if(m.og){$("mdBgS").value=m.bgt??42;$("mdBgIn").checked=m.bgi!==false}$("mdBgSV").textContent=$("mdBgS").value;
+   const m=st.M[st.ms];$("mdCtl").classList.toggle("hide",!m);if(m){sz(m);$("mdR").value=m.r;$("mdO").value=Math.round(m.o*100);$("mdZ").value=m.f?"1":"0";$("mdUp").disabled=st.ms===st.M.length-1;fxUI(m);trUI(m);$("mdDown").disabled=st.ms===0;const e0=MEL[m.og||m.id]||MEL[m.id];$("mdBgW").classList.toggle("hide",!(e0&&e0.k==="i"));$("mdBgOrig").classList.toggle("hide",!m.og);$("mdBgT").classList.toggle("hide",!m.og);$("mdBg").textContent=m.og?"✨ Refazer remoção":"✨ Remover fundo";if(m.og){$("mdBgS").value=m.bgt??42;$("mdBgIn").checked=m.bgi!==false}$("mdBgSV").textContent=$("mdBgS").value;
      $("mdFH").setAttribute("aria-pressed",!!m.fh);$("mdFV").setAttribute("aria-pressed",!!m.fv);const iv=MEL[m.id]?.k==="v";$("mdSndW").classList.toggle("hide",!iv);$("mdSnd0").setAttribute("aria-pressed",!m.snd);$("mdSnd1").setAttribute("aria-pressed",!!m.snd);$("mdVol").value=Math.round((m.vol??1)*100)}
    $("mdLock").setAttribute("aria-pressed",st.mdLock!==false);$("mdVolV").textContent=$("mdVol").value+"%";mdAudio();
    $("mdRV").textContent=$("mdR").value+"°";$("mdOV").textContent=$("mdO").value+"%"};
@@ -1596,6 +1624,7 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
    else{m.s=C(rz.m0.s*uni(),.02,6);const f=m.s/rz.m0.s;nw=w*f;nh=hh*f}
    const cxl=ctr?0:sx*(nw-w)/2,cyl=ctr?0:sy*(nh-hh)/2,R=rz.r,dx=cxl*Math.cos(R)-cyl*Math.sin(R),dy=cxl*Math.sin(R)+cyl*Math.cos(R);m.x=rz.m0.x+dx/W;m.y=rz.m0.y+dy/H;
    st.guides&&st.guides(G);sz(m)});
+ rotDrag(sel,()=>{const m=st.M[st.ms],b=MB[st.ms];if(!m||!b)return null;const r=pv.getBoundingClientRect(),k=r.width/pv.width;return{cx:r.left+b.cx*k,cy:r.top+b.cy*k,r0:m.r||0,set:v=>{m.r=v;$("mdR").value=v;$("mdRV").textContent=v+"°"},end:()=>{ui();save()}}});
  const rze=()=>{if(!rz)return;rz=null;st.guides&&st.guides([]);ui();save()};sel.addEventListener("pointerup",rze);sel.addEventListener("pointercancel",rze);
  const ch=(k,f)=>$(k).addEventListener("input",()=>{const m=st.M[st.ms];if(!m)return;f(m,$(k).value);$("mdRV").textContent=$("mdR").value+"°";$("mdOV").textContent=$("mdO").value+"%";save()});
  const wh=(isW,m,v)=>{const ax=m.ax??1,ay=m.ay??1,cur=m.s*(isW?ax:ay)*100;if(cur<=0)return;if(st.mdLock!==false)m.s*=v/cur;else{if(isW)m.ax=v/(m.s*100);else m.ay=v/(m.s*100)}sz(m)};
@@ -1606,17 +1635,33 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  $("mdC").onclick=()=>{const m=st.M[st.ms];if(m){m.x=0;m.y=0;save()}};$("mdFit").onclick=()=>{const m=st.M[st.ms];if(m){m.x=0;m.y=0;m.s=1;m.r=0;m.ax=1;m.ay=1;ui();save()}};
  // animações por arquivo (até 6 juntas, cada uma com intensidade e velocidade)
  let fxSel=null;const FXN=id=>(FX.find(f=>f.id===id)||{}).n||id;
- $("mdFxAdd").innerHTML='<option value="">+ Adicionar animação…</option>'+FX.filter(f=>f.id!=="nenhuma").map(f=>`<option value="${f.id}">${f.n}</option>`).join("");
+ const fxPick=mkPick($("mdFxAdd"),FX.filter(f=>f.id!=="nenhuma").map(f=>({id:f.id,n:f.n,d:f.d})),id=>{const m=st.M[st.ms];if(!m||!id)return;const fl=Array.isArray(m.fl)?m.fl:[];if(!fl.includes(id)&&fl.length<6)m.fl=[...fl,id];fxSel=id;restart();fxUI(m);save()},"🔎 Pesquisar e adicionar animação…");
  function fxUI(m){const L=$("mdFxL");L.innerHTML="";const fl=Array.isArray(m.fl)?m.fl:[];if(!fl.includes(fxSel))fxSel=fl[fl.length-1]||null;
    for(const id of fl){const c=document.createElement("span");c.className="fxc";c.setAttribute("aria-current",id===fxSel);const a=document.createElement("button");a.type="button";a.textContent=FXN(id);if(m.ffx&&m.ffx[id]!=null){const z=document.createElement("span");z.className="fxfix";z.textContent="📌";z.title="Fixa (parada)";a.append(z)}a.title="Ajustar esta animação";a.onclick=()=>{fxSel=id;fxUI(m)};
      const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Tirar "+FXN(id));x.onclick=()=>{m.fl=fl.filter(q=>q!==id);if(m.fmp)delete m.fmp[id];if(m.ffx){delete m.ffx[id];if(!Object.keys(m.ffx).length)delete m.ffx}if(!m.fl.length){delete m.fl;delete m.fmp}fxUI(m);save()};c.append(a,x);L.append(c)}
-   $("mdFxN").textContent=fl.length?fl.length+" de 6":"nenhuma";$("mdFxAdd").disabled=fl.length>=6;$("mdFxAdd").options[0].textContent=fl.length>=6?"Máximo de 6 animações":fl.length?"+ Juntar outra animação…":"+ Adicionar animação…";
+   $("mdFxN").textContent=fl.length?fl.length+" de 6":"nenhuma";fxPick.disabled=fl.length>=6;fxPick.ph=fl.length>=6?"Máximo de 6 animações":fl.length?"🔎 Pesquisar e juntar outra animação…":"🔎 Pesquisar e adicionar animação…";
    $("mdFxCtl").classList.toggle("hide",!fxSel);if(fxSel){const q=(m.fmp&&m.fmp[fxSel])||[1,1],fz=m.ffx&&m.ffx[fxSel]!=null;$("mdFxNm").textContent=FXN(fxSel);$("mdFxA").value=q[0];$("mdFxS").value=q[1];$("mdFxAV").textContent=(+q[0]).toFixed(1)+"×";$("mdFxSV").textContent=(+q[1]).toFixed(1)+"×";
      $("mdFxM0").setAttribute("aria-pressed",!fz);$("mdFxM1").setAttribute("aria-pressed",fz);$("mdFxSW").classList.toggle("hide",fz);$("mdFxPW").classList.toggle("hide",!fz);if(fz){$("mdFxP").value=m.ffx[fxSel];$("mdFxPV").textContent=(+m.ffx[fxSel]).toFixed(2)+" s"}}}
+ // transições por arquivo (até 6), cada uma animada (entrada/saída) ou fixa
+ let trSel=null;const TRN=id=>(TR.find(f=>f.id===id)||{}).n||id;
+ const trPick=mkPick($("mdTrAdd"),TR.filter(f=>f.f&&f.id!=="nenhuma").map(f=>({id:f.id,n:f.n,d:f.d})),id=>{const m=st.M[st.ms];if(!m)return;const tl=Array.isArray(m.tl)?m.tl:[];if(!tl.includes(id)&&tl.length<6){m.tl=[...tl,id];m.ts=m.ts||{};m.ts[id]=m.ts[id]||{s:1,a:1,w:"a"}}trSel=id;restart();trUI(m);save()},"🔎 Pesquisar e adicionar transição…");
+ function trUI(m){const L=$("mdTrL");L.innerHTML="";const tl=Array.isArray(m.tl)?m.tl:[];if(!tl.includes(trSel))trSel=tl[tl.length-1]||null;
+   for(const id of tl){const q=(m.ts&&m.ts[id])||{},c=document.createElement("span");c.className="fxc";c.setAttribute("aria-current",id===trSel);const a=document.createElement("button");a.type="button";a.textContent=TRN(id);if(q.fix!=null){const z=document.createElement("span");z.className="fxfix";z.textContent="📌";a.append(z)}a.onclick=()=>{trSel=id;trUI(m)};
+     const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Tirar "+TRN(id));x.onclick=()=>{m.tl=tl.filter(q=>q!==id);if(m.ts)delete m.ts[id];if(!m.tl.length){delete m.tl;delete m.ts}trUI(m);save()};c.append(a,x);L.append(c)}
+   $("mdTrN").textContent=tl.length?tl.length+" de 6":"nenhuma";trPick.disabled=tl.length>=6;trPick.ph=tl.length>=6?"Máximo de 6 transições":"🔎 Pesquisar e adicionar transição…";
+   $("mdTrCtl").classList.toggle("hide",!trSel);if(trSel){const q=m.ts[trSel],fz=q.fix!=null;$("mdTrNm").textContent=TRN(trSel);$("mdTrM0").setAttribute("aria-pressed",!fz);$("mdTrM1").setAttribute("aria-pressed",fz);
+     $("mdTrSW").classList.toggle("hide",fz);$("mdTrPW").classList.toggle("hide",!fz);$("mdTrWW").classList.toggle("hide",fz);$("mdTrA").value=q.a??1;$("mdTrAV").textContent=Math.round((q.a??1)*100)+"%";$("mdTrS").value=q.s??1;$("mdTrSV").textContent=(+(q.s??1)).toFixed(1)+"×";$("mdTrWh").value=q.w||"a";
+     if(fz){$("mdTrP").value=q.fix;$("mdTrPV").textContent=Math.round(q.fix*100)+"%"}}}
+ const trSet=(f,keep)=>{const m=st.M[st.ms];if(!m||!trSel||!m.ts||!m.ts[trSel])return;f(m.ts[trSel]);if(!keep)trUI(m);save()};
+ $("mdTrM0").onclick=()=>trSet(q=>{delete q.fix});$("mdTrM1").onclick=()=>trSet(q=>{if(q.fix==null)q.fix=.3});
+ $("mdTrA").addEventListener("input",()=>trSet(q=>{q.a=+$("mdTrA").value;$("mdTrAV").textContent=Math.round(q.a*100)+"%"},1));
+ $("mdTrS").addEventListener("input",()=>trSet(q=>{q.s=+$("mdTrS").value;$("mdTrSV").textContent=q.s.toFixed(1)+"×"},1));
+ $("mdTrP").addEventListener("input",()=>trSet(q=>{q.fix=+$("mdTrP").value;$("mdTrPV").textContent=Math.round(q.fix*100)+"%"},1));
+ $("mdTrWh").addEventListener("change",()=>trSet(q=>{q.w=$("mdTrWh").value}));
  const setFix=on=>{const m=st.M[st.ms];if(!m||!fxSel)return;const was=!!(m.ffx&&m.ffx[fxSel]!=null);if(was===on)return;if(on){m.ffx=m.ffx||{};m.ffx[fxSel]=fixT(fxSel)}else{delete m.ffx[fxSel];if(!Object.keys(m.ffx).length)delete m.ffx}fxUI(m);save()};
  $("mdFxM0").onclick=()=>setFix(false);$("mdFxM1").onclick=()=>setFix(true);
  $("mdFxP").addEventListener("input",()=>{const m=st.M[st.ms];if(!m||!fxSel||!m.ffx)return;m.ffx[fxSel]=+$("mdFxP").value;$("mdFxPV").textContent=(+$("mdFxP").value).toFixed(2)+" s";save()});
- $("mdFxAdd").addEventListener("change",()=>{const m=st.M[st.ms],id=$("mdFxAdd").value;$("mdFxAdd").value="";if(!m||!id)return;const fl=Array.isArray(m.fl)?m.fl:[];if(!fl.includes(id)&&fl.length<6)m.fl=[...fl,id];fxSel=id;restart();fxUI(m);save()});
+ 
  for(const [k,j] of [["mdFxA",0],["mdFxS",1]])$(k).addEventListener("input",()=>{const m=st.M[st.ms];if(!m||!fxSel)return;m.fmp=m.fmp||{};const q=m.fmp[fxSel]||[1,1];q[j]=+$(k).value;m.fmp[fxSel]=q;$(k+"V").textContent=(+$(k).value).toFixed(1)+"×";save()});
  $("mdUp").onclick=()=>{const i=st.ms;if(i>=0&&i<st.M.length-1){[st.M[i+1],st.M[i]]=[st.M[i],st.M[i+1]];st.ms=i+1;ui();save()}};
  $("mdDown").onclick=()=>{const i=st.ms;if(i>0){[st.M[i-1],st.M[i]]=[st.M[i],st.M[i-1]];st.ms=i-1;ui();save()}};
@@ -1681,9 +1726,38 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
  (async()=>{try{const keep=new Set(st.M.map(m=>m.id));try{for(const q of (JSON.parse(localStorage.getItem("fi_proj")||"{}").list||[]))if(q&&q.s)for(const m of (JSON.parse(q.s).media||[])){keep.add(m.id);if(m.og)keep.add(m.og)}}catch(e){}for(const m of st.M)if(m.og)keep.add(m.og);for(const m of st.M){const b=await IDB.get(m.id);if(b)await mkMedia(m.id,b);ui()}
    st.M=st.M.filter(m=>MEL[m.id]);ui();for(const k of await IDB.keys())if(!keep.has(k))IDB.del(k)}catch(e){st.M=st.M.filter(m=>MEL[m.id]);ui()}})();
  ui()}
-addEventListener("pointerdown",e=>{if(!e.target.closest("#stagew,#paneMd,#lyw"))st.pick=null},true);
+addEventListener("pointerdown",e=>{if(!e.target.closest("#stagew,#paneMd,#lyw,#paneDw"))st.pick=null},true);
 addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;const t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable||(t.tagName==="INPUT"&&!["range","color","checkbox","radio","button"].includes(t.type))))return;
   const p=st.pick;if(!p)return;e.preventDefault();if(p.t==="m"){if(st.M[st.ms])st.mdDelete();st.pick=st.M[st.ms]?{t:"m"}:null}else if(p.t==="t"){st.delLayer();st.pick=null}});
+// ---------- girar com o mouse (fora dos cantos) e caixa de transformação do texto: mover, aumentar, esticar e girar como nas imagens
+function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.target.closest("u");if(!u||!box.contains(u))return;const o=start();if(!o)return;e.preventDefault();e.stopPropagation();u.setPointerCapture(e.pointerId);
+  const a0=Math.atan2(e.clientY-o.cy,e.clientX-o.cx);const mv=ev=>{let r=o.r0+(Math.atan2(ev.clientY-o.cy,ev.clientX-o.cx)-a0)*180/Math.PI;r=((r+180)%360+360)%360-180;
+    if(ev.shiftKey)r=Math.round(r/15)*15;else{const q=Math.round(r/45)*45;if(Math.abs(r-q)<3)r=q}r=Math.round(r);if(r===-180)r=180;o.set(r)};
+  const up=()=>{u.removeEventListener("pointermove",mv);u.removeEventListener("pointerup",up);u.removeEventListener("pointercancel",up);o.end&&o.end()};
+  u.addEventListener("pointermove",mv);u.addEventListener("pointerup",up);u.addEventListener("pointercancel",up)})}
+{const tb=$("txSel"),setV=(id,v)=>{const el=$(id);el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))};
+ const geo=()=>{const b=BB[st.act],L=LAY[pv.width+"x"+pv.height];if(!b||!L)return null;const sw=+$("dSW").value/100,sh=+$("dSH").value/100,pad=(L.size||40)*.12;return{cx:b.cx,cy:b.cy,w:b.w*sw+pad*2,h:b.h*sh+pad*2,r:+$("dRot").value}};
+ st.txSel=()=>{const g=st.tab!=="md"&&st.tab!=="dw"&&(st.pick?.t==="t"||document.activeElement===ted||tz)&&pv.clientWidth?geo():null;tb.classList.toggle("hide",!g);if(!g)return;const k=pv.clientWidth/pv.width;
+   tb.style.width=g.w*k+"px";tb.style.height=g.h*k+"px";tb.style.transform=`translate(${(g.cx-g.w/2)*k}px,${(g.cy-g.h/2)*k}px) rotate(${g.r}deg)`};
+ rotDrag(tb,()=>{const g=geo();if(!g)return null;const r=pv.getBoundingClientRect(),k=r.width/pv.width;return{cx:r.left+g.cx*k,cy:r.top+g.cy*k,r0:g.r,set:v=>setV("dRot",v)}});
+ let tz=null;tb.addEventListener("pointerdown",e=>{const hd=e.target.closest("i");if(!hd)return;const g=geo();if(!g)return;e.preventDefault();e.stopPropagation();hd.setPointerCapture(e.pointerId);
+   tz={h:hd.dataset.h,g,size:+$("size").value,sw:+$("dSW").value,sh:+$("dSH").value,ox:+$("offX").value,oy:+$("offY").value,R:g.r*Math.PI/180}});
+ tb.addEventListener("pointermove",e=>{if(!tz)return;const r=pv.getBoundingClientRect(),k=pv.width/r.width,W=pv.width,H=pv.height,g=tz.g,px=(e.clientX-r.left)*k-g.cx,py=(e.clientY-r.top)*k-g.cy,c=Math.cos(-tz.R),sn=Math.sin(-tz.R),lx=px*c-py*sn,ly=px*sn+py*c,h=tz.h;
+   const C=(v,a,b)=>Math.max(a,Math.min(b,v)),w=g.w,hh=g.h,sx=h.includes("e")?1:h.includes("w")?-1:0,sy=h.includes("s")?1:h.includes("n")?-1:0,ctr=e.altKey,str=!ctr&&e.shiftKey,mn=6*k;
+   let dw=sx?Math.max(mn,ctr?2*Math.abs(lx):sx*lx+w/2):null,dh=sy?Math.max(mn,ctr?2*Math.abs(ly):sy*ly+hh/2):null;const uni=()=>dw!=null&&dh!=null?(dw*w+dh*hh)/(w*w+hh*hh):dw!=null?dw/w:dh/hh;
+   const G=[];if(!e.ctrlKey&&!e.metaKey&&tz.R===0&&st.guides){const th=8*k,others=[...BB.filter((q,j)=>q&&j!==st.act),...MB.filter(q=>q)],ax0=g.cx-sx*w/2,ay0=g.cy-sy*hh/2;
+     const tX=[{v:0,c:2},{v:W,c:2},{v:W/2,c:1},...others.flatMap(q=>[{v:q.cx-q.w/2},{v:q.cx+q.w/2},{v:q.cx}])],tY=[{v:0,c:2},{v:H,c:2},{v:H/2,c:1},...others.flatMap(q=>[{v:q.cy-q.h/2},{v:q.cy+q.h/2},{v:q.cy}])];
+     const f0=str?null:uni(),cw=str?dw:w*f0,ch=str?dh:hh*f0;
+     const best=(on,T,cur,cen,anc,sg)=>{if(!on)return null;let b=null;for(const t of T){const want=ctr?2*Math.abs(t.v-cen):sg*(t.v-anc);if(want<mn)continue;const d=Math.abs(want-cur)/(ctr?2:1);if(d<=th&&(!b||d<b.d))b={d,want,t}}return b};
+     const bx=best(!!sx,tX,cw,g.cx,ax0,sx),by=best(!!sy,tY,ch,g.cy,ay0,sy);
+     if(str){if(bx){dw=bx.want;G.push({x:1,v:bx.t.v,c:bx.t.c})}if(by){dh=by.want;G.push({x:0,v:by.t.v,c:by.t.c})}}
+     else{const b=bx&&by?(bx.d<=by.d?bx:by):bx||by;if(b){if(b===bx){dw=b.want;dh=sy?b.want*hh/w:null;G.push({x:1,v:b.t.v,c:b.t.c})}else{dh=b.want;dw=sx?b.want*w/hh:null;G.push({x:0,v:b.t.v,c:b.t.c})}}}}
+   let nw,nh;if(str){let fx=1,fy=1;if(dw!=null){const v=C(tz.sw*dw/w,10,400);fx=v/tz.sw;setV("dSW",Math.round(v))}else setV("dSW",tz.sw);if(dh!=null){const v=C(tz.sh*dh/hh,10,400);fy=v/tz.sh;setV("dSH",Math.round(v))}else setV("dSH",tz.sh);setV("size",tz.size);nw=w*fx;nh=hh*fy}
+   else{const v=C(Math.round(tz.size*uni()),10,600),f=v/tz.size;setV("size",v);setV("dSW",tz.sw);setV("dSH",tz.sh);nw=w*f;nh=hh*f}
+   const cxl=ctr?0:sx*(nw-w)/2,cyl=ctr?0:sy*(nh-hh)/2,dx=cxl*Math.cos(tz.R)-cyl*Math.sin(tz.R),dy=cxl*Math.sin(tz.R)+cyl*Math.cos(tz.R);
+   setV("offX",C(tz.ox+dx/W*100,-100,100).toFixed(2));setV("offY",C(tz.oy+dy/H*100,-100,100).toFixed(2));st.guides&&st.guides(G)});
+ const tze=()=>{if(!tz)return;tz=null;st.guides&&st.guides([]);st.pick={t:"t"}};tb.addEventListener("pointerup",tze);tb.addEventListener("pointercancel",tze);
+ tb.addEventListener("pointerdown",()=>{st.pick={t:"t"}})}
 // ---------- copiar e colar: prints e arquivos do computador, e elementos do próprio site (imagens, GIFs, vídeos, textos com estilo)
 {const MK="FONTES-INSANAS-ELEMENTO:";let iclip=null,zone=null;
  const typing=t=>t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable||(t.tagName==="INPUT"&&!["range","color","checkbox","radio","button","file"].includes(t.type)));
