@@ -31,10 +31,12 @@ header h1{font:800 clamp(32px,4.6vw,48px)/1.05 Montserrat,sans-serif;letter-spac
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 @media(prefers-reduced-motion:reduce){.by{animation:none}}
 .theme{display:inline-flex;align-items:center;gap:8px}
-.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .tbin{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(min-width:1320px){.tbin{padding:6px 0}}
 .tbname{font:800 15px Montserrat,sans-serif;letter-spacing:-.01em}
+.topbar.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+@media(prefers-reduced-motion:reduce){.topbar,.topbar.show{transition:none}}
 .topbar .chip{min-height:36px;padding:5px 12px;font-size:13px}
 .stage{scroll-margin-top:70px}
 .theme svg{width:18px;height:18px}
@@ -145,10 +147,11 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe um dos cantos rosa para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span><span id="pipR2" class="pipr pipr2" title="Puxe para mudar o tamanho" aria-hidden="true"></span></div>
-<div class="topbar"><div class="tbin"><span class="tbname">Fontes Insanas</span><button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button></div></div>
+<div class="topbar" id="topbar" aria-hidden="true"><div class="tbin"><span class="tbname">Fontes Insanas</span><button class="chip theme" id="themeBtn2" aria-label="Alternar modo claro e escuro" tabindex="-1"></button></div></div>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
 <p class="made">Feito por: <a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></p></div>
+<button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button>
 </div></header>
 
 <main class="band" style="padding-top:14px"><div class="wrap">
@@ -700,9 +703,11 @@ $("go").onclick=async()=>{
  pv0.forEach(x=>x.onclick=()=>setBg(x.dataset.bg));setBg(st.bg);
  const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
    MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
- const setTheme=m=>{document.documentElement.dataset.ui=m;$("themeBtn").innerHTML=m==="light"?MOON+"Modo escuro":SUN+"Modo claro";try{localStorage.setItem("fi_ui",m)}catch(e){}};
+ const setTheme=m=>{document.documentElement.dataset.ui=m;$("themeBtn").innerHTML=$("themeBtn2").innerHTML=m==="light"?MOON+"Modo escuro":SUN+"Modo claro";try{localStorage.setItem("fi_ui",m)}catch(e){}};
  let m0="dark";try{m0=localStorage.getItem("fi_ui")||"dark"}catch(e){}setTheme(m0);
- $("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.ui==="light"?"dark":"light")}
+ $("themeBtn").onclick=$("themeBtn2").onclick=()=>setTheme(document.documentElement.dataset.ui==="light"?"dark":"light");
+ // barra fixa: aparece (fade) só quando o cabeçalho sai da tela
+ const tb=$("topbar");new IntersectionObserver(es=>{for(const e of es){const on=!e.isIntersecting;tb.classList.toggle("show",on);tb.setAttribute("aria-hidden",!on);$("themeBtn2").tabIndex=on?0:-1}}).observe(document.querySelector("header"))}
 // fundo animado: luas da logo do Breni (contorno preto, brilho lilás, crateras e sombras empilhadas índigo + amarelo)
 {const c=$("bgfx"),x=c.getContext("2d"),IND="#4b4b9b",YEL="#dde01c",LAV="#c4bae0",GRY="#cfcfd4";
  let W=0,H=0,D=1,M=[],S=[],last=0;
