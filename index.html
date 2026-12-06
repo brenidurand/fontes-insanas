@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796595919">
+<meta name="fi-ver" content="1796596072">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -183,6 +183,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .coopbar{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:240px}
 .coopbar .cb{display:flex;align-items:center;gap:8px;font:700 13px Montserrat,sans-serif;color:var(--ink);min-width:0}
 .coopbar .cb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coopbar .cpj{display:block;font:600 10.5px Montserrat,sans-serif;color:var(--mut)}
 .coopbar .cpa{width:30px;height:30px;font-size:13px;border-width:2px;flex:none}
 .coopbar .ch{font:600 11px Montserrat,sans-serif;color:var(--mut);display:flex;justify-content:space-between;gap:8px}.coopbar .ch button{all:unset;cursor:pointer;color:var(--pink2);font-weight:700}
 .rcur{position:absolute;left:0;top:0;z-index:70;pointer-events:none;transition:transform .07s linear;will-change:transform}
@@ -1777,17 +1778,31 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    if(typing(e.target))return;const t=txt.replace(/\r/g,"").trim();if(t){e.preventDefault();st.lyText(t.slice(0,500));toast("Texto colado na legenda.")}})}
 // ---------- vários projetos: cada um guarda o estado inteiro; o aberto fica em fi1
 {let P;try{P=JSON.parse(localStorage.getItem("fi_proj")||"null")}catch(e){P=null}if(!P||!Array.isArray(P.list)||!P.list.length)P={cur:0,list:[{n:"Projeto 1",s:null}]};P.cur=Math.min(P.list.length-1,Math.max(0,P.cur|0));
+ const uid=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);for(const q of P.list)if(!q.id)q.id=uid();
  const now=()=>{save();HI.pend=null;clearTimeout(HI.t);return localStorage.getItem("fi1")||"{}"};
  const put=()=>{try{localStorage.setItem("fi_proj",JSON.stringify(P))}catch(e){alert("O navegador ficou sem espaço para guardar os projetos.")}};
  const fresh=()=>{const s={fx:"tremida",mix:false,list:[],mp:{},tr:"nenhuma",media:[]};for(const i of ids)s[i]=DEF[i];s.font=FONTS[0][0];s.wt="800";return JSON.stringify(s)};
  const draw=()=>{const D=$("pjDots");D.innerHTML="";P.list.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.className="pjdot";b.textContent=i+1;b.title=q.n;b.setAttribute("aria-label",`Abrir ${q.n}`);b.setAttribute("aria-pressed",i===P.cur);b.onclick=()=>go(i);D.append(b)});
    $("pjName").textContent=P.list[P.cur].n;$("pjDel").disabled=P.list.length<2;$("pjNew").disabled=$("pjDup").disabled=P.list.length>=12};
- const go=(i,keepCur)=>{if(i===P.cur&&!keepCur)return;if(st.room&&!keepCur){alert("Durante o coop, todos mexem no mesmo projeto. Saia da sala para trocar de projeto.");return}if(!keepCur)P.list[P.cur].s=now();P.cur=i;const j=P.list[i].s||fresh();P.list[i].s=null;st.applyState(j);HI.pend=null;clearTimeout(HI.t);HI.u=[];HI.r=[];HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart()};
- st.projNew=(name,j)=>{P.list[P.cur].s=now();P.list.push({n:name||"Projeto "+(P.list.length+1),s:j||null});go(P.list.length-1,true)};
+ const go=(i,keepCur)=>{if(i===P.cur&&!keepCur)return;st.coopFlush&&st.coopFlush();if(!keepCur)P.list[P.cur].s=now();P.cur=i;const j=P.list[i].s||fresh();P.list[i].s=null;st.applyState(j);HI.pend=null;clearTimeout(HI.t);HI.u=[];HI.r=[];HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart();st.coopWhere&&st.coopWhere()};
+ const sync=()=>{put();draw();st.coopProj&&st.coopProj()};
+ // para o coop: a sala compartilha a lista de projetos; cada pessoa pode estar num projeto diferente
+ st.proj={cur:()=>P.list[P.cur].id,name:id=>(P.list.find(q=>q.id===id)||{}).n||"",
+   dump:()=>{const c=now();return{list:P.list.map((q,i)=>({id:q.id,n:q.n,s:i===P.cur?c:q.s||fresh()}))}},
+   store:(id,j)=>{const q=P.list.find(q=>q.id===id);if(q&&q!==P.list[P.cur]){q.s=j;put()}},
+   load:(D,goId)=>{if(!D||!Array.isArray(D.list)||!D.list.length)return;const curId=P.list[P.cur].id,L=D.list.slice(0,12).filter(q=>q&&typeof q.id==="string").map(q=>({id:q.id,n:String(q.n||"Projeto").slice(0,40),s:typeof q.s==="string"?q.s:null}));if(!L.length)return;
+     const want=goId||curId;let i=L.findIndex(q=>q.id===want);if(!goId&&i>=0){const live=P.list[P.cur];L[i].s=null;P.list=L;P.cur=i;put();draw();return}
+     if(i<0)i=Math.min(P.cur,L.length-1);P.list=L;P.cur=i;const j=L[i].s||fresh();L[i].s=null;st.applyState(j);HI.pend=null;clearTimeout(HI.t);HI.u=[];HI.r=[];HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart();st.coopWhere&&st.coopWhere()},
+   backup:()=>{const c=now();try{localStorage.setItem("fi_proj_solo",JSON.stringify({cur:P.cur,list:P.list.map((q,i)=>({id:q.id,n:q.n,s:i===P.cur?c:q.s}))}))}catch(e){}},
+   restore:()=>{let B=null;try{B=JSON.parse(localStorage.getItem("fi_proj_solo")||"null")}catch(e){}localStorage.removeItem("fi_proj_solo");if(!B||!Array.isArray(B.list)||!B.list.length)return;
+     const c=now(),room=P.list.map((q,i)=>({id:uid(),n:("Coop · "+q.n).slice(0,40),s:i===P.cur?c:q.s})),pick=B.list.length+P.cur;const L=[...B.list,...room].slice(0,Math.max(12,B.list.length));
+     P.list=L;P.cur=Math.min(pick,L.length-1);const j=L[P.cur].s||fresh();L[P.cur].s=null;st.applyState(j);HI.u=[];HI.r=[];HI.pend=null;HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart()}};
+ if(localStorage.getItem("fi_proj_solo"))setTimeout(()=>st.proj.restore(),0);
+ st.projNew=(name,j)=>{P.list[P.cur].s=now();P.list.push({id:uid(),n:name||"Projeto "+(P.list.length+1),s:j||null});go(P.list.length-1,true);sync()};
  $("pjNew").onclick=()=>st.projNew();
- $("pjDup").onclick=()=>{const j=now();P.list[P.cur].s=null;P.list.push({n:P.list[P.cur].n+" (cópia)",s:j});P.list[P.cur].s=j;go(P.list.length-1,true)};
- $("pjRen").onclick=()=>{const n=prompt("Nome do projeto:",P.list[P.cur].n);if(n&&n.trim()){P.list[P.cur].n=n.trim().slice(0,40);put();draw()}};
- $("pjDel").onclick=()=>{if(P.list.length<2)return;if(!confirm(`Excluir “${P.list[P.cur].n}”? Isso não dá para desfazer.`))return;P.list.splice(P.cur,1);const i=Math.max(0,P.cur-1);P.cur=i;go(i,true)};
+ $("pjDup").onclick=()=>{const j=now();P.list[P.cur].s=null;P.list.push({id:uid(),n:P.list[P.cur].n+" (cópia)",s:j});P.list[P.cur].s=j;go(P.list.length-1,true);sync()};
+ $("pjRen").onclick=()=>{const n=prompt("Nome do projeto:",P.list[P.cur].n);if(n&&n.trim()){P.list[P.cur].n=n.trim().slice(0,40);sync()}};
+ $("pjDel").onclick=()=>{if(P.list.length<2)return;if(!confirm(`Excluir “${P.list[P.cur].n}”? Isso não dá para desfazer.`))return;P.list.splice(P.cur,1);const i=Math.max(0,P.cur-1);P.cur=i;go(i,true);sync()};
  addEventListener("pagehide",()=>put());draw();put()}
 // ---------- COOP: até 4 pessoas, conexão direta entre navegadores (PeerJS); o dono da sala repassa tudo para os outros
 {const CUR={arrow:'<path d="M3 2l17 7.5-7.2 2.1L10.5 19z" fill="C" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',dot:'<circle cx="11" cy="11" r="6.5" fill="C" stroke="#fff" stroke-width="2"/>',ring:'<circle cx="11" cy="11" r="7.5" fill="none" stroke="C" stroke-width="3.2"/><circle cx="11" cy="11" r="7.5" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/><circle cx="11" cy="11" r="1.8" fill="C"/>',star:'<path d="M11 1.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L11 15.6l-5.6 3.2 1.3-6.2L2 8.3l6.3-.7z" fill="C" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>'},COLS=["#ff2d95","#22d3ee","#facc15","#4ade80","#a78bfa","#fb923c","#f43f5e","#ffffff"],MAX=4,PRE="fontesinsanas-";
@@ -1819,7 +1834,13 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
  const bcast=(m,except)=>{if(!room)return;if(room.host){for(const [id,c] of room.conns)if(id!==except)send(c,m)}else send(room.hostConn,m)};
  const stateJ=()=>{try{const s=JSON.parse(localStorage.getItem("fi1")||"{}");delete s.tab;delete s.act;return JSON.stringify(s)}catch(e){return"{}"}};
  let lastJ="",nT=0;
- st.coopNote=()=>{if(!room||st.coopMute)return;clearTimeout(nT);nT=setTimeout(()=>{const j=stateJ();if(j===lastJ)return;lastJ=j;bcast({t:"state",j})},140)};
+ const sendState=()=>{clearTimeout(nT);nT=0;if(!room)return;const j=stateJ();if(j===lastJ)return;lastJ=j;bcast({t:"state",j,pid:st.proj.cur()})};
+ st.coopNote=()=>{if(!room||st.coopMute)return;clearTimeout(nT);nT=setTimeout(sendState,140)};
+ st.coopFlush=()=>{if(room&&nT)sendState()};
+ const where=new Map();
+ st.coopWhere=()=>{if(!room)return;lastJ=stateJ();const pid=st.proj.cur();where.set(room.me,pid);bcast({t:"cur",id:room.me,h:1,pid});for(const [id,c] of curs)if(where.get(id)!==pid)c.style.display="none";drawBar()};
+ st.coopProj=()=>{if(!room)return;bcast({t:"pall",D:st.proj.dump()});lastJ=stateJ()};
+ const gotPall=D=>{st.coopMute=1;try{st.proj.load(D)}finally{st.coopMute=0}lastJ=stateJ();drawBar()};
  const applyRemote=j=>{let s;try{s=JSON.parse(j)}catch(e){return}if(typeof s!=="object"||!s)return;delete s.tab;
    s.act=Math.min(Math.max(0,(Array.isArray(s.layers)?s.layers.length:1)-1),st.act|0);const f=document.activeElement===ted||document.activeElement===$("txt")?document.activeElement:null,c0=f?[f.selectionStart,f.selectionEnd]:null;
    st.coopMute=1;try{st.applyState(JSON.stringify(s))}finally{st.coopMute=0}lastJ=stateJ();if(f){try{f.focus();f.setSelectionRange(...c0)}catch(e){}}};
@@ -1831,7 +1852,8 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
  // ----- quem está na sala
  const bar=$("coopBar");
  const drawBar=()=>{bar.classList.toggle("hide",!room);bar.innerHTML="";if(!room)return;const h=document.createElement("div");h.className="ch";h.innerHTML=`<span>Sala ${room.code} · ${room.members.size}/${MAX}</span>`;const b=document.createElement("button");b.textContent="Abrir";b.onclick=open;h.append(b);bar.append(h);
-   for(const [id,p] of room.members){const r=document.createElement("div");r.className="cb";r.append(avEl(p));const n=document.createElement("span");n.textContent=(esc(p.nick)||"Sem nick")+(id===room.me?" (você)":"")+(p.host?" 👑":"");n.style.color=okC(p.color);r.append(n);bar.append(r)}};
+   for(const [id,p] of room.members){const r=document.createElement("div");r.className="cb";r.append(avEl(p));const n=document.createElement("span");n.textContent=(esc(p.nick)||"Sem nick")+(id===room.me?" (você)":"")+(p.host?" 👑":"");n.style.color=okC(p.color);
+     const pid=id===room.me?st.proj.cur():where.get(id),pn=pid?st.proj.name(pid):"";if(pn){const z=document.createElement("small");z.className="cpj";z.textContent=pn;n.append(z)}r.append(n);bar.append(r)}};
  const membersMsg=()=>({t:"members",list:[...room.members].map(([id,p])=>({id,p}))});
  const pushProf=()=>{if(!room)return;const p={nick:esc(prof.nick),av:okA(prof.av),style:okS(prof.style),color:okC(prof.color),host:room.host};room.members.set(room.me,p);drawBar();if(room.host)bcast(membersMsg());else send(room.hostConn,{t:"prof",p})};
  // ----- mouses dos outros
@@ -1844,20 +1866,22 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    if(r&&r.width>0&&r.height>0&&el.offsetParent!==null){x=r.left+scrollX+m.rx*r.width;y=r.top+scrollY+m.ry*r.height}else{x=m.nx*document.documentElement.scrollWidth;y=m.ny*document.documentElement.scrollHeight}
    if(!isFinite(x)||!isFinite(y))return;c.style.display="";c.style.transform=`translate(${x}px,${y}px)`};
  let lastM=0;addEventListener("pointermove",e=>{if(!room)return;const n=performance.now();if(n-lastM<33)return;lastM=n;let el=e.target;while(el&&el!==document.body&&!el.id)el=el.parentElement;
-   const a=el&&el.id&&el!==document.body?el.id:"",r=a?el.getBoundingClientRect():null;const m={t:"cur",id:room.me,a,rx:r?(e.clientX-r.left)/(r.width||1):0,ry:r?(e.clientY-r.top)/(r.height||1):0,nx:e.pageX/document.documentElement.scrollWidth,ny:e.pageY/document.documentElement.scrollHeight};bcast(m)},{passive:true});
- document.addEventListener("mouseleave",()=>{if(room)bcast({t:"cur",id:room.me,h:1})});
+   const a=el&&el.id&&el!==document.body?el.id:"",r=a?el.getBoundingClientRect():null;const m={t:"cur",id:room.me,pid:st.proj.cur(),a,rx:r?(e.clientX-r.left)/(r.width||1):0,ry:r?(e.clientY-r.top)/(r.height||1):0,nx:e.pageX/document.documentElement.scrollWidth,ny:e.pageY/document.documentElement.scrollHeight};bcast(m)},{passive:true});
+ document.addEventListener("mouseleave",()=>{if(room)bcast({t:"cur",id:room.me,h:1,pid:st.proj.cur()})});
  // ----- mensagens
  const onMsg=(from,m,conn)=>{if(!m||typeof m!=="object")return;
-   if(m.t==="cur"){if(room.host){m.id=from;bcast(m,from)}placeCur(m.id,m);return}
-   if(m.t==="state"&&typeof m.j==="string"){if(room.host)bcast(m,from);applyRemote(m.j);return}
+   if(m.t==="cur"){if(room.host){m.id=from;bcast(m,from)}if(typeof m.pid==="string"&&where.get(m.id)!==m.pid){where.set(m.id,m.pid);drawBar()}if(m.pid&&m.pid!==st.proj.cur()){const c=curs.get(m.id);if(c)c.style.display="none";return}placeCur(m.id,m);return}
+   if(m.t==="state"&&typeof m.j==="string"){if(room.host)bcast(m,from);if(!m.pid||m.pid===st.proj.cur())applyRemote(m.j);else st.proj.store(m.pid,m.j);return}
+   if(m.t==="pall"&&m.D){if(room.host)bcast(m,from);gotPall(m.D);return}
    if(m.t==="blob"){if(room.host)bcast(m,from);gotBlob(m);return}
    if(m.t==="need"){if(MEL[m.id]){IDB.get(m.id).then(b=>{b=b||MEL[m.id]?.blob;if(b)b.arrayBuffer().then(data=>send(conn,{t:"blob",id:m.id,type:b.type,name:"",data}))})}else if(room.host)bcast(m,from);return}
    if(m.t==="prof"&&room.host){const p=m.p||{};room.members.set(from,{nick:esc(p.nick),av:okA(p.av),style:okS(p.style),color:okC(p.color)});drawBar();bcast(membersMsg());for(const [id,pp] of room.members)if(curs.has(id))curEl(id,pp);return}
    if(m.t==="members"&&!room.host){room.members=new Map((m.list||[]).slice(0,MAX).map(q=>[String(q.id),{nick:esc(q.p?.nick),av:okA(q.p?.av),style:okS(q.p?.style),color:okC(q.p?.color),host:!!q.p?.host}]));drawBar();for(const [id,c] of curs){if(!room.members.has(id)){c.remove();curs.delete(id)}else curEl(id,room.members.get(id))}return}
-   if(m.t==="welcome"&&!room.host){room.me=String(m.you);if(typeof m.j==="string"){try{st.projNew("Coop: sala "+room.code,null)}catch(e){}applyRemote(m.j)}uiDlg();drawBar();msg("Conectado! Vocês já estão no mesmo projeto.");return}
+   if(m.t==="welcome"&&!room.host){room.me=String(m.you);if(m.D&&typeof m.pid==="string"){st.proj.backup();st.coopMute=1;try{st.proj.load(m.D,m.pid)}finally{st.coopMute=0}lastJ=stateJ();room.solo=true}else if(typeof m.j==="string")applyRemote(m.j);
+     where.set(PRE+room.code.toLowerCase(),m.pid);uiDlg();drawBar();st.coopWhere();msg("Conectado! Você está no mesmo projeto do dono da sala. Pode trocar de projeto à vontade.");return}
    if(m.t==="full"){msg("A sala está cheia (máximo de 4 pessoas).");leave(true);return}
-   if(m.t==="bye"&&!room.host){msg("O dono da sala encerrou a sala.");leave(true);alert("O dono da sala encerrou a sala. O projeto continua salvo aqui com você.");return}};
- const leave=quiet=>{if(!room)return;try{if(room.host)bcast({t:"bye"})}catch(e){}const r=room;room=null;st.room=null;setTimeout(()=>{try{r.peer.destroy()}catch(e){}},300);for(const c of curs.values())c.remove();curs.clear();drawBar();uiDlg();if(!quiet)msg("Você saiu da sala.");if(location.hash.startsWith("#sala="))history.replaceState(null,"",location.pathname+location.search)};
+   if(m.t==="bye"&&!room.host){msg("O dono da sala encerrou a sala.");leave(true);alert("O dono da sala encerrou a sala. Seus projetos voltaram, e os projetos da sala ficaram salvos como cópias (“Coop · …”).");return}};
+ const leave=quiet=>{if(!room)return;st.coopFlush();try{if(room.host)bcast({t:"bye"})}catch(e){}const r=room;room=null;st.room=null;where.clear();if(r.solo)setTimeout(()=>st.proj.restore(),0);setTimeout(()=>{try{r.peer.destroy()}catch(e){}},300);for(const c of curs.values())c.remove();curs.clear();drawBar();uiDlg();if(!quiet)msg("Você saiu da sala.");if(location.hash.startsWith("#sala="))history.replaceState(null,"",location.pathname+location.search)};
  $("cpLeave").onclick=()=>leave();addEventListener("pagehide",()=>leave(true));
  $("cpSave").onclick=()=>{keepProf();pushProf();msg("Perfil atualizado para todos.")};
  $("cpCopy").onclick=async()=>{const u=location.origin+location.pathname+"#sala="+room.code;try{await navigator.clipboard.writeText(u);msg("Convite copiado: "+u)}catch(e){msg("Convite: "+u)}};
@@ -1866,10 +1890,10 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    for(let tries=0;tries<3;tries++){const c=code();try{const peer=await mkPeer(PRE+c);room={host:true,code:c.toUpperCase(),peer,conns:new Map(),me:peer.id,members:new Map()};st.room=room;break}catch(e){if(tries===2){msg("Não deu para criar a sala agora. Tente de novo em instantes.");return}}}
    pushProf();lastJ=stateJ();
    room.peer.on("connection",conn=>{conn.on("open",()=>{if(!room)return conn.close();if(room.members.size>=MAX){send(conn,{t:"full"});setTimeout(()=>conn.close(),500);return}
-       room.conns.set(conn.peer,conn);room.members.set(conn.peer,{nick:"",av:"",style:"arrow",color:"#ffffff"});clearTimeout(HI.t);save();send(conn,{t:"welcome",you:conn.peer,j:stateJ()});bcast(membersMsg());drawBar();
+       room.conns.set(conn.peer,conn);room.members.set(conn.peer,{nick:"",av:"",style:"arrow",color:"#ffffff"});clearTimeout(HI.t);save();send(conn,{t:"welcome",you:conn.peer,j:stateJ(),D:st.proj.dump(),pid:st.proj.cur()});bcast(membersMsg());drawBar();
        for(const m of st.M)if(MEL[m.id])IDB.get(m.id).then(b=>{b=b||MEL[m.id]?.blob;if(b)b.arrayBuffer().then(data=>send(conn,{t:"blob",id:m.id,type:b.type,name:m.n,data}))})});
      conn.on("data",d=>room&&onMsg(conn.peer,d,conn));
-     conn.on("close",()=>{if(!room)return;room.conns.delete(conn.peer);room.members.delete(conn.peer);const c=curs.get(conn.peer);if(c){c.remove();curs.delete(conn.peer)}bcast(membersMsg());drawBar()})});
+     conn.on("close",()=>{if(!room)return;room.conns.delete(conn.peer);room.members.delete(conn.peer);where.delete(conn.peer);const c=curs.get(conn.peer);if(c){c.remove();curs.delete(conn.peer)}bcast(membersMsg());drawBar()})});
    room.peer.on("disconnected",()=>{try{room&&room.peer.reconnect()}catch(e){}});
    uiDlg();drawBar();msg("");history.replaceState(null,"",location.pathname+location.search+"#sala="+room.code)};
  const join=async c=>{if(!ready()||room)return;c=String(c||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(c.length<4){msg("Digite o código da sala.");return}msg("Entrando na sala…");
