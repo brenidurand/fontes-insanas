@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796587975">
+<meta name="fi-ver" content="1796588973">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -450,6 +450,7 @@ $("cShadow").outerHTML=`<div class="cbox" id="box-sh">
   <div id="shP">
    <div class="row"><div><label>Tipo</label><div class="seg" style="display:flex"><button id="sht-p" aria-pressed="true" style="flex:1;text-align:center">Projetada</button><button id="sht-h" aria-pressed="false" style="flex:1;text-align:center">Pesada</button></div><input type="hidden" id="shType" value="p"></div>
     <div><label for="shColHex">Cor da sombra</label><div class="crow" style="margin-top:0"><input type="color" id="shCol" value="#000000" aria-label="Cor da sombra"><input class="hex" id="shColHex" value="#000000" maxlength="7" spellcheck="false"><span></span></div></div></div>
+   <p class="sub">Cores de sombra que combinam com o seu texto (opcional)</p><div class="chips" id="shSug"></div>
    <div class="row"><div><label for="shOp">Opacidade <span class="val" id="shOpV"></span></label><input type="range" id="shOp" min="0" max="100" value="70"></div>
     <div><label for="shBlur">Esfumação <span class="val" id="shBlurV"></span></label><input type="range" id="shBlur" min="0" max="60" value="8"></div></div>
    <div class="row" style="grid-template-columns:minmax(0,1fr)"><div><label for="shDist">Distância <span class="val" id="shDistV"></span></label><input type="range" id="shDist" min="0" max="80" value="6"></div></div>
@@ -803,7 +804,7 @@ $("tcPre").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)r
 $("exMode").addEventListener("input",()=>{goLabel();restart()});
 // cores recomendadas para a transição, combinando com as cores do texto (teoria das cores)
 let recKey="";
-const recPal=()=>{const o=opt(),cs=[...(o.fm!=="n"?o.fs:[]),...(o.sm!=="n"&&o.sw>0?o.ss:[])];if(!cs.length)cs.push("#ffffff");
+const recPal=()=>{const o=opt(),cs=[...(o.fm==="g"?o.fs:o.fm==="s"?[o.fs[0]]:[]),...(o.sm==="g"&&o.sw>0?o.ss:o.sm==="s"&&o.sw>0?[o.ss[0]]:[])];if(!cs.length)cs.push("#ffffff");
   const hs=cs.map(c=>[c,...toHsl(c)]),B=hs.find(([,H,S,L])=>S>18&&L>12&&L<92),dark=hs.reduce((a,b)=>b[3]<a[3]?b:a)[0],light=hs.reduce((a,b)=>b[3]>a[3]?b:a)[0];
   const own=[cs[0],cs.find(c=>c!==cs[0])||(toHsl(cs[0])[2]>50?"#111111":"#ffffff"),cs[2]||(toHsl(cs[0])[2]>50?"#111111":"#ffffff")];
   const out=[["Cores do seu texto",own]];
@@ -818,6 +819,21 @@ const recUpdate=()=>{const R=recPal(),key=JSON.stringify(R);if(key===recKey)retu
 $("tcRec").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;st.rec[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
 for(const k of ids)if(/^(fill|stroke)|^sw$/.test(k))$(k).addEventListener("input",recUpdate);
 recUpdate();
+// sugestões de cor da sombra a partir das cores do texto e do contorno
+let shKey="";
+const shSug=()=>{const o=opt(),cs=[...(o.fm==="g"?o.fs:o.fm==="s"?[o.fs[0]]:[]),...(o.sm==="g"&&o.sw>0?o.ss:o.sm==="s"&&o.sw>0?[o.ss[0]]:[])];if(!cs.length)cs.push("#ffffff");
+  const hs=cs.map(c=>[c,...toHsl(c)]),B=hs.find(([,H,S,L])=>S>18&&L>12&&L<92),avgL=hs.reduce((a,c)=>a+c[3],0)/hs.length,out=[["Preto","#000000"]];
+  if(o.sm!=="n"&&o.sw>0&&o.ss[0].toLowerCase()!=="#000000")out.push(["Cor do contorno",o.ss[0]]);
+  if(B){const[c0,H,S,L]=B,s=Math.max(S,55),l=Math.min(Math.max(L,35),70);
+    out.push(["Escura do texto",toHex(H,Math.min(60,S),12)],["Mesma cor, neon",toHex(H,100,58)],["Complementar",toHex(H+180,s,l)],["Compl. escura",toHex(H+180,s,22)],["Análoga",toHex(H+30,s,l-8)],["Triádica",toHex(H+120,s,l)])}
+  else out.push(["Cinza escuro","#2b2b2b"],["Rosa neon","#ff2d95"],["Ciano neon","#26e0ff"],["Roxo","#7b2cbf"],["Amarelo","#ffd23f"]);
+  out.push(avgL<45?["Branco","#ffffff"]:["Índigo da logo","#4b4b9b"]);
+  return out};
+const shSugUpdate=()=>{const R=shSug(),key=JSON.stringify(R);if(key===shKey)return;shKey=key;
+  $("shSug").innerHTML=R.map(([nm,v])=>`<button class="sug" data-c="${v}" title="${nm} ${v}"><i style="background:${v}"></i>${nm}</button>`).join("")};
+$("shSug").addEventListener("click",e=>{const b=e.target.closest(".sug");if(!b)return;$("shCol").value=b.dataset.c;$("shCol").dispatchEvent(new Event("input"));if($("shadow").value!=="1"){$("shadow").value="1";$("shadow").dispatchEvent(new Event("input"))}});
+for(const k of ids)if(/^(fill|stroke)|^sw$/.test(k))$(k).addEventListener("input",shSugUpdate);
+shSugUpdate();
 
 for(const k of ["trDur","trWhere"])$(k).addEventListener("input",restart);
 
