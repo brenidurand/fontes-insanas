@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796599571">
+<meta name="fi-ver" content="1796599695">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1174,9 +1174,13 @@ async function mediaAt(t){EXT=t;for(const m of st.M){const e=MEL[m.id];if(!e||e.
 const mdAudio=()=>{const act=navigator.userActivation?navigator.userActivation.hasBeenActive:true;for(const id in MEL){const e=MEL[id];if(e.k!=="v")continue;const m=st.M.find(q=>q.id===id),on=!!(m&&m.snd)&&act;
   e.el.muted=!on;e.el.volume=m?Math.max(0,Math.min(1,m.vol??1)):0;e.el.play().catch(()=>{e.el.muted=true;e.el.play().catch(()=>{})})}};
 addEventListener("pointerdown",()=>mdAudio(),{once:true});
+// vídeos seguem o relógio da prévia: pausar pausa, a agulha arrasta o quadro
+const mdSync=(T,playing)=>{if($("go").disabled)return;for(const id in MEL){const e=MEL[id];if(e.k!=="v"||!e.d)continue;const v=e.el,q=((T%e.d)+e.d)%e.d;
+  if(!playing){if(!v.paused)v.pause();if(Math.abs(v.currentTime-q)>.04&&!v.seeking)try{v.currentTime=q}catch(_){}}
+  else{if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-q)>.3&&Math.abs(v.currentTime-q)<e.d-.3&&!v.seeking)try{v.currentTime=q}catch(_){}}}};
 const mediaPlay=()=>{for(const k in MEL)if(MEL[k].k==="v")MEL[k].el.play().catch(()=>{});mdAudio()};
 const BB=[];
-function RL(ctx,W,H,T,o,fx,sc){const k=W+"x"+H;let keep=null;const n=st.L.length,isPv=W===pv.width&&H===pv.height&&ctx===pctx;if(isPv)BB.length=n;const mt=ctx===pctx?performance.now()/1000:EXT;drawMedia(ctx,W,H,false,isPv,mt,T);
+function RL(ctx,W,H,T,o,fx,sc){const k=W+"x"+H;let keep=null;const n=st.L.length,isPv=W===pv.width&&H===pv.height&&ctx===pctx;if(isPv)BB.length=n;const mt=ctx===pctx?T:EXT;drawMedia(ctx,W,H,false,isPv,mt,T);
   for(let i=0;i<n;i++){const a=i===st.act||n<2,oo=a?o:(st.L[i].o||=opt(st.L[i].v)),ff=a?fx:fxOf(st.L[i]);
     let tq=T,fq=ff;if(st.tlOn){const cq=tlAt("t",null,oo.tlc,T);if(!cq){if(isPv)BB[i]=HIDB;continue}tq=T-cq.s+(cq.off||0);if(!st.edit&&Array.isArray(cq.fl)&&cq.fl.length){const L2=fxL(cq.fl,cq.fmp);if(L2.length)fq=merge(L2)}}
     ctx.save();ctx.translate((oo.ox||0)*W,(oo.oy||0)*H);render(ctx,W,H,tq*oo.spd,oo,fq,sc);ctx.restore();
@@ -1308,7 +1312,7 @@ const ENTRY=new Set(["impacto","pop","queda","pixel","sangue","maquina","redemoi
 function frame(now){
   const o=opt(),dur=+$("dur").value,mode=st.edit||st.trOff?"texto":$("exMode").value;
   if(st.play)st.tp=(now-st.t0)/1000;
-  const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));st.sndTick&&st.sndTick(T,st.play&&!document.hidden&&mode!=="trans");st.tlTick&&st.tlTick(T);
+  const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));st.sndTick&&st.sndTick(T,st.play&&!document.hidden&&mode!=="trans");st.tlTick&&st.tlTick(T);mdSync(T,st.play&&!document.hidden);
   const W=pv.width,H=pv.height;
   if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),SCF(W,H),mode);syncEd(o);whPos();st.mdSel&&st.mdSel();st.txSel&&st.txSel()}
   st.pipDraw&&st.pipDraw();st.tlMon&&st.tlMon();
