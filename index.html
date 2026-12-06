@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796596907">
+<meta name="fi-ver" content="1796597697">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -182,6 +182,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .cact{margin-top:18px;display:flex;flex-direction:column;gap:10px}.cjoin{display:flex;gap:8px;flex-wrap:wrap}.cjoin input{flex:1;min-width:120px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
 .cinfo{margin:0;font:500 14px Montserrat,sans-serif}.cinfo b{font-size:20px;letter-spacing:.14em;color:var(--pink2)}
 .coopbar{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:240px}
+.coopbar .ck{all:unset;cursor:pointer;margin-left:auto;font:700 11px Montserrat,sans-serif;color:#ff6b8a;border:1px solid #ff6b8a66;border-radius:7px;padding:2px 7px}.coopbar .ck:hover{background:#ff6b8a22}
 .coopbar .cb{display:flex;align-items:center;gap:8px;font:700 13px Montserrat,sans-serif;color:var(--ink);min-width:0}
 .coopbar .cb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .coopbar .cpj{display:block;font:600 10.5px Montserrat,sans-serif;color:var(--mut)}
@@ -1911,7 +1912,11 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
  const bar=$("coopBar");
  const drawBar=()=>{bar.classList.toggle("hide",!room);bar.innerHTML="";if(!room)return;const h=document.createElement("div");h.className="ch";h.innerHTML=`<span>Sala ${room.code} · ${room.members.size}/${MAX}</span>`;const b=document.createElement("button");b.textContent="Abrir";b.onclick=open;h.append(b);bar.append(h);
    for(const [id,p] of room.members){const r=document.createElement("div");r.className="cb";r.append(avEl(p));const n=document.createElement("span");n.textContent=(esc(p.nick)||"Sem nick")+(id===room.me?" (você)":"")+(p.host?" 👑":"");n.style.color=okC(p.color);
-     const pid=id===room.me?st.proj.cur():where.get(id),pn=pid?st.proj.name(pid):"";if(pn){const z=document.createElement("small");z.className="cpj";z.textContent=pn;n.append(z)}r.append(n);bar.append(r)}};
+     const pid=id===room.me?st.proj.cur():where.get(id),pn=pid?st.proj.name(pid):"";if(pn){const z=document.createElement("small");z.className="cpj";z.textContent=pn;n.append(z)}r.append(n);
+     if(room.host&&id!==room.me){const k=document.createElement("button");k.type="button";k.className="ck";k.textContent="Expulsar";k.title="Tira a pessoa da sala (ela pode entrar de novo com o código)";k.onclick=()=>kick(id);r.append(k)}bar.append(r)}};
+ // expulsar (não é banir: a pessoa pode voltar com o código)
+ const kick=id=>{if(!room||!room.host)return;const c=room.conns.get(id),p=room.members.get(id);if(!c)return;const nk=esc(p&&p.nick)||"essa pessoa";if(!confirm(`Expulsar ${nk} da sala?\n\nNão é banimento: ${nk} pode entrar de novo com o código.`))return;
+   send(c,{t:"kick"});setTimeout(()=>{try{c.close()}catch(e){}},400);room.conns.delete(id);room.members.delete(id);where.delete(id);const cu=curs.get(id);if(cu){cu.remove();curs.delete(id)}bcast(membersMsg());drawBar();msg(`${nk} foi expulso(a) da sala.`)};
  const membersMsg=()=>({t:"members",list:[...room.members].map(([id,p])=>({id,p}))});
  const pushProf=()=>{if(!room)return;const p={nick:esc(prof.nick),av:okA(prof.av),style:okS(prof.style),color:okC(prof.color),host:room.host};room.members.set(room.me,p);drawBar();if(room.host)bcast(membersMsg());else send(room.hostConn,{t:"prof",p})};
  // ----- mouses dos outros
@@ -1937,6 +1942,7 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    if(m.t==="members"&&!room.host){room.members=new Map((m.list||[]).slice(0,MAX).map(q=>[String(q.id),{nick:esc(q.p?.nick),av:okA(q.p?.av),style:okS(q.p?.style),color:okC(q.p?.color),host:!!q.p?.host}]));drawBar();for(const [id,c] of curs){if(!room.members.has(id)){c.remove();curs.delete(id)}else curEl(id,room.members.get(id))}return}
    if(m.t==="welcome"&&!room.host){room.me=String(m.you);const again=room.again;room.again=0;room.wait=0;clearTimeout(room.wt);if(m.D&&typeof m.pid==="string"){if(!localStorage.getItem("fi_proj_solo"))st.proj.backup();const mine=st.proj.cur(),goId=again&&Array.isArray(m.D.list)&&m.D.list.some(q=>q&&q.id===mine)?mine:m.pid;st.coopMute=1;try{st.proj.load(m.D,goId)}finally{st.coopMute=0}lastJ=stateJ();room.solo=true}else if(typeof m.j==="string")applyRemote(m.j);
      where.set(PRE+room.code.toLowerCase(),m.pid);uiDlg();drawBar();st.coopWhere();msg(again?"Reconectado! A sala continua.":"Conectado! Você está no mesmo projeto do dono da sala. Pode trocar de projeto à vontade.");return}
+   if(m.t==="kick"&&!room.host){leave(true);msg("O dono da sala te expulsou.");alert("O dono da sala te expulsou da sala.\n\nSeus projetos voltaram. Se ele chamar de novo, é só entrar com o código.");return}
    if(m.t==="full"){msg("A sala está cheia (máximo de 4 pessoas).");leave(true);return}
    if(m.t==="bye"&&!room.host){msg("O dono da sala encerrou a sala.");leave(true);alert("O dono da sala encerrou a sala. Seus projetos voltaram, e os projetos da sala ficaram salvos como cópias (“Coop · …”).");return}};
  const leave=quiet=>{try{sessionStorage.removeItem("fi_room")}catch(e){}if(!room)return;clearTimeout(room.wt);st.coopFlush();try{if(room.host)bcast({t:"bye"})}catch(e){}const r=room;room=null;st.room=null;where.clear();if(r.solo)setTimeout(()=>st.proj.restore(),0);setTimeout(()=>{try{r.peer.destroy()}catch(e){}},300);for(const c of curs.values())c.remove();curs.clear();drawBar();uiDlg();if(!quiet)msg("Você saiu da sala.");if(location.hash.startsWith("#sala="))history.replaceState(null,"",location.pathname+location.search)};
