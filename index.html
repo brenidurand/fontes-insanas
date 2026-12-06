@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796588973">
+<meta name="fi-ver" content="1796589436">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -124,6 +124,10 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .sug i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge)}
 .sug:hover i{border-color:var(--ink)}
 .hide{display:none!important}
+.wh{position:absolute;z-index:6;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.5);cursor:ns-resize;touch-action:none;padding:0}
+.wh:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.whl{position:absolute;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+.dwchips{display:flex;flex-wrap:wrap;gap:6px}.dwchips .chip{min-height:38px;padding:6px 13px;font-size:13px}
 .stagew{position:relative}
 .ted{all:unset;position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--pink);text-align:center;white-space:pre;overflow:hidden;cursor:text;resize:none}
 .ted::selection{background:rgba(255,45,149,.38);-webkit-text-fill-color:transparent}
@@ -186,7 +190,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 <div class="grid">
 <section>
   <div class="stagew" id="stagew">
-   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas>
+   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas><svg class="whl hide" id="whl" aria-hidden="true"><polyline id="whp" fill="none" stroke="#ff2d95" stroke-width="2" stroke-dasharray="6 5"/></svg>
     <textarea id="ted" class="ted" spellcheck="false" aria-label="Escreva o texto da legenda direto na prévia" title="Clique para escrever"></textarea>
     <span class="edhint" aria-hidden="true">✎ Clique no texto para escrever</span></div>
    <div class="edbar" id="edbar"><label for="edFont">Fonte</label><select id="edFont" aria-label="Fonte"></select><button class="chip" id="edOk" type="button">Pronto</button></div>
@@ -198,7 +202,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
     <p class="now" id="desc" style="flex-basis:100%"></p>
   </div>
   <div class="panel gap">
-    <div class="tabs" role="tablist" aria-label="Animações e transições"><button role="tab" id="tab-fx" aria-selected="true" aria-controls="paneFx">Animações</button><button role="tab" id="tab-tr" aria-selected="false" aria-controls="paneTr">Transições</button></div>
+    <div class="tabs" role="tablist" aria-label="Animações e transições"><button role="tab" id="tab-fx" aria-selected="true" aria-controls="paneFx">Animações</button><button role="tab" id="tab-tr" aria-selected="false" aria-controls="paneTr">Transições</button><button role="tab" id="tab-dw" aria-selected="false" aria-controls="paneDw">Deformar</button></div>
     <div id="paneFx" role="tabpanel" aria-labelledby="tab-fx">
     <div class="fxhead"><div class="mixw"><span class="mixl">Mesclar animações</span><span class="seg"><button id="mix-0" aria-pressed="true">Desligado</button><button id="mix-1" aria-pressed="false">Ligado</button></span></div></div>
     <p class="mixinfo hide" id="mixInfo" role="status"></p>
@@ -216,6 +220,16 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
         <button class="more" id="tcMore" type="button" aria-expanded="false" aria-controls="tcPre"><span class="arw" aria-hidden="true">▸</span> Paletas prontas <span class="cnt" id="tcCnt"></span></button><div class="chips closed" id="tcPre"></div></div>
       <p class="now" id="trDesc" style="margin:12px 0"></p>
       <div class="fx" id="trg"></div>
+    </div>
+    <div id="paneDw" class="hide" role="tabpanel" aria-labelledby="tab-dw">
+      <p class="mixinfo">Entorte o texto como quiser. Use um modelo pronto, mexa nos controles ou <b>arraste os pontos rosa na prévia</b> para deformar à vontade. Vale para o vídeo exportado também.</p>
+      <p class="sub" style="margin-top:0">Modelos prontos</p><div class="dwchips" id="dwPre"></div>
+      <div class="row"><div><label for="dArc">Arco <span class="val" id="dArcV"></span></label><input type="range" id="dArc" min="-100" max="100" step="1" value="0"></div><div><label for="dBulge">Inflar <span class="val" id="dBulgeV"></span></label><input type="range" id="dBulge" min="-100" max="100" step="1" value="0"></div></div>
+      <div class="row"><div><label for="dPersp">Perspectiva <span class="val" id="dPerspV"></span></label><input type="range" id="dPersp" min="-100" max="100" step="1" value="0"></div><div><label for="dWave">Onda <span class="val" id="dWaveV"></span></label><input type="range" id="dWave" min="-100" max="100" step="1" value="0"></div></div>
+      <div class="row"><div><label for="dSkew">Inclinar <span class="val" id="dSkewV"></span></label><input type="range" id="dSkew" min="-60" max="60" step="1" value="0"></div><div><label for="dRot">Girar <span class="val" id="dRotV"></span></label><input type="range" id="dRot" min="-45" max="45" step="1" value="0"></div></div>
+      <div class="row"><div><label for="dSW">Largura <span class="val" id="dSWV"></span></label><input type="range" id="dSW" min="50" max="200" step="1" value="100"></div><div><label for="dSH">Altura <span class="val" id="dSHV"></span></label><input type="range" id="dSH" min="50" max="200" step="1" value="100"></div></div>
+      <div class="row"><div><label for="dFollow">Letras giram junto com a curva</label><select id="dFollow"><option value="1">Sim</option><option value="0">Não</option></select></div><div style="display:flex;align-items:flex-end;gap:8px"><button class="chip" id="dFlat" type="button">Zerar pontos</button><button class="chip" id="dZero" type="button">Zerar tudo</button></div></div>
+      <input type="hidden" id="dCurve" value="0,0,0,0,0">
     </div>
   </div>
 </section>
@@ -467,7 +481,7 @@ const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1
  $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
  $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
  for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
-const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
+const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res","dArc","dBulge","dPersp","dWave","dSkew","dRot","dSW","dSH","dFollow","dCurve"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -479,16 +493,26 @@ if(saved.font&&FONTS.some(f=>f[0]===saved.font))$("font").value=saved.font;
 ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
 fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
-st.tr=saved.tr||"nenhuma";st.tab=saved.tab==="tr"?"tr":"fx";st.mix=!!saved.mix;st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,3):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
+st.tr=saved.tr||"nenhuma";st.tab=["tr","dw"].includes(saved.tab)?saved.tab:"fx";st.mix=!!saved.mix;st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,3):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
 const save=()=>{try{const s={fx:st.fx,mix:st.mix,list:st.list,tr:st.tr,tab:st.tab};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
-const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,ls:+$("ls").value/100,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
+const wpOpt=()=>{const cv=$("dCurve").value.split(",").map(Number).map(v=>isFinite(v)?v:0);while(cv.length<5)cv.push(0);const w={arc:+$("dArc").value,bulge:+$("dBulge").value,persp:+$("dPersp").value,wave:+$("dWave").value,skew:+$("dSkew").value,rot:+$("dRot").value,sw:+$("dSW").value/100,sh:+$("dSH").value/100,follow:$("dFollow").value!=="0",cv:cv.slice(0,5)};
+  return(w.arc||w.bulge||w.persp||w.wave||w.skew||w.rot||w.sw!==1||w.sh!==1||w.cv.some(v=>v))?w:null};
+const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,ls:+$("ls").value/100,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value},wp:wpOpt()}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
-const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s"};
+const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s";for(const k of ["dArc","dBulge","dPersp","dWave"])$(k+"V").textContent=$(k).value;for(const k of ["dSkew","dRot"])$(k+"V").textContent=$(k).value+"°";for(const k of ["dSW","dSH"])$(k+"V").textContent=$(k).value+"%"};
 
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
 
 const LAY={},DT={H:1080,ay:540};
+// deformação: u vai de -1 (começo da linha mais larga) a 1 (fim). Devolve posição, giro e escala de cada letra
+function warpFn(w,bw,size){const hb=Math.max(1,bw/2),A=w.arc/100*bw*.2,B=w.bulge/100*.7,Pp=w.persp/100*.6,V=w.wave/100*size*.45,cv=w.cv,K=Math.tan(w.skew*Math.PI/180),sw=w.sw,shh=w.sh;
+  const Y=u=>{let y=-A*(1-u*u)+A/2+V*Math.sin(u*Math.PI*1.5);const s=Math.min(4,Math.max(0,(u+1)*2)),i=Math.min(3,Math.floor(s)),tt=s-i,p0=cv[Math.max(0,i-1)],p1=cv[i],p2=cv[i+1],p3=cv[Math.min(4,i+2)];
+    return y+size*.5*(2*p1+(-p0+p2)*tt+(2*p0-5*p1+4*p2-p3)*tt*tt+(-p0+3*p1-3*p2+p3)*tt*tt*tt)};
+  const SC=u=>Math.max(.08,(1+B*(1-u*u))*(1+Pp*u)),F=u=>(1+B)*u+(1+B)*Pp*u*u/2-B*u*u*u/3-B*Pp*u*u*u*u/4,F0=(F(1)+F(-1))/2;
+  const X=u=>(F(u)-F0)*hb*sw;
+  const f=(dx,dy)=>{const u=dx/hb,sc=SC(u),e=.02,r=w.follow?Math.atan((Y(u+e)-Y(u-e))/(2*e)/(sc*hb*sw)):0;return{x:X(u),y:dy*shh+Y(u),r,sx:sc*sw,sy:sc*shh,k:K}};
+  f.Y=Y;f.X=X;f.rot=w.rot*Math.PI/180;f.shh=shh;return f}
 function drawText(ctx,W,H,t,o,fx,sc,ex){
   ex=ex||{};
   if(o.shadow&&o.sh.t==="h"&&!ex.flat&&!ex.shPass&&o.sh.op>0){const sb=buf("sh"+W+"x"+H,W,H),sx=sb.getContext("2d");sx.clearRect(0,0,W,H);drawText(sx,W,H,t,o,fx,sc,{...ex,shPass:1});
@@ -509,23 +533,26 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
     const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
   const n=o.text.replace(/\n/g,"").length;
   const wh=fx.wh?fx.wh(t,o.amt):{};
-  const S=(wh.s??1)*(ex.s??1),R=wh.r??0,PY=(wh.py??0)*size,cR=Math.cos(R),sR=Math.sin(R);
+  const WF=o.wp?warpFn(o.wp,bw,size):null,WP=(x,y)=>{if(!WF)return[x,y];const q=WF(x-W/2,y-ay);return[W/2+q.x,ay+q.y]};LAY[W+"x"+H].wf=WF;LAY[W+"x"+H].ay=ay;
+  const S=(wh.s??1)*(ex.s??1),R=(wh.r??0)+(WF?WF.rot:0),PY=(wh.py??0)*size,cR=Math.cos(R),sR=Math.sin(R);
   let k=0;
-  const G=[];if(fx.under||fx.over){let q=0;for(let li=0;li<lines.length;li++){const L=lines[li],x0=X0(L),cy=top+li*lh;for(let i=0;i<L.length;i++,q++){if(L[i]===" ")continue;const cw=ctx.measureText(L[i]).width;G.push({cx:x0+PX(L,i)+cw/2,cy,cw,k:q})}}}
+  const G=[];if(fx.under||fx.over){let q=0;for(let li=0;li<lines.length;li++){const L=lines[li],x0=X0(L),cy=top+li*lh;for(let i=0;i<L.length;i++,q++){if(L[i]===" ")continue;const cw=ctx.measureText(L[i]).width;const [gx,gy]=WP(x0+PX(L,i)+cw/2,cy);G.push({cx:gx,cy:gy,cw,k:q})}}}
   if(fx.under&&!ex.shPass&&!ex.flat)fx.under(ctx,G,size,t,o,W,H);
   for(let li=0;li<lines.length;li++){
     const L=lines[li],x0=X0(L),cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){
       const cw=ctx.measureText(L[i]).width,cx=x0+PX(L,i)+cw/2;
-      ends[k]=[cx+cw/2,cy];
+      ends[k]=WP(cx+cw/2,cy);
       if(L[i]===" ")continue;
+      const q=WF?WF(cx-W/2,cy-ay):null;
       const c=fx.ch?fx.ch(k,n,t,o.amt,o):{};
       const al=(c.a??1)*(wh.al??1)*(ex.al??1);
       if(al<=0.01)continue;
-      const vx=(cx-W/2)*S,vy=(cy-ay)*S-PY;
+      const vx=(q?q.x:cx-W/2)*S,vy=(q?q.y:cy-ay)*S-PY;
       ctx.save();ctx.globalAlpha=Math.min(1,al);
       ctx.translate(W/2+vx*cR-vy*sR+(wh.x??0)*size,ay+PY+vx*sR+vy*cR+(wh.y??0)*size);
       ctx.rotate(R);ctx.scale(S,S);
+      if(q){ctx.rotate(q.r);if(q.k)ctx.transform(1,0,q.k,1,0,0);ctx.scale(q.sx,q.sy)}
       if(fx.mask){ctx.beginPath();ctx.rect(-size*1.6,-size*.85,size*3.2,size*1.45);ctx.clip()}
       if(o.bnc){ctx.translate(0,(h(k*3.7+1)-.5)*.13*size);ctx.rotate((h(k*5.1+2)-.5)*.1)}
       ctx.translate((c.x??0)*size,(c.y??0)*size);
@@ -549,21 +576,21 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   }
   if(ex.shPass)return;
   if(fx.over&&!ex.flat)fx.over(ctx,G,size,t,o,W,H);
-  if(fx.cursor&&Math.floor(t*2.5)%2===0){const vis=Math.min(n,Math.floor(t*16));const p=vis>0?ends[vis-1]:[X0(lines[0]),top];
+  if(fx.cursor&&Math.floor(t*2.5)%2===0){const vis=Math.min(n,Math.floor(t*16));const p=vis>0?ends[vis-1]:WP(X0(lines[0]),top);
     ctx.fillStyle=o.fm==="n"?o.stroke:o.fill;ctx.fillRect(p[0]+size*.06,p[1]-size*.42,size*.07,size*.84)}
   if(fx.drip){k=0;for(let li=0;li<lines.length;li++){const L=lines[li],x0=X0(L),cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){if(L[i]===" ")continue;for(let d=0;d<2;d++){const r=h(k*5.3+d*17);if(r>.55*o.amt+.1)continue;
-      const cw=ctx.measureText(L[i]).width,x=x0+PX(L,i)+cw*(.25+.5*h(k*9+d));
+      const cw=ctx.measureText(L[i]).width,x1=x0+PX(L,i)+cw*(.25+.5*h(k*9+d));
       const del=h(k*2+d*3)*1.2,len=size*(.35+1.1*h(k+d*7))*o.amt*(1-(1-cl((t-del)/2.4))**2);if(len<=0)continue;
-      const w=size*(.05+.04*h(k*4+d)),y=cy+size*.28;
+      const w=size*(.05+.04*h(k*4+d)),[x,y]=WP(x1,cy+size*.28);
       const gr=ctx.createLinearGradient(0,y,0,y+len);gr.addColorStop(0,"#b00018");gr.addColorStop(1,"#6e0010");
       ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w*.4,y+len);ctx.arc(x,y+len,w*.75,0,Math.PI);ctx.closePath();ctx.fill();
       ctx.fillStyle="rgba(255,120,130,.35)";ctx.fillRect(x-w*.25,y,w*.15,len*.8)}}}}
   if(fx.liquid){k=0;const fc=o.fm==="n"?(o.sm==="n"?"rgba(0,0,0,0)":paint(o.sm,o.ss,o.sa,0,0)):paint(o.fm,o.fs,o.fa,0,0);for(let li=0;li<lines.length;li++){const L=lines[li],x0=X0(L),cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){if(L[i]===" ")continue;for(let d=0;d<2;d++){if(h(k*4.7+d*13)>.5*o.amt+.15)continue;
-      const cw=ctx.measureText(L[i]).width,x=x0+PX(L,i)+cw*(.2+.6*h(k*8+d));
+      const cw=ctx.measureText(L[i]).width,x1=x0+PX(L,i)+cw*(.2+.6*h(k*8+d));
       const P=2.4+1.4*h(k*3+d),c=t-h(k*2+d*5)*1.5;if(c<0)continue;const f=(c%P)/P;
-      const Lmax=size*(.3+.7*h(k+d*9))*o.amt,w=size*(.06+.05*h(k*6+d)),y=cy+size*.3;
+      const Lmax=size*(.3+.7*h(k+d*9))*o.amt,w=size*(.06+.05*h(k*6+d)),[x,y]=WP(x1,cy+size*.3);
       let len,dropY=-1;if(f<.62)len=Lmax*(1-(1-f/.62)**2);else{const q=(f-.62)/.38;len=Lmax*(1-.75*Math.min(1,q*3));dropY=y+Lmax+(q*P)**2*size*3}
       ctx.fillStyle=fc;ctx.beginPath();ctx.ellipse(x,y,w*1.3,w*.7,0,0,Math.PI*2);ctx.fill();
       ctx.beginPath();ctx.moveTo(x-w*.55,y);ctx.quadraticCurveTo(x-w*.35,y+len*.6,x-w*.42,y+len);ctx.arc(x,y+len,w*.8,Math.PI,0,true);ctx.quadraticCurveTo(x+w*.35,y+len*.6,x+w*.55,y);ctx.closePath();ctx.fill();
@@ -683,6 +710,16 @@ function inkTr(x,W,H,p,C,n,cols,fl){const D=Math.hypot(W,H),ord=[fl,...[0,1,2].f
     for(let X=-r,k=0;X<=W+r;X+=r*1.05,k++){F.push([X+(h(k*3.3)-.5)*r*.4,lv+(h(k*1.7)-.5)*r*.5,r*(.75+.45*h(k*5.1))]);F.push([X,top+(h(k*7.7)-.5)*r*.5,r*(.75+.45*h(k*2.9))])}
     for(let k=0;k<18;k++)inkDrip((k+.2+.6*h(k*6.1))/18*W,lv,H*(.06+.3*h(k*8.3))*(.3+.7*E3((p-.15)/.4))+sh*.25,r*(.32+.22*h(k*4.4)),k*1.9,F)}
   goo(x,W,H,ord.map(i=>[C[i],G[i]]))}
+// sangue grosso: cortina que pinga desce do topo com gotas de tamanhos diferentes, cobre a tela e depois escorre embora deixando rastros
+function bloodTr(x,W,H,p,C){const sh=E3((p-.5)/.45)*H*1.5,g=E3(cl(p/.5)),lv=-H*.3+H*1.45*g+sh,top=lv-H*1.5,r=H*.075,A=[],B=[],hl=[];
+  for(const [arr,ld] of [[A,H*.045],[B,0]]){arr.push([-W*.2,top,W*1.4,lv+ld-top-r*.3]);
+    for(let X=-r,k=0;X<=W+r;X+=r*1.05,k++){arr.push([X+(h(k*3.3+ld)-.5)*r*.4,lv+ld+(h(k*1.7+ld)-.5)*r*.5,r*(.75+.45*h(k*5.1+ld))]);arr.push([X,top+(h(k*7.7)-.5)*r*.5,r*(.75+.45*h(k*2.9))])}}
+  const N=34;for(let k=0;k<N;k++){const dk=h(k*2.9)<.35,arr=dk?A:B,ld=dk?H*.045:0,x0=(k+.15+.7*h(k*6.1))/N*W,gr=E3(cl((p-.06*h(k*3.3))/.32)),w=r*(.2+.3*h(k*4.4)),len=H*(.06+.6*h(k*8.3)**1.6)*gr*(.35+.65*gr)+ld;
+    if(len<=w)continue;inkDrip(x0,lv+ld-r*.25,len,w,k*1.7,arr);if(!dk)hl.push(arr[arr.length-1])}
+  const tr=Math.sin(Math.PI*cl((p-.5)/.5));if(tr>0)for(let k=0;k<16;k++){const x0=(k+.2+.6*h(k*9.7))/16*W,len=H*(.06+.32*h(k*5.9))*tr,w=r*(.16+.16*h(k*2.3)),n=Math.max(6,Math.ceil(len/(w*.3)));
+    for(let q=0;q<=n;q++){const t=q/n;B.push([x0+Math.sin(t*4.1+k)*w*.75,top+r*.2-len*t,w*(1-.4*t)*(.9+.25*Math.sin(t*9+k*2))])}B.push([x0+Math.sin(4.1+k)*w*.75,top+r*.2-len-w*.9*tr,w*.75*tr])}
+  goo(x,W,H,[[mix(C[0],"#000000",.5),A],[C[0],B]]);
+  x.save();x.fillStyle="rgba(255,255,255,.26)";for(const [bx,by,br] of hl){if(by<-br||by>H+br)continue;x.beginPath();x.ellipse(bx-br*.32,by-br*.3,br*.22,br*.32,-.5,0,7);x.fill()}x.restore()}
 const TR=[
  {id:"nenhuma",n:"Sem transição",d:"nenhuma transição, só o texto."},
  {id:"varredura",n:"Varredura",d:"três faixas inclinadas cruzam a tela e revelam o próximo corte.",f:(x,W,H,p,C)=>{const sk=H*.55,sp=W+2*sk,cs=[C[1],C[2],C[0]];for(let j=0;j<3;j++){const[a,b]=AB(p,j*.07,(2-j)*.07);if(a<=b)continue;const xa=-sk+a*sp,xb=-sk+b*sp;x.fillStyle=cs[j];x.beginPath();x.moveTo(xb-sk,H);x.lineTo(xa-sk,H);x.lineTo(xa,0);x.lineTo(xb,0);x.fill()}}},
@@ -712,6 +749,7 @@ const TR=[
    if(j){x.strokeStyle=C[2];x.lineWidth=W*.012;x.lineJoin="round";for(const [X,ph,on] of [[xf,j,a<1],[xb,j+2,b>0]]){if(!on)continue;x.beginPath();for(let k=0;k<=36;k++){const y=k/36*H;x.lineTo(ed(X,y,ph),y)}x.stroke();x.fillStyle=C[2];
      for(let k=0;k<26;k++){const y=h(k*3.1)*H,r=W*(.004+.01*h(k*7.7)),dx=(h(k*5.3)-.2)*w0*.6*(X===xf?1:-1);x.globalAlpha=.85;x.beginPath();x.arc(ed(X,y,ph)+dx,y,r,0,7);x.fill()}x.globalAlpha=1}
      x.strokeStyle=rgba(C[2],.25);x.lineWidth=W*.004;for(let k=1;k<6;k++){const y=k/6*H+Math.sin(p*8+k)*H*.02;x.beginPath();x.moveTo(Math.max(0,xf+w0*.6),y);x.lineTo(Math.min(W,xb-w0*.6),y+Math.sin(k)*H*.01);x.stroke()}}})}},
+ {id:"sangue2",n:"Sangue escorrendo",d:"sangue grosso pinga do topo em gotas de todos os tamanhos, cobre a tela e depois escorre embora deixando rastros. Fica melhor com vermelho escuro.",f:(x,W,H,p,C)=>bloodTr(x,W,H,p,C)},
  {id:"splat",n:"Splat de tinta",d:"guerra de tinta: respingos de três cores explodem, escorrem e cobrem a tela.",f:(x,W,H,p,C)=>inkTr(x,W,H,p,C,22,[0,2,1],1)},
  {id:"portal",n:"Portal",d:"braços em espiral giram e fecham a tela como um portal.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H)*.6,N=6,[a,b]=AB(p,0,0,.42),v=a-b;if(v<=0)return;const w=Math.PI*2/N*v*1.02;
    for(let i=0;i<N;i++){const th=i*Math.PI*2/N+p*5;x.fillStyle=i%2?C[1]:C[0];x.beginPath();x.moveTo(W/2,H/2);for(let k=0;k<=24;k++){const r=k/24*D,an=th+r/D*2.6-w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}for(let k=24;k>=0;k--){const r=k/24*D,an=th+r/D*2.6+w/2;x.lineTo(W/2+Math.cos(an)*r,H/2+Math.sin(an)*r)}x.fill()}
@@ -792,8 +830,24 @@ fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return
   if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 
 // ---------- abas e transições
-const setTab=tb=>{st.tab=tb;$("tab-fx").setAttribute("aria-selected",tb==="fx");$("tab-tr").setAttribute("aria-selected",tb==="tr");$("paneFx").classList.toggle("hide",tb!=="fx");$("paneTr").classList.toggle("hide",tb!=="tr");requestAnimationFrame(fit);save()};
-$("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");
+const setTab=tb=>{st.tab=tb;for(const [b,p,k] of [["tab-fx","paneFx","fx"],["tab-tr","paneTr","tr"],["tab-dw","paneDw","dw"]]){$(b).setAttribute("aria-selected",tb===k);$(p).classList.toggle("hide",tb!==k)}$("whl").classList.toggle("hide",tb!=="dw");WH.forEach(e=>e.classList.toggle("hide",tb!=="dw"));requestAnimationFrame(fit);save()};
+$("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");$("tab-dw").onclick=()=>setTab("dw");
+// ---------- deformar
+const DWP=[["Arco (Semana do Terror)",{dArc:55}],["Arco para baixo",{dArc:-55}],["Arco suave",{dArc:28}],["Ponte",{dArc:-30,dFollow:"0"}],["Inflado",{dBulge:70}],["Apertado",{dBulge:-55}],["Perspectiva",{dPersp:65}],["Perspectiva ao contrário",{dPersp:-65}],["Bandeira",{dWave:70}],["Onda dupla",{dCurve:"0,1.1,0,-1.1,0",dFollow:"1"}],["Subindo",{dCurve:"1.2,.6,0,-.6,-1.2",dArc:0}],["Itálico forte",{dSkew:-22}],["Torto",{dRot:-8,dSkew:-10}],["Esticado",{dSH:160,dSW:85}],["Achatado",{dSH:60,dSW:120}]];
+const DWZ={dArc:0,dBulge:0,dPersp:0,dWave:0,dSkew:0,dRot:0,dSW:100,dSH:100,dFollow:"1",dCurve:"0,0,0,0,0"};
+const dwSet=v=>{for(const [k,x] of Object.entries(v))$(k).value=x;labels();save()};
+DWP.forEach(([n,v])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=n;b.onclick=()=>dwSet({...DWZ,...v});$("dwPre").append(b)});
+$("dZero").onclick=()=>dwSet(DWZ);$("dFlat").onclick=()=>dwSet({dCurve:"0,0,0,0,0"});
+const WU=[-1,-.5,0,.5,1],WH=WU.map((u,i)=>{const b=document.createElement("button");b.type="button";b.className="wh hide";b.setAttribute("aria-label",`Ponto ${i+1} da curva: arraste para cima ou para baixo, ou use as setas`);$("stage").append(b);
+  const cvs=()=>$("dCurve").value.split(",").map(Number).map(v=>isFinite(v)?v:0),put=(d)=>{const c=cvs();while(c.length<5)c.push(0);c[i]=Math.max(-5,Math.min(5,+(c[i]+d).toFixed(3)));$("dCurve").value=c.join(",");save()};
+  let dr=null;b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);dr={x:e.clientX,y:e.clientY}});
+  b.addEventListener("pointermove",e=>{if(!dr)return;const L=LAY[pv.width+"x"+pv.height];if(!L)return;const k=pv.width/pv.clientWidth,r=(L.wf?L.wf.rot:0),dx=(e.clientX-dr.x)*k,dy=(e.clientY-dr.y)*k;dr={x:e.clientX,y:e.clientY};put((-dx*Math.sin(r)+dy*Math.cos(r))/L.size)});
+  const end=()=>{dr=null};b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+  b.addEventListener("keydown",e=>{if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();put((e.key==="ArrowUp"?-1:1)*(e.shiftKey?.25:.05))}});return b});
+const whPos=()=>{if(st.tab!=="dw")return;const L=LAY[pv.width+"x"+pv.height];if(!L||!pv.clientWidth)return;const k=pv.clientWidth/pv.width,W=pv.width,hb=L.bw/2,f=L.wf||warpFn({arc:0,bulge:0,persp:0,wave:0,skew:0,rot:0,sw:1,sh:1,follow:false,cv:[0,0,0,0,0]},L.bw,L.size),r=f.rot,cr=Math.cos(r),sr=Math.sin(r),my=(L.top+(L.nl-1)*L.lh-L.ay)*f.shh+L.size*.78;
+  const P=u=>{const x=f.X(u),y=my+f.Y(u);return[(W/2+x*cr-y*sr)*k,(L.ay+x*sr+y*cr)*k]};
+  WU.forEach((u,i)=>{const [x,y]=P(u);WH[i].style.left=x+"px";WH[i].style.top=y+"px"});
+  const pts=[];for(let j=0;j<=40;j++){const [x,y]=P(-1+j/20);pts.push(x.toFixed(1)+","+y.toFixed(1))}$("whp").setAttribute("points",pts.join(" "))};
 const goLabel=()=>{const m=$("exMode").value;$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?"Baixar só a transição (.mov)":m==="junto"?"Baixar texto + transição (.mov)":"Baixar vídeo transparente (.mov)"};
 const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id===st.tr));const f=TR.find(r=>r.id===st.tr)||TR[0];$("trDesc").innerHTML=`<b>${f.n}:</b> ${f.d}`};
 const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
@@ -847,10 +901,10 @@ function frame(now){
   if(st.play)st.tp=(now-st.t0)/1000;
   const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));
   const W=pv.width,H=pv.height;
-  if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),W/1920,mode);syncEd(o)}
+  if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),W/1920,mode);syncEd(o);whPos()}
   st.pipDraw&&st.pipDraw();
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
-  const to={...o,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
+  const to={...o,wp:null,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
   if(st.tab==="tr"){const C=TC(),pp=reduce?.3:((now/1000)%2.6)/2;for(const tl of trTiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
     render(x,c.width,c.height,0,to,FX[0],c.width/1920);if(tl.f.f&&pp<=1)drawTr(x,c.width,c.height,pp,tl.f,C)}}
   else for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
