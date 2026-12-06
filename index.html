@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796589436">
+<meta name="fi-ver" content="1796589843">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -32,6 +32,7 @@ header h1{font:800 clamp(32px,4.6vw,48px)/1.05 Montserrat,sans-serif;letter-spac
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 @media(prefers-reduced-motion:reduce){.by{animation:none}}
 .theme{display:inline-flex;align-items:center;gap:8px}
+.hbtns{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .tbin{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(min-width:1320px){.tbin{padding:6px 0}}
@@ -179,11 +180,11 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <div id="pip" class="pip hide" role="region" aria-label="Miniatura da prévia: arraste para mover, puxe um dos cantos rosa para mudar o tamanho, clique para voltar à prévia"><canvas id="pipc"></canvas><button id="pipX" class="pipx" type="button" aria-label="Fechar miniatura" title="Fechar miniatura">×</button><span id="pipR" class="pipr" title="Puxe para mudar o tamanho" aria-hidden="true"></span><span id="pipR2" class="pipr pipr2" title="Puxe para mudar o tamanho" aria-hidden="true"></span><div class="pipbg" role="group" aria-label="Fundo da miniatura"><button data-bg="x" aria-pressed="true" title="Fundo xadrez">Xadrez</button><button data-bg="k" aria-pressed="false" title="Fundo preto">Preto</button><button data-bg="w" aria-pressed="false" title="Fundo branco">Branco</button></div></div>
-<div class="topbar" id="topbar" aria-hidden="true"><div class="tbin"><span class="tbname">Fontes Insanas</span><button class="chip theme" id="themeBtn2" aria-label="Alternar modo claro e escuro" tabindex="-1"></button></div></div>
+<div class="topbar" id="topbar" aria-hidden="true"><div class="tbin"><span class="tbname">Fontes Insanas</span><span class="hbtns"><button class="chip" id="resetBtn2" type="button" tabindex="-1" title="Apaga tudo o que o site guardou e volta às configurações padrão">↺ Restaurar padrão</button><button class="chip theme" id="themeBtn2" aria-label="Alternar modo claro e escuro" tabindex="-1"></button></span></div></div>
 <header class="band" style="padding-bottom:6px"><div class="wrap top">
 <div><h1>Fontes Insanas</h1>
 <p class="made">Feito por: <a class="by" href="https://www.youtube.com/@brenidurand" target="_blank" rel="noopener" title="Abrir o canal do Breni no YouTube">Breni</a></p></div>
-<button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button>
+<div class="hbtns"><button class="chip" id="resetBtn" type="button" title="Apaga tudo o que o site guardou e volta às configurações padrão">↺ Restaurar padrão</button><button class="chip theme" id="themeBtn" aria-label="Alternar modo claro e escuro"></button></div>
 </div></header>
 
 <main class="band" style="padding-top:14px"><div class="wrap">
@@ -264,6 +265,9 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
   <div class="panel gap">
     <h2>Exportar para o Premiere</h2>
     <div><label for="exMode">O que baixar</label><select id="exMode"><option value="texto">Só o texto</option><option value="trans">Só a transição</option><option value="junto">Texto + transição juntos (1 vídeo)</option><option value="zip">Texto e transição separados (2 vídeos num .zip)</option></select></div>
+    <div style="margin-top:12px"><label for="exFmt">Formato</label><select id="exFmt" style="width:100%"><option value="mov">.mov transparente (Premiere)</option><option value="mp4">.mp4 com fundo (abre no Windows e no celular)</option></select></div>
+      <div id="exBgW" class="hide" style="margin-top:12px"><label for="exBg">Fundo do .mp4</label><select id="exBg" style="width:100%"><option value="#00b140">Verde (chroma key)</option><option value="#000000">Preto</option><option value="#ffffff">Branco</option></select></div>
+    <p class="now" id="fmtInfo" style="margin:10px 0 0"></p>
     <div class="row row3">
       <div><label for="dur">Duração <span class="val" id="durV"></span></label><input type="range" id="dur" min="1" max="20" step="0.5" value="3"></div>
       <div><label for="fps">Quadros/s</label><select id="fps"><option>30</option><option>60</option><option>24</option></select></div>
@@ -481,7 +485,7 @@ const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1
  $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
  $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
  for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
-const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res","dArc","dBulge","dPersp","dWave","dSkew","dRot","dSW","dSH","dFollow","dCurve"];
+const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res","dArc","dBulge","dPersp","dWave","dSkew","dRot","dSW","dSH","dFollow","dCurve","exFmt","exBg"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -848,7 +852,9 @@ const whPos=()=>{if(st.tab!=="dw")return;const L=LAY[pv.width+"x"+pv.height];if(
   const P=u=>{const x=f.X(u),y=my+f.Y(u);return[(W/2+x*cr-y*sr)*k,(L.ay+x*sr+y*cr)*k]};
   WU.forEach((u,i)=>{const [x,y]=P(u);WH[i].style.left=x+"px";WH[i].style.top=y+"px"});
   const pts=[];for(let j=0;j<=40;j++){const [x,y]=P(-1+j/20);pts.push(x.toFixed(1)+","+y.toFixed(1))}$("whp").setAttribute("points",pts.join(" "))};
-const goLabel=()=>{const m=$("exMode").value;$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?"Baixar só a transição (.mov)":m==="junto"?"Baixar texto + transição (.mov)":"Baixar vídeo transparente (.mov)"};
+const goLabel=()=>{const m=$("exMode").value,e=$("exFmt").value,mp=e==="mp4";$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?`Baixar só a transição (.${e})`:m==="junto"?`Baixar texto + transição (.${e})`:mp?"Baixar vídeo (.mp4)":"Baixar vídeo transparente (.mov)";
+  $("exBgW").classList.toggle("hide",!mp);$("fmtInfo").innerHTML=mp?"O <b>.mp4</b> abre em qualquer player, no Windows e no celular, mas <b>não tem transparência</b>: sai com o fundo escolhido. Com fundo verde dá para recortar com chroma key (no Premiere: efeito <kbd>Ultra Key</kbd>).":"O <b>.mov transparente</b> é o melhor para o Premiere, mas o player do Windows não abre esse tipo de vídeo (dá erro 0xC00D5212). Isso é normal: no Premiere ele abre certinho. Para só assistir, escolha <b>.mp4</b>."};
+$("exFmt").addEventListener("input",goLabel);
 const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id===st.tr));const f=TR.find(r=>r.id===st.tr)||TR[0];$("trDesc").innerHTML=`<b>${f.n}:</b> ${f.d}`};
 const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
 trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;selTr(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
@@ -948,6 +954,38 @@ function mov(frames,W,H,fps){
   const moov=box("moov",mvhd,box("trak",tkhd,box("mdia",mdhd,hdlr1,box("minf",vmhd,hdlr2,dinf,box("stbl",stsd,stts,stsc,stsz,stco)))));
   return new Blob([...ftyp,...mdat,...moov],{type:"video/quicktime"})}
 
+// MP4 (H.264) para abrir em qualquer player; os quadros vêm do codificador do próprio navegador (WebCodecs)
+function mp4(ch,W,H,fps,avcC){
+  const enc=new TextEncoder(),str=t=>enc.encode(t);
+  const box=(type,...parts)=>{const body=parts.flat();const len=8+body.reduce((a,p)=>a+p.byteLength,0);const hd=new DataView(new ArrayBuffer(8));hd.setUint32(0,len);for(let i=0;i<4;i++)hd.setUint8(4+i,type.charCodeAt(i));return[hd,...body]};
+  const sz=parts=>parts.reduce((a,p)=>a+p.byteLength,0);
+  const u=(...v)=>{const d=new DataView(new ArrayBuffer(v.reduce((a,[b])=>a+b,0)));let o=0;for(const [b,x] of v){if(b===1)d.setUint8(o,x);else if(b===2)d.setUint16(o,x);else d.setUint32(o,x>>>0);o+=b}return d};
+  const N=ch.length,dur=Math.round(N*1000/fps),M=[[4,0x10000],[4,0],[4,0],[4,0],[4,0x10000],[4,0],[4,0],[4,0],[4,0x40000000]];
+  const ftyp=box("ftyp",str("isom"),u([4,0x200]),str("isom"),str("iso2"),str("avc1"),str("mp41"));
+  let off=sz(ftyp)+8;const offs=ch.map(c=>{const o=off;off+=c.d.length;return o});
+  const mdat=box("mdat",...ch.map(c=>c.d));
+  const mvhd=box("mvhd",u([4,0],[4,0],[4,0],[4,1000],[4,dur],[4,0x10000],[2,0x100],[2,0],[4,0],[4,0]),u(...M),new Uint8Array(24),u([4,2]));
+  const tkhd=box("tkhd",u([4,3],[4,0],[4,0],[4,1],[4,0],[4,dur],[4,0],[4,0],[2,0],[2,0],[2,0],[2,0]),u(...M),u([4,W*65536],[4,H*65536]));
+  const mdhd=box("mdhd",u([4,0],[4,0],[4,0],[4,fps],[4,N],[2,0x55C4],[2,0]));
+  const hdlr=box("hdlr",u([4,0],[4,0]),str("vide"),u([4,0],[4,0],[4,0]),str("VideoHandler\0"));
+  const vmhd=box("vmhd",u([4,1],[2,0],[2,0],[2,0],[2,0]));
+  const dinf=box("dinf",box("dref",u([4,0],[4,1]),box("url ",u([4,1]))));
+  const cn=new Uint8Array(32);
+  const avc1=box("avc1",new Uint8Array(6),u([2,1],[2,0],[2,0],[4,0],[4,0],[4,0],[2,W],[2,H],[4,0x480000],[4,0x480000],[4,0],[2,1]),cn,u([2,0x18],[2,0xFFFF]),box("avcC",avcC));
+  const stsd=box("stsd",u([4,0],[4,1]),avc1);
+  const stts=box("stts",u([4,0],[4,1],[4,N],[4,1]));
+  const ks=ch.map((c,i)=>c.k?i+1:0).filter(Boolean),kv=new DataView(new ArrayBuffer(ks.length*4));ks.forEach((k,i)=>kv.setUint32(i*4,k));
+  const stss=box("stss",u([4,0],[4,ks.length]),kv);
+  const stsc=box("stsc",u([4,0],[4,1],[4,1],[4,1],[4,1]));
+  const sv=new DataView(new ArrayBuffer(N*4));ch.forEach((c,i)=>sv.setUint32(i*4,c.d.length));
+  const stsz=box("stsz",u([4,0],[4,0],[4,N]),sv);
+  const cv=new DataView(new ArrayBuffer(N*4));offs.forEach((o,i)=>cv.setUint32(i*4,o));
+  const stco=box("stco",u([4,0],[4,N]),cv);
+  const moov=box("moov",mvhd,box("trak",tkhd,box("mdia",mdhd,hdlr,box("minf",vmhd,dinf,box("stbl",stsd,stts,stss,stsc,stsz,stco)))));
+  return new Blob([...ftyp,...mdat,...moov],{type:"video/mp4"})}
+async function h264(W,H,fps){if(!window.VideoEncoder)return null;
+  for(const codec of ["avc1.640033","avc1.4D0033","avc1.42E033","avc1.640028","avc1.42E028"]){const cfg={codec,width:W,height:H,bitrate:Math.round(W*H*fps*.2),framerate:fps,avc:{format:"avc"}};
+    try{if((await VideoEncoder.isConfigSupported(cfg)).supported)return cfg}catch(e){}}return null}
 let dl=null;
 const local={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return{status:"saved"}}};
 if(!window.claude?.use)dl=local;
@@ -969,7 +1007,16 @@ $("go").onclick=async()=>{
   if(mode!=="texto"&&!tr){$("status").textContent="Escolha uma transição na aba Transições, ou mude “O que baixar” para “Só o texto”.";return}
   $("go").disabled=true;await fontReady();
   const nmT=`legenda_${fx.id.replace(/\+/g,"_")}`,nmR=tr?`transicao_${tr.id}`:"";
+  const fmt=$("exFmt").value,ext="."+fmt,bg=$("exBg").value;let cfg=null;
+  if(fmt==="mp4"){cfg=await h264(W,H,fps);if(!cfg){$("status").textContent="Este navegador não consegue gerar .mp4. Use o Chrome ou o Edge atualizados, ou escolha o formato .mov.";$("go").disabled=false;return}}
   const video=async(m,N,tf,lab)=>{const c=buf("ex",W,H),x=c.getContext("2d"),files=[];
+    if(fmt==="mp4"){const ch=[];let desc=null,err=null;const E=new VideoEncoder({output:(k,md)=>{const d=new Uint8Array(k.byteLength);k.copyTo(d);ch.push({d,k:k.type==="key"});if(md?.decoderConfig?.description){const q=md.decoderConfig.description;desc=new Uint8Array(q.buffer?q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength):q)}},error:e=>{err=e}});
+      E.configure(cfg);
+      for(let f=0;f<N;f++){if(err)throw err;x.save();x.fillStyle=bg;x.fillRect(0,0,W,H);compose(x,W,H,tf(f),o,fx,sc,m);x.restore();
+        const vf=new VideoFrame(c,{timestamp:Math.round(f*1e6/fps),duration:Math.round(1e6/fps)});E.encode(vf,{keyFrame:f%(fps*2)===0});vf.close();
+        while(E.encodeQueueSize>3)await new Promise(r=>setTimeout(r,5));
+        $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`;if(f%4===3)await new Promise(r=>setTimeout(r,0))}
+      await E.flush();E.close();if(err)throw err;if(!desc||ch.length!==N)throw new Error("mp4");$("status").textContent="Montando o vídeo…";return mp4(ch,W,H,fps,desc)}
     for(let f=0;f<N;f++){x.clearRect(0,0,W,H);x.save();compose(x,W,H,tf(f),o,fx,sc,m);x.restore();
       const b=await new Promise(r=>c.toBlob(r,"image/png"));files.push(new Uint8Array(await b.arrayBuffer()));
       $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`}
@@ -977,15 +1024,15 @@ $("go").onclick=async()=>{
   const nT=Math.round(fps*dur),nR=Math.max(2,Math.round(fps*Tt)+1);
   const textV=()=>video("texto",nT,f=>f/fps,"Texto"),transV=()=>video("trans",nR,f=>f/(nR-1)*Tt,"Transição");
   try{let z,name;
-    if(mode==="texto"){z=await textV();name=nmT+".mov"}
-    else if(mode==="trans"){z=await transV();name=nmR+".mov"}
-    else if(mode==="junto"){z=await video("junto",nT,f=>f/fps,"Texto + transição");name=`${nmT}_${nmR}.mov`}
+    if(mode==="texto"){z=await textV();name=nmT+ext}
+    else if(mode==="trans"){z=await transV();name=nmR+ext}
+    else if(mode==="junto"){z=await video("junto",nT,f=>f/fps,"Texto + transição");name=`${nmT}_${nmR}${ext}`}
     else{const a=await textV(),b=await transV();$("status").textContent="Juntando no .zip…";
-      z=zipBlob([{name:nmT+".mov",data:new Uint8Array(await a.arrayBuffer())},{name:nmR+".mov",data:new Uint8Array(await b.arrayBuffer())}]);name=`${nmT}_e_${nmR}.zip`}
+      z=zipBlob([{name:nmT+ext,data:new Uint8Array(await a.arrayBuffer())},{name:nmR+ext,data:new Uint8Array(await b.arrayBuffer())}]);name=`${nmT}_e_${nmR}.zip`}
     $("status").textContent=`Pronto: ${(z.size/1048576).toFixed(1)} MB. Confirme o download.`;
     await dl.save({filename:name,data:z});
-    $("status").textContent=mode==="zip"?"Baixado. Descompacte o .zip: são dois .mov, um com o texto e outro com a transição.":"Baixado. Veja abaixo como importar no Premiere."}
-  catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||"Não deu para baixar aqui. Tente abrir a página no navegador do computador."}
+    $("status").textContent=mode==="zip"?`Baixado. Descompacte o .zip: são dois ${ext}, um com o texto e outro com a transição.`:fmt==="mp4"?"Baixado. O .mp4 abre em qualquer player.":"Baixado. Veja abaixo como importar no Premiere."}
+  catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||(fmt==="mp4"?"Não deu para gerar o .mp4 neste navegador. Tente no Chrome ou no Edge, ou use o formato .mov.":"Não deu para baixar aqui. Tente abrir a página no navegador do computador.")}
   finally{$("go").disabled=false}};
 
 // número clicável (digitar) e arrastável em todas as barras
@@ -1017,7 +1064,7 @@ $("go").onclick=async()=>{
  let m0="dark";try{m0=localStorage.getItem("fi_ui")||"dark"}catch(e){}setTheme(m0);
  $("themeBtn").onclick=$("themeBtn2").onclick=()=>setTheme(document.documentElement.dataset.ui==="light"?"dark":"light");
  // barra fixa: aparece (fade) só quando o cabeçalho sai da tela
- const tb=$("topbar");new IntersectionObserver(es=>{for(const e of es){const on=!e.isIntersecting;tb.classList.toggle("show",on);tb.setAttribute("aria-hidden",!on);$("themeBtn2").tabIndex=on?0:-1}}).observe(document.querySelector("header"))}
+ const tb=$("topbar");new IntersectionObserver(es=>{for(const e of es){const on=!e.isIntersecting;tb.classList.toggle("show",on);tb.setAttribute("aria-hidden",!on);$("themeBtn2").tabIndex=$("resetBtn2").tabIndex=on?0:-1}}).observe(document.querySelector("header"))}
 // fundo animado: luas da logo do Breni (contorno preto, brilho lilás, crateras e sombras empilhadas índigo + amarelo)
 {const c=$("bgfx"),x=c.getContext("2d"),IND="#4b4b9b",YEL="#dde01c",LAV="#c4bae0",GRY="#cfcfd4";
  let W=0,H=0,D=1,M=[],S=[],last=0;
@@ -1085,6 +1132,9 @@ $("edOk").addEventListener("mousedown",e=>e.preventDefault());$("edOk").onclick=
  let tm;addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(putY,200)},{passive:true});
  addEventListener("pagehide",()=>{save();putY()});document.addEventListener("visibilitychange",()=>{if(document.hidden){save();putY()}});
  if(sy0>0){const go=()=>{if(scrollY<5)scrollTo(0,sy0)};requestAnimationFrame(go);document.fonts.ready.then(()=>requestAnimationFrame(go))}}
+{const rs=()=>{if(!confirm("Voltar tudo para o padrão?\n\nO texto, as cores, as animações, a deformação e todos os ajustes guardados neste navegador serão apagados."))return;
+  try{Storage.prototype.setItem=function(){};for(const k of Object.keys(localStorage))if(k.startsWith("fi"))localStorage.removeItem(k)}catch(e){}scrollTo(0,0);location.reload()};
+ $("resetBtn").onclick=rs;$("resetBtn2").onclick=rs}
 labels();sel(st.fx);refreshTr();goLabel();setTab(st.tab);fit();fontReady();requestAnimationFrame(frame);
 // atualização automática: se o site publicado tiver versão mais nova que a guardada no cache do navegador, recarrega
 if(/github\.io$/.test(location.hostname)){const mine=document.querySelector('meta[name=fi-ver]').content;
