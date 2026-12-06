@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796584902">
+<meta name="fi-ver" content="1796585150">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -65,6 +65,13 @@ h2{font:700 17px Montserrat,sans-serif;margin:0 0 12px}
 .fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden;display:flex;flex-direction:column}
 .tile:hover{border-color:var(--edge2)}
+.tile{position:relative}
+.tile[data-n]::after{content:attr(data-n);position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:800 13px/24px Montserrat,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.fxhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fxhead h2{margin:0}
+.mixw{display:inline-flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
+.mixinfo{margin:-2px 0 12px;font:500 13px Montserrat,sans-serif;color:var(--mut)}
+.mixinfo b{color:var(--pink2)}
 .tile canvas{width:100%;aspect-ratio:5/2;display:block;background:var(--tilebg)}
 .tile span{font:600 13px Montserrat,sans-serif;padding:7px 9px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
@@ -171,7 +178,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
     <p class="now" id="desc" style="flex-basis:100%"></p>
   </div>
   <div class="panel gap">
-    <h2>Animações</h2>
+    <div class="fxhead"><h2>Animações</h2><div class="mixw"><span class="mixl">Mesclar animações</span><span class="seg"><button id="mix-0" aria-pressed="true">Desligado</button><button id="mix-1" aria-pressed="false">Ligado</button></span></div></div>
+    <p class="mixinfo hide" id="mixInfo" role="status"></p>
     <div class="fx" id="fx"></div>
   </div>
 </section>
@@ -429,7 +437,8 @@ if(saved.font&&FONTS.some(f=>f[0]===saved.font))$("font").value=saved.font;
 ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
 fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
-const save=()=>{try{const s={fx:st.fx};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
+st.mix=!!saved.mix;st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,3):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
+const save=()=>{try{const s={fx:st.fx,mix:st.mix,list:st.list};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
 const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,ls:+$("ls").value/100,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
 const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s"};
@@ -534,44 +543,51 @@ function grungeTex(W,H){if(gtex[W])return gtex[W];const k=W/1920;
   for(let i=0;i<220;i++){const cx=h(i*4.9)*W,cy=h(i*6.7)*H,r=(20+90*h(i*2.1))*k,g=y.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(40,25,15,${.25+.35*h(i)})`);g.addColorStop(1,"rgba(40,25,15,0)");y.fillStyle=g;y.fillRect(cx-r,cy-r,r*2,r*2)}
   return gtex[W]=[a,b]}
 
+// desenha o texto e aplica os filtros (posts) em sequência; com animações mescladas, um filtro alimenta o próximo
 function render(ctx,W,H,t,o,fx,sc){
-  if(fx.echo){for(let i=3;i>=1;i--){const q=((t*.9+i/3)%1);drawText(ctx,W,H,t,o,fx,sc,{s:1+q*.45*o.amt,al:(1-q)*.5,flat:1})}drawText(ctx,W,H,t,o,fx,sc);return}
-  if(!fx.post){drawText(ctx,W,H,t,o,fx,sc);return}
-  const b=buf("b"+W,W,H),bx=b.getContext("2d");bx.clearRect(0,0,W,H);drawText(bx,W,H,t,o,fx,sc);
-  if(fx.post==="torch"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.5,size:o.size*sc},sz=L.size,a=o.amt,
+  const posts=fx.posts||(fx.post?[fx.post]:[]);
+  const base=c=>{if(fx.echo)for(let i=3;i>=1;i--){const q=((t*.9+i/3)%1);drawText(c,W,H,t,o,fx,sc,{s:1+q*.45*o.amt,al:(1-q)*.5,flat:1})}drawText(c,W,H,t,o,fx,sc)};
+  if(!posts.length){base(ctx);return}
+  let b=buf("b"+W,W,H);{const x=b.getContext("2d");x.clearRect(0,0,W,H);base(x)}
+  for(let i=0;i<posts.length;i++){const last=i===posts.length-1;let tg=ctx;
+    if(!last){tg=buf("pc"+(i%2)+W,W,H).getContext("2d");tg.clearRect(0,0,W,H)}
+    postFx(tg,b,W,H,t,o,sc,posts[i]);if(!last)b=tg.canvas}
+}
+function postFx(ctx,b,W,H,t,o,sc,P){const bx=b.getContext("2d");
+  if(P==="torch"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.5,size:o.size*sc},sz=L.size,a=o.amt,
     lx=W/2+Math.sin(t*1.15)*(L.bw*.55+sz*.2),ly=L.cy+Math.sin(t*2.3+1)*sz*.45,R=sz*(1.7+.2*Math.sin(t*3.1))*Math.sqrt(a),fl=h(Math.floor(t*14))<.05?.55:1;
     ctx.save();ctx.globalAlpha=.13;ctx.drawImage(b,0,0);ctx.restore();
     const c=buf("to"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H);x.drawImage(b,0,0);
     x.globalCompositeOperation="destination-in";let g=x.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.55,"rgba(0,0,0,.85)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
     x.globalCompositeOperation="source-atop";g=x.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,"rgba(255,244,200,.35)");g.addColorStop(1,"rgba(255,220,140,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
     ctx.save();ctx.globalAlpha=fl;ctx.drawImage(c,0,0);ctx.restore();return}
-  if(fx.post==="blocks"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.6,size:o.size*sc,nl:1},sz=L.size,p=Math.max(4,Math.round(sz*.2)),
+  if(P==="blocks"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.6,size:o.size*sc,nl:1},sz=L.size,p=Math.max(4,Math.round(sz*.2)),
     x0=Math.floor((W/2-L.bw/2-sz*.5)/p)*p,x1=W/2+L.bw/2+sz*.5,hh=(L.nl*1.15+.6)*sz,y0=Math.floor((L.cy-hh/2)/p)*p,y1=L.cy+hh/2,rows=Math.ceil((y1-y0)/p),T=1.6/Math.max(.5,o.amt);
     if(t>T+.6){ctx.drawImage(b,0,0);return}const gap=Math.max(1,p*.08);
     for(let r=0;r<rows;r++)for(let X=x0,cI=0;X<x1;X+=p,cI++){const Y=y0+r*p,st=((rows-1-r)/rows)*T*.7+(cI/Math.max(1,(x1-x0)/p))*T*.22+h(cI*7.3+r*1.7)*T*.08,q=cl((t-st)/.3);if(q<=0)continue;
       const e=bounce(q),dy=-(1-e)*sz*1.6;ctx.globalAlpha=Math.min(1,q*4);ctx.drawImage(b,X,Y,p,p,X+gap/2,Y+dy+gap/2,p-gap,p-gap)}
     ctx.globalAlpha=1;if(t>T+.3)ctx.drawImage(b,0,0);return}
-  if(fx.post==="water"){const L=LAY[W+"x"+H]||{size:o.size*sc,cy:H/2},sz=L.size,a=o.amt,st=Math.max(1,Math.round(sz*.03)),amp=sz*.07*a;
+  if(P==="water"){const L=LAY[W+"x"+H]||{size:o.size*sc,cy:H/2},sz=L.size,a=o.amt,st=Math.max(1,Math.round(sz*.03)),amp=sz*.07*a;
     const c=buf("wa"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H);
     for(let y=0;y<H;y+=st)x.drawImage(b,0,y,W,st,Math.sin(y/sz*6+t*3.2)*amp+Math.sin(y/sz*13-t*5)*amp*.35,y,W,st);
     x.globalCompositeOperation="source-atop";const g=x.createLinearGradient(0,L.cy-sz,0,L.cy+sz);g.addColorStop(0,"rgba(120,220,255,.25)");g.addColorStop(1,"rgba(20,90,200,.45)");x.fillStyle=g;x.fillRect(0,0,W,H);
     x.globalCompositeOperation="source-atop";for(let i=0;i<14;i++){const bx2=W/2+(h(i*3.1)-.5)*W*.8+Math.sin(t*(.6+h(i)*.8)+i)*sz*.8,by=L.cy+(h(i*5.7)-.5)*sz*1.4+Math.cos(t*(.5+h(i*2)*.7)+i)*sz*.3,r=sz*(.25+.35*h(i*9));
       x.globalAlpha=.3+.2*Math.sin(t*3+i*2);x.drawImage(blob(),bx2-r,by-r*.5,r*2,r)}x.globalAlpha=1;x.globalCompositeOperation="source-over";
     for(let X=0;X<W;X+=st)ctx.drawImage(c,X,0,st,H,X,Math.sin(X/sz*5-t*2.6)*amp*.6,st,H);return}
-  if(fx.post==="focus"){const p=t%3.2,bl=Math.max(t<.9?(1-t/.9)**2*24:0,p>2.5&&p<3.1?Math.sin((p-2.5)/.6*Math.PI)*6:0)*o.amt*sc*2;
+  if(P==="focus"){const p=t%3.2,bl=Math.max(t<.9?(1-t/.9)**2*24:0,p>2.5&&p<3.1?Math.sin((p-2.5)/.6*Math.PI)*6:0)*o.amt*sc*2;
     ctx.save();if(bl>.3)ctx.filter=`blur(${bl}px)`;ctx.globalAlpha=cl(.25+t*1.2);ctx.drawImage(b,0,0);ctx.restore();return}
-  if(fx.post==="holo"){const sz=o.size*sc,c=buf("ho"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,W,H);x.drawImage(b,0,0);
+  if(P==="holo"){const sz=o.size*sc,c=buf("ho"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,W,H);x.drawImage(b,0,0);
     x.globalCompositeOperation="source-atop";x.globalAlpha=.75;const gr=x.createLinearGradient(0,H*.3,0,H*.7);gr.addColorStop(0,"#d6feff");gr.addColorStop(.5,"#4fe8ff");gr.addColorStop(1,"#5a86ff");x.fillStyle=gr;x.fillRect(0,0,W,H);x.globalAlpha=1;
     x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.32)";const lh=Math.max(2,Math.round(sz*.035)),of=(t*sz*.25)%(lh*2);for(let y=of-lh*2;y<H;y+=lh*2)x.fillRect(0,y,W,lh);
     x.globalCompositeOperation="source-atop";const yb=((t*.5)%1.3-.15)*H,bg=x.createLinearGradient(0,yb-sz*.3,0,yb+sz*.3);bg.addColorStop(0,"rgba(255,255,255,0)");bg.addColorStop(.5,"rgba(255,255,255,.85)");bg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=bg;x.fillRect(0,yb-sz*.3,W,sz*.6);x.globalCompositeOperation="source-over";
     const s=Math.floor(t*12),fl=h(s)<.12*o.amt?.4:1,jx=h(s*3)<.1*o.amt?(h(s*7)-.5)*sz*.25:0;
     ctx.save();ctx.globalAlpha=fl;ctx.shadowColor="#26e0ff";ctx.shadowBlur=sz*.3;ctx.drawImage(c,jx,0);ctx.restore();return}
-  if(fx.post==="pixfix"){const p=Math.max(2,o.size*sc*.13*o.amt);
+  if(P==="pixfix"){const p=Math.max(2,o.size*sc*.13*o.amt);
     const sw=Math.max(1,Math.round(W/p)),sh=Math.max(1,Math.round(H/p)),m=buf("m"+W,sw,sh),mx=m.getContext("2d");
     mx.clearRect(0,0,sw,sh);mx.drawImage(b,0,0,sw,sh);ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(m,0,0,sw,sh,0,0,W,H);ctx.restore();return}
-  if(fx.post==="noise"){grain(bx,W,H,sc,Math.min(1,.6*o.amt));const j=o.size*sc*.008*o.amt,s2=Math.floor(t*24);ctx.drawImage(b,(h(s2)-.5)*j,(h(s2+5)-.5)*j);return}
-  if(fx.post==="grunge"){const g=grungeTex(W,H);bx.save();bx.globalAlpha=Math.min(1,.55+.35*o.amt);bx.globalCompositeOperation="destination-out";bx.drawImage(g[0],0,0);bx.globalCompositeOperation="source-atop";bx.globalAlpha=Math.min(1,.5*o.amt);bx.drawImage(g[1],0,0);bx.restore();ctx.drawImage(b,0,0);return}
-  if(fx.post==="vhs"){const sz=o.size*sc;
+  if(P==="noise"){grain(bx,W,H,sc,Math.min(1,.6*o.amt));const j=o.size*sc*.008*o.amt,s2=Math.floor(t*24);ctx.drawImage(b,(h(s2)-.5)*j,(h(s2+5)-.5)*j);return}
+  if(P==="grunge"){const g=grungeTex(W,H);bx.save();bx.globalAlpha=Math.min(1,.55+.35*o.amt);bx.globalCompositeOperation="destination-out";bx.drawImage(g[0],0,0);bx.globalCompositeOperation="source-atop";bx.globalAlpha=Math.min(1,.5*o.amt);bx.drawImage(g[1],0,0);bx.restore();ctx.drawImage(b,0,0);return}
+  if(P==="vhs"){const sz=o.size*sc;
     bx.save();bx.globalCompositeOperation="source-atop";bx.fillStyle="rgba(0,0,0,.32)";const lh2=Math.max(2,Math.round(3*sc*2));for(let y=0;y<H;y+=lh2*2)bx.fillRect(0,y,W,lh2);bx.restore();
     grain(bx,W,H,sc,.22*o.amt);
     const off=sz*.035*o.amt;
@@ -580,7 +596,7 @@ function render(ctx,W,H,t,o,fx,sc){
     const yb=((t*.33)%1.4-.2)*H,bh=H*.05,st=Math.max(2,Math.round(H/150));
     for(let y=0;y<H;y+=st){let dx=Math.sin(y*.04/sc+t*9)*sz*.008*o.amt;if(Math.abs(y-yb)<bh)dx+=sz*.14*o.amt*(1-Math.abs(y-yb)/bh)*(h(Math.floor(t*20)+y)*.6+.4);ctx.drawImage(b,0,y,W,st,dx,y,W,st)}
     return}
-  if(fx.post==="pixel"){
+  if(P==="pixel"){
     const cyc=t%2.6,burst=cyc>2.1&&cyc<2.3?18:cyc>2.3&&cyc<2.36?8:0;
     const p=Math.max(1,Math.max(t<.8?(1-t/.8)**2*70:0,burst)*o.amt*sc*1.4);
     if(p<=1.2){ctx.drawImage(b,0,0);return}
@@ -599,9 +615,36 @@ function ground(x,W,H){if(st.bg==="k"||st.bg==="w"){x.fillStyle=st.bg==="k"?"#00
 const pv=$("pv"),pctx=pv.getContext("2d"),fxEl=$("fx");
 fxEl.innerHTML=FX.map(f=>`<button class="tile" id="fx-${f.id}" data-id="${f.id}" aria-pressed="false" title="${f.n}"><canvas></canvas><span>${f.n}</span></button>`).join("");
 const tiles=[...fxEl.querySelectorAll(".tile")].map(b=>({b,c:b.querySelector("canvas"),f:FX.find(f=>f.id===b.dataset.id)}));
-const cur=()=>FX.find(f=>f.id===st.fx)||FX[0];
-const sel=id=>{st.fx=id;tiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id===id));const f=cur();$("desc").innerHTML=`<b>${f.n}:</b> ${f.d}`;st.t0=performance.now();st.tp=0;save()};
-fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(b){sel(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})}});
+// ---------- mesclar até 3 animações: movimentos somam, tamanhos multiplicam, efeitos e filtros se acumulam
+const comb=(r,c)=>{for(const q of ["x","y","r","k"])if(c[q]!=null)r[q]=(r[q]||0)+c[q];for(const q of ["s","sx","sy","a","fa"])if(c[q]!=null)r[q]=(r[q]??1)*c[q];for(const q of ["col","t","dash"])if(c[q]!=null)r[q]=c[q];return r};
+const MC={};
+function merge(L){if(L.length===1)return L[0];const key=L.map(f=>f.id).join("+");if(MC[key])return MC[key];
+  const chs=L.filter(f=>f.ch),whs=L.filter(f=>f.wh),un=L.filter(f=>f.under),ov=L.filter(f=>f.over),gl=L.filter(f=>f.glow);
+  const m={id:key,n:L.map(f=>f.n).join(" + "),d:""};
+  if(chs.length)m.ch=(k,n,t,a,o)=>{const r={};for(const f of chs)comb(r,f.ch(k,n,t,a,o)||{});return r};
+  if(whs.length)m.wh=(t,a)=>{const r={};for(const f of whs){const w=f.wh(t,a)||{};for(const q of ["x","y","r","py"])if(w[q]!=null)r[q]=(r[q]||0)+w[q];for(const q of ["s","al"])if(w[q]!=null)r[q]=(r[q]??1)*w[q];if(w.glow!=null&&w.glow>(r.glow||0)){r.glow=w.glow;r.gc=w.gc}}return r};
+  for(const q of ["drip","liquid","cursor","echo","mask"])if(L.some(f=>f[q]))m[q]=true;
+  if(gl.length){m.glow=Math.max(...gl.map(f=>f.glow));m.gc=(gl.find(f=>f.gc)||{}).gc}
+  if(un.length)m.under=(...A)=>un.forEach(f=>f.under(...A));if(ov.length)m.over=(...A)=>ov.forEach(f=>f.over(...A));
+  const ps=L.filter(f=>f.post).map(f=>f.post);if(ps.length)m.posts=ps;
+  return MC[key]=m}
+const cur=()=>{const L=(st.mix?st.list:[st.fx]).map(id=>FX.find(f=>f.id===id)).filter(f=>f&&f.id!=="nenhuma");return L.length?merge(L):FX[0]};
+const refreshSel=()=>{tiles.forEach(t=>{const on=st.mix?(st.list.includes(t.f.id)||(t.f.id==="nenhuma"&&!st.list.length)):t.f.id===st.fx;t.b.setAttribute("aria-pressed",on);
+    const i=st.mix?st.list.indexOf(t.f.id):-1;if(i>=0)t.b.dataset.n=i+1;else delete t.b.dataset.n});
+  const f=cur();$("desc").innerHTML=st.mix&&st.list.length>1?`<b>Mescla:</b> ${f.n}`:`<b>${f.n}:</b> ${f.d}`;
+  $("mix-0").setAttribute("aria-pressed",!st.mix);$("mix-1").setAttribute("aria-pressed",st.mix);$("mixInfo").classList.toggle("hide",!st.mix);
+  if(st.mix&&!st.mixMsg)$("mixInfo").innerHTML=`Clique em até 3 animações para juntar. Escolhidas: <b>${st.list.length} de 3</b>. Clique de novo para tirar.`};
+const restart=()=>{st.t0=performance.now();st.tp=0};
+const sel=id=>{st.fx=id;restart();refreshSel();save()};
+const setMix=on=>{if(on===st.mix)return;st.mix=on;if(on)st.list=st.fx!=="nenhuma"?[st.fx]:[];else st.fx=st.list[0]||"nenhuma";restart();refreshSel();save()};
+$("mix-0").onclick=()=>setMix(false);$("mix-1").onclick=()=>setMix(true);
+fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const id=b.dataset.id;
+  if(!st.mix)sel(id);
+  else{if(id==="nenhuma")st.list=[];else{const i=st.list.indexOf(id);if(i>=0)st.list.splice(i,1);
+      else if(st.list.length>=3){st.mixMsg=1;$("mixInfo").innerHTML="<b>Máximo de 3 animações.</b> Clique numa escolhida para tirar antes de pôr outra.";clearTimeout(st.mixT);st.mixT=setTimeout(()=>{st.mixMsg=0;refreshSel()},2600);return}
+      else st.list.push(id)}
+    st.fx=st.list[0]||"nenhuma";restart();refreshSel();save()}
+  if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 
 const fit=()=>{const d=Math.min(2,devicePixelRatio||1);for(const c of [pv,...tiles.map(t=>t.c)]){const w=Math.round(c.clientWidth*d),hh=Math.round(c.clientHeight*d);if(w&&(c.width!==w||c.height!==hh)){c.width=w;c.height=hh}}};
 const ro=new ResizeObserver(fit);ro.observe(pv);ro.observe(fxEl);
@@ -674,7 +717,7 @@ $("go").onclick=async()=>{
       $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`Gerando quadro ${f+1} de ${N}…`}
     $("status").textContent="Montando o vídeo…";const z=mov(files,W,H,fps);files.length=0;
     $("status").textContent=`Pronto: ${dur} s, ${(z.size/1048576).toFixed(1)} MB. Confirme o download.`;
-    await dl.save({filename:`legenda_${fx.id}.mov`,data:z});
+    await dl.save({filename:`legenda_${fx.id.replace(/\+/g,"_")}.mov`,data:z});
     $("status").textContent="Baixado. Veja abaixo como importar no Premiere."}
   catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||"Não deu para baixar aqui. Tente abrir a página no navegador do computador."}
   finally{$("go").disabled=false}};
