@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796596072">
+<meta name="fi-ver" content="1796596162">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1492,7 +1492,7 @@ ted.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();ted.b
    l.setAttribute("stroke",g.c===2?"#facc15":g.c?"#ff2d95":"#22d3ee");l.setAttribute("stroke-width",g.c===2?3:g.c?1.5:1.2);if(!g.c)l.setAttribute("stroke-dasharray","5 4");gd.append(l)}
   const cx=G.find(g=>g.c===1&&g.x),cy=G.find(g=>g.c===1&&!g.x);if(cx&&cy){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx.v/r);c.setAttribute("cy",cy.v/r);c.setAttribute("r",6);c.setAttribute("fill","none");c.setAttribute("stroke","#ff2d95");c.setAttribute("stroke-width",2);gd.append(c)}};
  ted.addEventListener("pointermove",e=>{if(dg||document.activeElement===ted)return;const [x,y,k]=loc(e);ted.classList.toggle("mv",!!hit(x,y,k))});
- ted.addEventListener("pointerdown",e=>{if(document.activeElement===ted||e.button!==0)return;const [x,y,k]=loc(e),hh=hit(x,y,k);if(!hh)return;
+ ted.addEventListener("pointerdown",e=>{if(document.activeElement===ted||e.button!==0)return;const [x,y,k]=loc(e),hh=hit(x,y,k);if(!hh){st.deselect&&st.deselect();return}
    e.preventDefault();ted.setPointerCapture(e.pointerId);dg={h:hh,i:hh.i,x0:e.clientX,y0:e.clientY,mv:false}});
  ted.addEventListener("pointermove",e=>{if(!dg)return;if(!dg.mv){if(Math.hypot(e.clientX-dg.x0,e.clientY-dg.y0)<4)return;dg.mv=true;ted.blur();ted.classList.add("dragging");const W=pv.width,H=pv.height;
      if(dg.h.t==="t"){st.goLayer&&st.goLayer(dg.i);const b=BB[st.act]||BB[dg.i];dg.b={...b};dg.sx=+$("offX").value/100*W;dg.sy=+$("offY").value/100*H;dg.o=[...BB.filter((q,j)=>q&&j!==st.act),...MB.filter(q=>q)].map(q=>({...q}))}
@@ -1728,6 +1728,9 @@ $("trPause").onclick=()=>{st.trOff=!st.trOff;$("trPause").setAttribute("aria-pre
    st.M=st.M.filter(m=>MEL[m.id]);ui();for(const k of await IDB.keys())if(!keep.has(k))IDB.del(k)}catch(e){st.M=st.M.filter(m=>MEL[m.id]);ui()}})();
  ui()}
 addEventListener("pointerdown",e=>{if(!e.target.closest("#stagew,#paneMd,#lyw,#paneDw"))st.pick=null},true);
+// clicar num espaço vazio do site tira a seleção (imagem, GIF, vídeo ou texto)
+st.deselect=()=>{st.pick=null;if(st.ms>=0){st.ms=-1;st.mdUI&&st.mdUI()}if(document.activeElement===ted)ted.blur()};
+addEventListener("pointerdown",e=>{if(e.button!==0)return;const t=e.target;if(!(t instanceof Element)||t.closest("#stagew,button,input,select,textarea,label,a,summary,option,[role=option],[role=listbox],.pick,.msel,.md,.fxc,.tile,.seg,dialog,.coopbar,.pip,.edbar,kbd"))return;st.deselect()});
 addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;const t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable||(t.tagName==="INPUT"&&!["range","color","checkbox","radio","button"].includes(t.type))))return;
   const p=st.pick;if(!p)return;e.preventDefault();if(p.t==="m"){if(st.M[st.ms])st.mdDelete();st.pick=st.M[st.ms]?{t:"m"}:null}else if(p.t==="t"){st.delLayer();st.pick=null}});
 // ---------- girar com o mouse (fora dos cantos) e caixa de transformação do texto: mover, aumentar, esticar e girar como nas imagens
