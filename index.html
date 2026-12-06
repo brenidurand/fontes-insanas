@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796590030">
+<meta name="fi-ver" content="1796590347">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -265,8 +265,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
   <div class="panel gap">
     <h2>Exportar para o Premiere</h2>
     <div><label for="exMode">O que baixar</label><select id="exMode"><option value="texto">Só o texto</option><option value="trans">Só a transição</option><option value="junto">Texto + transição juntos (1 vídeo)</option><option value="zip">Texto e transição separados (2 vídeos num .zip)</option></select></div>
-    <div style="margin-top:12px"><label for="exFmt">Formato</label><select id="exFmt" style="width:100%"><option value="mov">.mov transparente (Premiere)</option><option value="mp4">.mp4 com fundo (abre no Windows e no celular)</option></select></div>
-      <div id="exBgW" class="hide" style="margin-top:12px"><label for="exBg">Fundo do .mp4</label><select id="exBg" style="width:100%"><option value="#00b140">Verde (chroma key)</option><option value="#000000">Preto</option><option value="#ffffff">Branco</option></select></div>
+    <div style="margin-top:12px"><label for="exFmt">Formato</label><select id="exFmt" style="width:100%"><option value="mov">.mov transparente (Premiere)</option><option value="mp4">.mp4 com fundo (abre no Windows e no celular)</option><option value="gif">.gif animado (Discord, redes, WhatsApp)</option></select></div>
+      <div id="exBgW" class="hide row" style="margin-top:12px"><div><label for="exBg" id="exBgL">Fundo</label><select id="exBg" style="width:100%"><option value="t" id="exBgT">Transparente</option><option value="#00b140">Verde (chroma key)</option><option value="#000000">Preto</option><option value="#ffffff">Branco</option></select></div><div id="gifWW"><label for="gifW">Tamanho do GIF</label><select id="gifW" style="width:100%"><option value="480">Pequeno (480 px)</option><option value="640" selected>Médio (640 px)</option><option value="960">Grande (960 px)</option></select></div></div>
     <p class="now" id="fmtInfo" style="margin:10px 0 0"></p>
     <div class="row row3">
       <div><label for="dur">Duração <span class="val" id="durV"></span></label><input type="range" id="dur" min="1" max="20" step="0.5" value="3"></div>
@@ -485,7 +485,7 @@ const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1
  $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
  $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
  for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
-const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res","dArc","dBulge","dPersp","dWave","dSkew","dRot","dSW","dSH","dFollow","dCurve","exFmt","exBg"];
+const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res","dArc","dBulge","dPersp","dWave","dSkew","dRot","dSW","dSH","dFollow","dCurve","exFmt","exBg","gifW"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -852,9 +852,10 @@ const whPos=()=>{if(st.tab!=="dw")return;const L=LAY[pv.width+"x"+pv.height];if(
   const P=u=>{const x=f.X(u),y=my+f.Y(u);return[(W/2+x*cr-y*sr)*k,(L.ay+x*sr+y*cr)*k]};
   WU.forEach((u,i)=>{const [x,y]=P(u);WH[i].style.left=x+"px";WH[i].style.top=y+"px"});
   const pts=[];for(let j=0;j<=40;j++){const [x,y]=P(-1+j/20);pts.push(x.toFixed(1)+","+y.toFixed(1))}$("whp").setAttribute("points",pts.join(" "))};
-const goLabel=()=>{const m=$("exMode").value,e=$("exFmt").value,mp=e==="mp4";$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?`Baixar só a transição (.${e})`:m==="junto"?`Baixar texto + transição (.${e})`:mp?"Baixar vídeo (.mp4)":"Baixar vídeo transparente (.mov)";
-  $("exBgW").classList.toggle("hide",!mp);$("fmtInfo").innerHTML=mp?"O <b>.mp4</b> abre em qualquer player, no Windows e no celular, mas <b>não tem transparência</b>: sai com o fundo escolhido. Com fundo verde dá para recortar com chroma key (no Premiere: efeito <kbd>Ultra Key</kbd>).":"O <b>.mov transparente</b> é o melhor para o Premiere, mas o player do Windows não abre esse tipo de vídeo (dá erro 0xC00D5212). Isso é normal: no Premiere ele abre certinho. Para só assistir, escolha <b>.mp4</b>."};
-$("exFmt").addEventListener("input",goLabel);
+const goLabel=()=>{const m=$("exMode").value,e=$("exFmt").value,mp=e==="mp4",gf=e==="gif";$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?`Baixar só a transição (.${e})`:m==="junto"?`Baixar texto + transição (.${e})`:mp?"Baixar vídeo (.mp4)":gf?"Baixar GIF animado (.gif)":"Baixar vídeo transparente (.mov)";
+  $("exBgW").classList.toggle("hide",!mp&&!gf);$("gifWW").classList.toggle("hide",!gf);$("exBgT").hidden=$("exBgT").disabled=mp;if(mp&&$("exBg").value==="t")$("exBg").value="#00b140";$("exBgL").textContent=gf?"Fundo do GIF":"Fundo do .mp4";$("fps").disabled=$("res").disabled=gf;
+  $("fmtInfo").innerHTML=gf?"O <b>.gif</b> abre em qualquer lugar (Discord, WhatsApp, redes, navegador) e pode ter <b>fundo transparente</b>. Mas GIF tem no máximo 256 cores e a borda transparente fica mais serrilhada, por isso sai a 25 quadros/s e num tamanho menor. Para editar, prefira o <b>.mov</b>.":mp?"O <b>.mp4</b> abre em qualquer player, no Windows e no celular, mas <b>não tem transparência</b>: sai com o fundo escolhido. Com fundo verde dá para recortar com chroma key (no Premiere: efeito <kbd>Ultra Key</kbd>).":"O <b>.mov transparente</b> é o melhor para o Premiere, mas o player do Windows não abre esse tipo de vídeo (dá erro 0xC00D5212). Isso é normal: no Premiere ele abre certinho. Para só assistir, escolha <b>.mp4</b>."};
+$("exFmt").addEventListener("input",goLabel);$("exBg").addEventListener("input",goLabel);
 const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id===st.tr));const f=TR.find(r=>r.id===st.tr)||TR[0];$("trDesc").innerHTML=`<b>${f.n}:</b> ${f.d}`};
 const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
 trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;selTr(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
@@ -992,6 +993,22 @@ function pngPool(){try{if(!window.Worker||!window.OffscreenCanvas||!window.creat
   const url=URL.createObjectURL(new Blob([src],{type:"text/javascript"})),P=Math.min(8,Math.max(2,(navigator.hardwareConcurrency||4)-1)),cb=new Map();let n=0,dead=null;
   const ws=Array.from({length:P},()=>{const w=new Worker(url);w.onmessage=e=>{const q=cb.get(e.data.i);if(!q)return;cb.delete(e.data.i);e.data.err?q[1](new Error(e.data.err)):q[0](e.data.a)};w.onerror=ev=>{dead=new Error("worker");for(const q of cb.values())q[1](dead);cb.clear()};return w});
   return{P,enc:b=>new Promise((ok,no)=>{if(dead)return no(dead);const i=n++;cb.set(i,[ok,no]);ws[i%P].postMessage({i,b},[b])}),close:()=>{ws.forEach(w=>w.terminate());URL.revokeObjectURL(url)}}}catch(e){return null}}
+// GIF animado: paleta de até 255 cores (corte pela mediana) + compressão LZW; índice 0 = transparente
+function gifPal(hist,n){let bx=[];const ks=[];for(let k=0;k<32768;k++)if(hist[k])ks.push(k);if(!ks.length)ks.push(0);
+  const ch=(k,c)=>c===0?k>>10:c===1?(k>>5)&31:k&31,mk=a=>{let lo=[31,31,31],hi=[0,0,0],n=0;for(const k of a){n+=hist[k];for(let c=0;c<3;c++){const v=ch(k,c);if(v<lo[c])lo[c]=v;if(v>hi[c])hi[c]=v}}return{a,n,lo,hi}};
+  bx.push(mk(ks));while(bx.length<n){let bi=-1,bs=0;bx.forEach((b,i)=>{const r=Math.max(...[0,1,2].map(c=>b.hi[c]-b.lo[c]));if(r>0&&b.a.length>1&&b.n*r>bs){bs=b.n*r;bi=i}});if(bi<0)break;
+    const b=bx[bi],c=[0,1,2].reduce((m,c)=>b.hi[c]-b.lo[c]>b.hi[m]-b.lo[m]?c:m,0);b.a.sort((p,q)=>ch(p,c)-ch(q,c));let acc=0,cut=1;for(let i=0;i<b.a.length-1;i++){acc+=hist[b.a[i]];if(acc>=b.n/2){cut=i+1;break}}
+    bx.splice(bi,1,mk(b.a.slice(0,cut)),mk(b.a.slice(cut)))}
+  return bx.map(b=>{let r=0,g=0,bl=0;for(const k of b.a){const w=hist[k];r+=(k>>10)*w;g+=((k>>5)&31)*w;bl+=(k&31)*w}const e=v=>Math.round(v/b.n*255/31);return[e(r),e(g),e(bl)]})}
+const LZT=new Int16Array(1<<20),LZS=new Int32Array(1<<20);let LZG=0;
+function lzw(ix){const out=[],clear=256,eoi=257;let cur=0,nb=0,size=9,next=258,gen=++LZG;const emit=c=>{cur|=c<<nb;nb+=size;while(nb>=8){out.push(cur&255);cur>>>=8;nb-=8}};
+  emit(clear);let pc=ix[0];for(let i=1;i<ix.length;i++){const k=ix[i],key=pc<<8|k;if(LZS[key]===gen){pc=LZT[key];continue}emit(pc);
+    if(next===4096){emit(clear);next=258;size=9;gen=++LZG}else{if(next>=1<<size)size++;LZT[key]=next++;LZS[key]=gen}pc=k}
+  emit(pc);emit(eoi);if(nb>0)out.push(cur&255);const r=new Uint8Array(out.length+Math.ceil(out.length/255)+2);let o=0;r[o++]=8;for(let i=0;i<out.length;i+=255){const n=Math.min(255,out.length-i);r[o++]=n;for(let j=0;j<n;j++)r[o++]=out[i+j]}r[o++]=0;return r.subarray(0,o)}
+function gifHead(W,H,pal,tr){const h=new Uint8Array(13+768+19);const t="GIF89a";for(let i=0;i<6;i++)h[i]=t.charCodeAt(i);h[6]=W&255;h[7]=W>>8;h[8]=H&255;h[9]=H>>8;h[10]=0xF7;h[11]=0;h[12]=0;
+  const off=tr?1:0;pal.forEach((c,i)=>{h[13+(i+off)*3]=c[0];h[14+(i+off)*3]=c[1];h[15+(i+off)*3]=c[2]});
+  h.set([0x21,0xFF,11,...[..."NETSCAPE2.0"].map(c=>c.charCodeAt(0)),3,1,0,0,0],13+768);return h}
+function gifFrame(W,H,ix,delay,tr){const g=new Uint8Array([0x21,0xF9,4,tr?(2<<2)|1:(1<<2),delay&255,delay>>8,0,0,0x2C,0,0,0,0,W&255,W>>8,H&255,H>>8,0]);return[g,lzw(ix)]}
 let dl=null;
 const local={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return{status:"saved"}}};
 if(!window.claude?.use)dl=local;
@@ -1009,13 +1026,22 @@ function zipBlob(fs){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
   return new Blob([...parts,...cen,E],{type:"application/zip"})}
 $("go").onclick=async()=>{
   if(!dl){$("status").textContent="Download indisponível nesta visualização. Abra a página no navegador do computador.";return}
-  const o=opt(),fps=+$("fps").value,dur=+$("dur").value,W=+$("res").value,H=Math.round(W*9/16),fx=cur(),sc=W/1920,mode=$("exMode").value,tr=curTr(),Tt=+$("trDur").value;
+  const o=opt(),isG=$("exFmt").value==="gif",fps=isG?25:+$("fps").value,dur=+$("dur").value,W=isG?+$("gifW").value:+$("res").value,H=Math.round(W*9/16),fx=cur(),sc=W/1920,mode=$("exMode").value,tr=curTr(),Tt=+$("trDur").value;
   if(mode!=="texto"&&!tr){$("status").textContent="Escolha uma transição na aba Transições, ou mude “O que baixar” para “Só o texto”.";return}
   $("go").disabled=true;await fontReady();
   const nmT=`legenda_${fx.id.replace(/\+/g,"_")}`,nmR=tr?`transicao_${tr.id}`:"";
   const fmt=$("exFmt").value,ext="."+fmt,bg=$("exBg").value;let cfg=null;
   if(fmt==="mp4"){cfg=await h264(W,H,fps);if(!cfg){$("status").textContent="Este navegador não consegue gerar .mp4. Use o Chrome ou o Edge atualizados, ou escolha o formato .mov.";$("go").disabled=false;return}}
   const video=async(m,N,tf,lab)=>{const c=buf("ex",W,H),x=c.getContext("2d"),files=[];
+    if(fmt==="gif"){const g=buf("exg",W,H),gx=g.getContext("2d",{willReadFrequently:true}),tr=bg==="t",hist=new Uint32Array(32768),stp=Math.max(1,Math.floor(N/30));
+      const rd=f=>{gx.clearRect(0,0,W,H);gx.save();if(!tr){gx.fillStyle=bg;gx.fillRect(0,0,W,H)}compose(gx,W,H,tf(f),o,fx,sc,m);gx.restore();return gx.getImageData(0,0,W,H).data};
+      $("status").textContent=`${lab}: escolhendo as cores…`;
+      for(let f=0;f<N;f+=stp){const d=rd(f);for(let i=0;i<d.length;i+=4){if(tr&&d[i+3]<128)continue;hist[(d[i]>>3)<<10|(d[i+1]>>3)<<5|d[i+2]>>3]++}await new Promise(r=>setTimeout(r,0))}
+      const pal=gifPal(hist,tr?255:256),off=tr?1:0,map=new Int16Array(32768).fill(-1),near=k=>{const r=(k>>10)*255/31,gg=((k>>5)&31)*255/31,b=(k&31)*255/31;let bi=0,bd=1e9;pal.forEach((c,i)=>{const d=(c[0]-r)**2*2+(c[1]-gg)**2*4+(c[2]-b)**2*3;if(d<bd){bd=d;bi=i}});return bi+off};
+      const parts=[gifHead(W,H,pal,tr)],ix=new Uint8Array(W*H),dly=Math.round(100/fps);
+      for(let f=0;f<N;f++){const d=rd(f);for(let p=0,i=0;p<ix.length;p++,i+=4){if(tr&&d[i+3]<128){ix[p]=0;continue}const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|d[i+2]>>3;let v=map[k];if(v<0)v=map[k]=near(k);ix[p]=v}
+        parts.push(...gifFrame(W,H,ix,dly,tr));$("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`;if(f%2===1)await new Promise(r=>setTimeout(r,0))}
+      parts.push(new Uint8Array([0x3B]));return new Blob(parts,{type:"image/gif"})}
     if(fmt==="mp4"){const ch=[];let desc=null,err=null;const E=new VideoEncoder({output:(k,md)=>{const d=new Uint8Array(k.byteLength);k.copyTo(d);ch.push({d,k:k.type==="key"});if(md?.decoderConfig?.description){const q=md.decoderConfig.description;desc=new Uint8Array(q.buffer?q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength):q)}},error:e=>{err=e}});
       E.configure(cfg);
       for(let f=0;f<N;f++){if(err)throw err;x.save();x.fillStyle=bg;x.fillRect(0,0,W,H);compose(x,W,H,tf(f),o,fx,sc,m);x.restore();
@@ -1041,7 +1067,7 @@ $("go").onclick=async()=>{
       z=zipBlob([{name:nmT+ext,data:new Uint8Array(await a.arrayBuffer())},{name:nmR+ext,data:new Uint8Array(await b.arrayBuffer())}]);name=`${nmT}_e_${nmR}.zip`}
     $("status").textContent=`Pronto: ${(z.size/1048576).toFixed(1)} MB. Confirme o download.`;
     await dl.save({filename:name,data:z});
-    $("status").textContent=mode==="zip"?`Baixado. Descompacte o .zip: são dois ${ext}, um com o texto e outro com a transição.`:fmt==="mp4"?"Baixado. O .mp4 abre em qualquer player.":"Baixado. Veja abaixo como importar no Premiere."}
+    $("status").textContent=mode==="zip"?`Baixado. Descompacte o .zip: são dois ${ext}, um com o texto e outro com a transição.`:fmt==="mp4"?"Baixado. O .mp4 abre em qualquer player.":fmt==="gif"?"Baixado. O GIF abre em qualquer lugar.":"Baixado. Veja abaixo como importar no Premiere."}
   catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||(fmt==="mp4"?"Não deu para gerar o .mp4 neste navegador. Tente no Chrome ou no Edge, ou use o formato .mov.":"Não deu para baixar aqui. Tente abrir a página no navegador do computador.")}
   finally{$("go").disabled=false}};
 
