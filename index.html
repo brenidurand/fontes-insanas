@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796585150">
+<meta name="fi-ver" content="1796585940">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -67,7 +67,15 @@ h2{font:700 17px Montserrat,sans-serif;margin:0 0 12px}
 .tile:hover{border-color:var(--edge2)}
 .tile{position:relative}
 .tile[data-n]::after{content:attr(data-n);position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:800 13px/24px Montserrat,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.fxhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:4px;margin:-4px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;font:700 16px Montserrat,sans-serif;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.tabs button:hover{color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--pink2);outline-offset:-2px}
+.tcrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tcp{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border:1px solid var(--edge);border-radius:999px;font:600 12px Montserrat,sans-serif;color:var(--ink)}
+.tcp i{display:inline-flex}.tcp i b{width:14px;height:14px;border-radius:50%;margin-right:-4px;border:1px solid rgba(128,128,128,.5)}
+.tcp:hover{border-color:var(--pink)}.tcp:focus-visible{outline:2px solid var(--pink2)}
+.fxhead{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .fxhead h2{margin:0}
 .mixw{display:inline-flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
 .mixinfo{margin:-2px 0 12px;font:500 13px Montserrat,sans-serif;color:var(--mut)}
@@ -178,9 +186,24 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
     <p class="now" id="desc" style="flex-basis:100%"></p>
   </div>
   <div class="panel gap">
-    <div class="fxhead"><h2>Animações</h2><div class="mixw"><span class="mixl">Mesclar animações</span><span class="seg"><button id="mix-0" aria-pressed="true">Desligado</button><button id="mix-1" aria-pressed="false">Ligado</button></span></div></div>
+    <div class="tabs" role="tablist" aria-label="Animações e transições"><button role="tab" id="tab-fx" aria-selected="true" aria-controls="paneFx">Animações</button><button role="tab" id="tab-tr" aria-selected="false" aria-controls="paneTr">Transições</button></div>
+    <div id="paneFx" role="tabpanel" aria-labelledby="tab-fx">
+    <div class="fxhead"><div class="mixw"><span class="mixl">Mesclar animações</span><span class="seg"><button id="mix-0" aria-pressed="true">Desligado</button><button id="mix-1" aria-pressed="false">Ligado</button></span></div></div>
     <p class="mixinfo hide" id="mixInfo" role="status"></p>
     <div class="fx" id="fx"></div>
+    </div>
+    <div id="paneTr" class="hide" role="tabpanel" aria-labelledby="tab-tr">
+      <p class="mixinfo">Transições cobrem a tela inteira no meio do tempo e depois revelam a imagem. Coloque em cima de um corte no Premiere, ou junto com o texto. Escolha em <b>O que baixar</b>, no painel de exportar.</p>
+      <div class="row" style="margin-top:0">
+        <div><label for="trDur">Duração da transição <span class="val" id="trDurV"></span></label><input type="range" id="trDur" min="0.4" max="3" step="0.1" value="1"></div>
+        <div><label for="trWhere">Junto com o texto, ela entra</label><select id="trWhere"><option value="i">No início</option><option value="f">No fim</option><option value="a">No início e no fim</option></select></div>
+      </div>
+      <div class="cbox"><div class="chead"><b>Cores da transição</b></div>
+        <div class="tcrow"><input type="color" id="tc1" value="#ff2d95" aria-label="Cor 1 da transição"><input type="color" id="tc2" value="#111111" aria-label="Cor 2 da transição"><input type="color" id="tc3" value="#ffffff" aria-label="Cor 3 da transição"></div>
+        <p class="sub">Paletas prontas</p><div class="chips" id="tcPre"></div></div>
+      <p class="now" id="trDesc" style="margin:12px 0"></p>
+      <div class="fx" id="trg"></div>
+    </div>
   </div>
 </section>
 
@@ -213,7 +236,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
   </div>
   <div class="panel gap">
     <h2>Exportar para o Premiere</h2>
-    <div class="row row3" style="margin-top:0">
+    <div><label for="exMode">O que baixar</label><select id="exMode"><option value="texto">Só o texto</option><option value="trans">Só a transição</option><option value="junto">Texto + transição juntos (1 vídeo)</option><option value="zip">Texto e transição separados (2 vídeos num .zip)</option></select></div>
+    <div class="row row3">
       <div><label for="dur">Duração <span class="val" id="durV"></span></label><input type="range" id="dur" min="1" max="20" step="0.5" value="3"></div>
       <div><label for="fps">Quadros/s</label><select id="fps"><option>30</option><option>60</option><option>24</option></select></div>
       <div><label for="res">Resolução</label><select id="res"><option value="1920">1080p</option><option value="1280">720p</option><option value="2560">1440p</option></select></div>
@@ -425,7 +449,7 @@ const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1
  $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
  $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
  for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
-const ids=["txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
+const ids=["trDur","trWhere","tc1","tc2","tc3","exMode","txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","ls","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -437,11 +461,11 @@ if(saved.font&&FONTS.some(f=>f[0]===saved.font))$("font").value=saved.font;
 ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
 fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
-st.mix=!!saved.mix;st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,3):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
-const save=()=>{try{const s={fx:st.fx,mix:st.mix,list:st.list};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
+st.tr=saved.tr||"nenhuma";st.tab=saved.tab==="tr"?"tr":"fx";st.mix=!!saved.mix;st.list=Array.isArray(saved.list)?saved.list.filter(id=>id!=="nenhuma"&&FX.some(f=>f.id===id)).slice(0,3):[];if(!st.mix&&!st.list.length&&st.fx!=="nenhuma")st.list=[st.fx];
+const save=()=>{try{const s={fx:st.fx,mix:st.mix,list:st.list,tr:st.tr,tab:st.tab};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
 const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,ls:+$("ls").value/100,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
-const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s"};
+const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s"};
 
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
@@ -612,7 +636,52 @@ function postFx(ctx,b,W,H,t,o,sc,P){const bx=b.getContext("2d");
 
 function ground(x,W,H){if(st.bg==="k"||st.bg==="w"){x.fillStyle=st.bg==="k"?"#000":"#fff";x.fillRect(0,0,W,H);return}const s=Math.max(10,Math.round(W/64));x.fillStyle="#111113";x.fillRect(0,0,W,H);x.fillStyle="#18181b";for(let y=0;y<H;y+=s)for(let xx=(Math.round(y/s)%2)*s;xx<W;xx+=s*2)x.fillRect(xx,y,s,s)}
 
-const pv=$("pv"),pctx=pv.getContext("2d"),fxEl=$("fx");
+// ---------- transições: p vai de 0 a 1; na metade (p = 0,5) a tela fica toda coberta
+const E3=x=>{x=cl(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2};
+const AB=(p,si=0,so=0,d=.35)=>[E3((p-si)/d),E3((p-.5-so)/d)];
+const rgba=(c,a)=>{const[r,g,b]=hex(c);return`rgba(${r},${g},${b},${a})`};
+const starP=(x,cx,cy,R,rot)=>{for(let i=0;i<10;i++){const r=i%2?R*.5:R,an=rot+i*Math.PI/5-Math.PI/2,X=cx+Math.cos(an)*r,Y=cy+Math.sin(an)*r;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath()};
+const TR=[
+ {id:"nenhuma",n:"Sem transição",d:"nenhuma transição, só o texto."},
+ {id:"varredura",n:"Varredura",d:"três faixas inclinadas cruzam a tela e revelam o próximo corte.",f:(x,W,H,p,C)=>{const sk=H*.55,sp=W+2*sk,cs=[C[1],C[2],C[0]];for(let j=0;j<3;j++){const[a,b]=AB(p,j*.07,(2-j)*.07);if(a<=b)continue;const xa=-sk+a*sp,xb=-sk+b*sp;x.fillStyle=cs[j];x.beginPath();x.moveTo(xb-sk,H);x.lineTo(xa-sk,H);x.lineTo(xa,0);x.lineTo(xb,0);x.fill()}}},
+ {id:"cortina",n:"Cortina",d:"duas cortinas fecham e abrem a tela, como num palco.",f:(x,W,H,p,C)=>{const[a,b]=AB(p,0,0,.45),w=W/2*(a-b)+1;if(a-b<=0)return;for(const L of [0,1]){const x0=L?W-w:0;x.fillStyle=C[0];x.fillRect(x0,0,w,H);x.fillStyle="rgba(0,0,0,.16)";for(let k=0;k<6;k++)x.fillRect(x0+(k+.35)*w/6,0,w/22,H);x.fillStyle=C[2];x.fillRect(L?x0:x0+w-W*.008,0,W*.008,H)}}},
+ {id:"circulo",n:"Círculo",d:"um círculo cresce do centro, cobre tudo e abre um buraco.",f:(x,W,H,p,C)=>{const R=Math.hypot(W,H)/2*1.02;for(const [c,si,so] of [[C[2],0,.1],[C[0],.1,0]]){const[a,b]=AB(p,si,so);if(a<=b)continue;x.fillStyle=c;x.beginPath();x.arc(W/2,H/2,R*a,0,7);if(b>0){x.moveTo(W/2+R*b,H/2);x.arc(W/2,H/2,R*b,0,7)}x.fill("evenodd")}}},
+ {id:"listras",n:"Listras",d:"faixas entram alternando pela esquerda e pela direita.",f:(x,W,H,p,C)=>{const N=8,hh=H/N,e=W*.006;for(let i=0;i<N;i++){const s=i/(N-1)*.15,[a,b]=AB(p,s,s);if(a<=b)continue;const L=i%2===0,x0=L?b*W:W-a*W,x1=L?a*W:W-b*W;x.fillStyle=i%2?C[1]:C[0];x.fillRect(x0,i*hh-1,x1-x0,hh+2);x.fillStyle=C[2];if(a<1)x.fillRect(L?x1-e:x0,i*hh-1,e,hh+2);if(b>0)x.fillRect(L?x0:x1-e,i*hh-1,e,hh+2)}}},
+ {id:"persiana",n:"Persiana",d:"a tela fecha e abre como uma persiana de janela.",f:(x,W,H,p,C)=>{const N=10,cw=W/N;for(let i=0;i<N;i++){const s=i/(N-1)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const w=cw*v+1,x0=i*cw+(cw-w)/2;x.fillStyle=C[0];x.fillRect(x0,0,w,H);x.fillStyle=rgba(C[2],.35);x.fillRect(x0,0,Math.max(1,w*.08),H);x.fillStyle=rgba(C[1],.4);x.fillRect(x0+w*.92,0,Math.max(1,w*.08),H)}}},
+ {id:"pixels",n:"Pixels",d:"quadradinhos coloridos pipocam até cobrir a tela, como jogo antigo.",f:(x,W,H,p,C)=>{const g=W/16,R=Math.ceil(H/g);for(let i=0;i<16;i++)for(let j=0;j<R;j++){const ti=h(i*7.3+j*1.9)*.38,to=.52+h(i*3.1+j*5.7)*.38,v=E3((p-ti)/.1)*(1-E3((p-to)/.1));if(v<=0)continue;const z=(g+1)*v;x.fillStyle=C[Math.floor(h(i+j*13.7)*3)];x.fillRect(i*g+(g-z)/2,j*g+(g-z)/2,z,z)}}},
+ {id:"ziguezague",n:"Zigue-zague",d:"uma borda serrilhada sobe e atravessa a tela.",f:(x,W,H,p,C)=>{const am=H*.06,n=16,sp=H+2.4*am;for(const [c,si,so] of [[C[1],0,.1],[C[0],.1,0]]){const[a,b]=AB(p,si,so);if(a<=b)continue;const yF=H+1.2*am-a*sp,yB=H+1.2*am-b*sp;x.fillStyle=c;x.beginPath();for(let k=0;k<=n;k++)x.lineTo(k*W/n,yF+(k%2?-am:am));for(let k=n;k>=0;k--)x.lineTo(k*W/n,yB+(k%2?-am:am));x.fill()}}},
+ {id:"tinta",n:"Tinta",d:"manchas de tinta explodem pela tela e depois secam.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H);for(let i=0;i<9;i++){const[a,b]=AB(p,h(i*1.7)*.12,h(i*9.1)*.12),v=a-b;if(v<=0)continue;const cx=i?h(i*3.7)*W:W/2,cy=i?h(i*5.3)*H:H/2,R=(i?D*(.3+.35*h(i*2.2)):D*.62)*v;x.fillStyle=i%3===1?C[1]:i%3===2?C[2]:C[0];x.beginPath();for(let k=0;k<=48;k++){const an=k/48*Math.PI*2,r=R*(1+.1*Math.sin(an*5+i*2)+.06*Math.sin(an*11+i));x.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.fill()}}},
+ {id:"losangos",n:"Losangos",d:"losangos crescem em diagonal e fecham a tela.",f:(x,W,H,p,C)=>{const g=W/12,cs=Math.ceil(W/g)+1,rs=Math.ceil(H/g)+1;for(let i=0;i<=cs;i++)for(let j=0;j<=rs;j++){const s=(i+j)/(cs+rs)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const r=g*1.03*v,cx=i*g,cy=j*g;x.fillStyle=(i+j)%2?C[1]:C[0];x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.fill()}}},
+ {id:"quadrados",n:"Quadrados",d:"quadrados giram e crescem até encaixar uns nos outros.",f:(x,W,H,p,C)=>{const g=W/9,rs=Math.ceil(H/g)+1;for(let i=0;i<10;i++)for(let j=0;j<rs;j++){const s=(i+j)/(10+rs)*.15,[a,b]=AB(p,s,s),v=a-b;if(v<=0)continue;const z=g*1.45*v;x.save();x.translate(i*g+g/2,j*g+g/2);x.rotate((1-v)*Math.PI/2);x.fillStyle=C[(i+j)%3];x.fillRect(-z/2,-z/2,z,z);x.restore()}}},
+ {id:"flash",n:"Flash",d:"raios de luz giram e explodem num clarão.",f:(x,W,H,p,C)=>{const c=cl(1-Math.abs(p-.5)/.5),D=Math.hypot(W,H);if(c<=0)return;x.save();x.translate(W/2,H/2);x.rotate(p*1.2);x.fillStyle=rgba(C[0],c*.85);for(let k=0;k<16;k++){const an=k/16*Math.PI*2,w=.09*c+.02;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(an-w)*D,Math.sin(an-w)*D);x.lineTo(Math.cos(an+w)*D,Math.sin(an+w)*D);x.fill()}x.restore();x.fillStyle=rgba(C[2],c**3);x.fillRect(0,0,W,H)}},
+ {id:"glitch",n:"Glitch",d:"faixas de sinal quebrado tomam a tela e somem.",f:(x,W,H,p,C)=>{const s=Math.floor(p*36),cov=cl(1-Math.abs(p-.5)/.45);if(cov<=0)return;let y=0,k=0;while(y<H){const hh=H*(.025+.07*h(s*3.1+k*1.3));if(h(s*7.7+k*2.9)<cov*1.1){const dx=(h(s+k*5.1)-.5)*W*.5*(1-cov);x.fillStyle=C[Math.floor(h(k*3.3+s*.7)*3)];x.fillRect(dx,y,W,hh+1);if(cov<1){x.fillStyle=C[Math.floor(h(k+s*1.9)*3)];x.fillRect(dx+(h(k*9+s)-.2)*W,y,W*.3*h(k*4+s),hh+1)}}y+=hh;k++}}},
+ {id:"relogio",n:"Relógio",d:"a tela é coberta e descoberta girando como ponteiro.",f:(x,W,H,p,C)=>{const R=Math.hypot(W,H),a0=-Math.PI/2;for(const [c,si,so] of [[C[2],0,.1],[C[0],.1,0]]){const[a,b]=AB(p,si,so);if(a<=b)continue;x.fillStyle=c;x.beginPath();x.moveTo(W/2,H/2);x.arc(W/2,H/2,R,a0+b*Math.PI*2,a0+a*Math.PI*2);x.fill()}}},
+ {id:"estrela",n:"Estrela",d:"uma estrela gira e cresce do centro, depois abre um buraco.",f:(x,W,H,p,C)=>{const R=Math.hypot(W,H)*1.05,rot=p*Math.PI*.8;for(const [c,si,so] of [[C[2],0,.1],[C[0],.1,0]]){const[a,b]=AB(p,si,so);if(a<=b)continue;x.fillStyle=c;x.beginPath();starP(x,W/2,H/2,R*a,rot);if(b>0)starP(x,W/2,H/2,R*b,rot);x.fill("evenodd")}}},
+ {id:"onda",n:"Onda",d:"ondas de líquido sobem e passam pela tela.",f:(x,W,H,p,C)=>{const am=H*.05,sp=H+2.6*am;[[C[2],0,.12],[C[1],.06,.06],[C[0],.12,0]].forEach(([c,si,so],j)=>{const[a,b]=AB(p,si,so);if(a<=b)return;const yF=H+1.3*am-a*sp,yB=H+1.3*am-b*sp;x.fillStyle=c;x.beginPath();for(let k=0;k<=40;k++){const X=k/40*W;x.lineTo(X,yF+Math.sin(X/W*9+p*12+j)*am)}for(let k=40;k>=0;k--){const X=k/40*W;x.lineTo(X,yB+Math.sin(X/W*7-p*10+j*2)*am)}x.fill()})}},
+ {id:"garras",n:"Garras",d:"três arranhões de garra rasgam a tela e se abrem. Clima de killer.",f:(x,W,H,p,C)=>{const D=Math.hypot(W,H),L=D;x.save();x.translate(W/2,H/2);x.rotate(-.55);for(let i=0;i<3;i++){const y0=(i-1)*D/3,lp=E3((p-i*.04)/.14);if(lp<=0)continue;const g=E3((p-.12-i*.02)/.33),u=E3((p-.5-(2-i)*.05)/.38),th=(D*.014+D*.5*g)*(1-u);if(th<=.5)continue;
+   x.save();x.beginPath();x.rect(-L,-D,2*L*lp,2*D);x.clip();x.fillStyle=C[0];x.beginPath();x.moveTo(-L,y0);x.quadraticCurveTo(0,y0-th,L,y0);x.quadraticCurveTo(0,y0+th,-L,y0);x.fill();
+   x.fillStyle=rgba(C[2],.55);x.beginPath();x.moveTo(-L,y0);x.quadraticCurveTo(0,y0-th*.12,L,y0);x.quadraticCurveTo(0,y0+th*.12,-L,y0);x.fill();x.restore()}x.restore()}},
+ {id:"sangue",n:"Sangue",d:"sangue escorre do topo, cobre a tela e desce embora.",f:(x,W,H,p,C)=>{const n=22,cw=W/n,off=E3((p-.5)/.45)*H*1.45,gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,C[0]);gr.addColorStop(1,mix(C[0],"#000000",.45));x.fillStyle=gr;
+   for(let i=0;i<n;i++){const s=h(i*4.1)*.1,len=H*1.3*(.82+.3*h(i*2.7))*E3((p-s)/.38);if(len<=0)continue;const X=i*cw;x.fillRect(X-.5,off-2,cw+1,len);x.beginPath();x.arc(X+cw/2,off+len,cw*.62,0,Math.PI*2);x.fill()}}},
+ {id:"nevoa",n:"Névoa",d:"uma névoa densa toma a tela e se dissipa. Mistério.",f:(x,W,H,p,C)=>{const c=Math.sin(cl(p)*Math.PI);if(c<=.001)return;for(let i=0;i<18;i++){const cx=(h(i*3.3)*1.4-.2)*W+(p-.5)*W*(h(i)-.5),cy=h(i*7.1)*H,r=W*(.18+.2*h(i*5.5))*(.6+.8*c),g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rgba(C[2],.75*c));g.addColorStop(1,rgba(C[2],0));x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r)}x.fillStyle=rgba(C[2],c**4);x.fillRect(0,0,W,H)}}
+];
+const TP=[["Breni",["#ff2d95","#111111","#ffffff"]],["Logo",["#4b4b9b","#dde01c","#c4bae0"]],["Terror",["#8a0010","#0b0b0b","#e8e8e8"]],["Neon",["#26e0ff","#b967ff","#ff2d95"]],["Fogo",["#ff3d00","#ffd23f","#1a0a00"]],["Gelo",["#7fd8ff","#0b3d91","#ffffff"]],["Tóxico",["#7dff6b","#0b0b0b","#d4ff00"]],["Pastel",["#ffafcc","#a2d2ff","#fdffb6"]],["Preto e branco",["#111111","#ffffff","#777777"]]];
+if(!TR.some(r=>r.id===st.tr))st.tr="nenhuma";
+const curTr=()=>TR.find(r=>r.id===st.tr&&r.f)||null;
+const TC=()=>[$("tc1").value,$("tc2").value,$("tc3").value];
+const drawTr=(x,W,H,p,tr,C)=>{x.save();tr.f(x,W,H,cl(p),C);x.restore()};
+// monta um quadro: T em segundos; mode = texto | trans | junto | zip
+function compose(ctx,W,H,T,o,fx,sc,mode){const tr=curTr();
+  if(mode==="trans"){if(tr)drawTr(ctx,W,H,T/+$("trDur").value,tr,TC());else render(ctx,W,H,T*o.spd,o,fx,sc);return}
+  if(mode==="texto"||!tr){render(ctx,W,H,T*o.spd,o,fx,sc);return}
+  const Tt=+$("trDur").value,dur=+$("dur").value,wh=$("trWhere").value,tin=wh!=="f",tout=wh!=="i",s0=tin?Tt/2:0,s1=tout?dur-Tt/2:dur;
+  if(T>=s0&&T<=s1){ctx.save();render(ctx,W,H,(T-s0)*o.spd,o,fx,sc);ctx.restore()}
+  if(tin&&T<Tt)drawTr(ctx,W,H,T/Tt,tr,TC());
+  if(tout&&T>dur-Tt)drawTr(ctx,W,H,(T-(dur-Tt))/Tt,tr,TC())}
+
+const pv=$("pv"),pctx=pv.getContext("2d"),fxEl=$("fx"),trEl=$("trg");
+trEl.innerHTML=TR.map(f=>`<button class="tile" id="tr-${f.id}" data-id="${f.id}" aria-pressed="false" title="${f.n}"><canvas></canvas><span>${f.n}</span></button>`).join("");
+const trTiles=[...trEl.querySelectorAll(".tile")].map(b=>({b,c:b.querySelector("canvas"),f:TR.find(f=>f.id===b.dataset.id)}));
 fxEl.innerHTML=FX.map(f=>`<button class="tile" id="fx-${f.id}" data-id="${f.id}" aria-pressed="false" title="${f.n}"><canvas></canvas><span>${f.n}</span></button>`).join("");
 const tiles=[...fxEl.querySelectorAll(".tile")].map(b=>({b,c:b.querySelector("canvas"),f:FX.find(f=>f.id===b.dataset.id)}));
 // ---------- mesclar até 3 animações: movimentos somam, tamanhos multiplicam, efeitos e filtros se acumulam
@@ -646,21 +715,35 @@ fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return
     st.fx=st.list[0]||"nenhuma";restart();refreshSel();save()}
   if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 
-const fit=()=>{const d=Math.min(2,devicePixelRatio||1);for(const c of [pv,...tiles.map(t=>t.c)]){const w=Math.round(c.clientWidth*d),hh=Math.round(c.clientHeight*d);if(w&&(c.width!==w||c.height!==hh)){c.width=w;c.height=hh}}};
-const ro=new ResizeObserver(fit);ro.observe(pv);ro.observe(fxEl);
+// ---------- abas e transições
+const setTab=tb=>{st.tab=tb;$("tab-fx").setAttribute("aria-selected",tb==="fx");$("tab-tr").setAttribute("aria-selected",tb==="tr");$("paneFx").classList.toggle("hide",tb!=="fx");$("paneTr").classList.toggle("hide",tb!=="tr");requestAnimationFrame(fit);save()};
+$("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");
+const goLabel=()=>{const m=$("exMode").value;$("go").textContent=m==="zip"?"Baixar texto e transição (.zip)":m==="trans"?"Baixar só a transição (.mov)":m==="junto"?"Baixar texto + transição (.mov)":"Baixar vídeo transparente (.mov)"};
+const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id===st.tr));const f=TR.find(r=>r.id===st.tr)||TR[0];$("trDesc").innerHTML=`<b>${f.n}:</b> ${f.d}`};
+const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
+trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;selTr(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
+$("tcPre").innerHTML=TP.map(([nm,c],i)=>`<button class="tcp" data-i="${i}" title="Paleta ${nm}"><i>${c.map(v=>`<b style="background:${v}"></b>`).join("")}</i>&nbsp;${nm}</button>`).join("");
+$("tcPre").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;TP[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
+$("exMode").addEventListener("input",()=>{goLabel();restart()});
+for(const k of ["trDur","trWhere"])$(k).addEventListener("input",restart);
+
+const fit=()=>{const d=Math.min(2,devicePixelRatio||1);for(const c of [pv,...tiles.map(t=>t.c),...trTiles.map(t=>t.c)]){const w=Math.round(c.clientWidth*d),hh=Math.round(c.clientHeight*d);if(w&&(c.width!==w||c.height!==hh)){c.width=w;c.height=hh}}};
+const ro=new ResizeObserver(fit);ro.observe(pv);ro.observe(fxEl);ro.observe(trEl);
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ENTRY=new Set(["impacto","pop","queda","pixel","sangue","maquina","redemoinho","deslizar","embaralha","ziper","ima","foco","desenhar","revelar","blocos","chao"]);
 function frame(now){
-  const o=opt(),dur=+$("dur").value;
+  const o=opt(),dur=+$("dur").value,mode=st.edit?"texto":$("exMode").value;
   if(st.play)st.tp=(now-st.t0)/1000;
-  const t=(st.tp%Math.max(dur,1))*o.spd;
+  const T=st.tp%(mode==="trans"&&curTr()?+$("trDur").value+.5:Math.max(dur,1));
   const W=pv.width,H=pv.height;
-  if(W){ground(pctx,W,H);render(pctx,W,H,t,o,st.edit?FX[0]:cur(),W/1920);syncEd(o)}
+  if(W){ground(pctx,W,H);compose(pctx,W,H,T,o,st.edit?FX[0]:cur(),W/1920,mode);syncEd(o)}
   st.pipDraw&&st.pipDraw();
   const tt=reduce?1.2:((now/1000)%3)*o.spd;
   const to={...o,text:"TESTE",fam:"Montserrat",fsc:1,bnc:false,it:false,wt:"800",pos:"c",size:Math.min(400,o.size*3.4),ls:Math.min(o.ls,.1),sw:Math.min(o.sw,10)};
-  for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
+  if(st.tab==="tr"){const C=TC(),pp=reduce?.3:((now/1000)%2.6)/2;for(const tl of trTiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
+    render(x,c.width,c.height,0,to,FX[0],c.width/1920);if(tl.f.f&&pp<=1)drawTr(x,c.width,c.height,pp,tl.f,C)}}
+  else for(const tl of tiles){const c=tl.c,x=c.getContext("2d");if(!c.width)continue;x.clearRect(0,0,c.width,c.height);
     render(x,c.width,c.height,ENTRY.has(tl.f.id)?tt:tt+3,to,tl.f,c.width/1920)}
   requestAnimationFrame(frame)}
 
@@ -706,24 +789,43 @@ const local={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=d
 if(!window.claude?.use)dl=local;
 else (async()=>{try{dl=await window.claude.use("downloads")}catch(e){dl=null}
   if(!dl)$("status").textContent="Download indisponível nesta visualização. Abra a página no navegador do computador."})();
+// zip simples (sem compressão), para baixar os dois vídeos juntos
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipBlob(fs){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of fs){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),L=new DataView(new ArrayBuffer(30)),C=new DataView(new ArrayBuffer(46));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,crc,4],[18,d.length,4],[22,d.length,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,z])=>z===4?L.setUint32(o,v,true):L.setUint16(o,v,true));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,crc,4],[20,d.length,4],[24,d.length,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,z])=>z===4?C.setUint32(o,v,true):C.setUint16(o,v,true));
+    parts.push(L,nm,d);cen.push(C,nm);off+=30+nm.length+d.length}
+  const cs=cen.reduce((a,q)=>a+q.byteLength,0),E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,fs.length,true);E.setUint16(10,fs.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
+  return new Blob([...parts,...cen,E],{type:"application/zip"})}
 $("go").onclick=async()=>{
   if(!dl){$("status").textContent="Download indisponível nesta visualização. Abra a página no navegador do computador.";return}
-  const o=opt(),fps=+$("fps").value,dur=+$("dur").value,W=+$("res").value,H=Math.round(W*9/16),fx=cur(),N=Math.round(fps*dur);
+  const o=opt(),fps=+$("fps").value,dur=+$("dur").value,W=+$("res").value,H=Math.round(W*9/16),fx=cur(),sc=W/1920,mode=$("exMode").value,tr=curTr(),Tt=+$("trDur").value;
+  if(mode!=="texto"&&!tr){$("status").textContent="Escolha uma transição na aba Transições, ou mude “O que baixar” para “Só o texto”.";return}
   $("go").disabled=true;await fontReady();
-  const c=buf("ex",W,H),x=c.getContext("2d"),files=[];
-  try{
-    for(let f=0;f<N;f++){x.clearRect(0,0,W,H);render(x,W,H,(f/fps)*o.spd,o,fx,W/1920);
+  const nmT=`legenda_${fx.id.replace(/\+/g,"_")}`,nmR=tr?`transicao_${tr.id}`:"";
+  const video=async(m,N,tf,lab)=>{const c=buf("ex",W,H),x=c.getContext("2d"),files=[];
+    for(let f=0;f<N;f++){x.clearRect(0,0,W,H);x.save();compose(x,W,H,tf(f),o,fx,sc,m);x.restore();
       const b=await new Promise(r=>c.toBlob(r,"image/png"));files.push(new Uint8Array(await b.arrayBuffer()));
-      $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`Gerando quadro ${f+1} de ${N}…`}
-    $("status").textContent="Montando o vídeo…";const z=mov(files,W,H,fps);files.length=0;
-    $("status").textContent=`Pronto: ${dur} s, ${(z.size/1048576).toFixed(1)} MB. Confirme o download.`;
-    await dl.save({filename:`legenda_${fx.id.replace(/\+/g,"_")}.mov`,data:z});
-    $("status").textContent="Baixado. Veja abaixo como importar no Premiere."}
+      $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`}
+    $("status").textContent="Montando o vídeo…";return mov(files,W,H,fps)};
+  const nT=Math.round(fps*dur),nR=Math.max(2,Math.round(fps*Tt)+1);
+  const textV=()=>video("texto",nT,f=>f/fps,"Texto"),transV=()=>video("trans",nR,f=>f/(nR-1)*Tt,"Transição");
+  try{let z,name;
+    if(mode==="texto"){z=await textV();name=nmT+".mov"}
+    else if(mode==="trans"){z=await transV();name=nmR+".mov"}
+    else if(mode==="junto"){z=await video("junto",nT,f=>f/fps,"Texto + transição");name=`${nmT}_${nmR}.mov`}
+    else{const a=await textV(),b=await transV();$("status").textContent="Juntando no .zip…";
+      z=zipBlob([{name:nmT+".mov",data:new Uint8Array(await a.arrayBuffer())},{name:nmR+".mov",data:new Uint8Array(await b.arrayBuffer())}]);name=`${nmT}_e_${nmR}.zip`}
+    $("status").textContent=`Pronto: ${(z.size/1048576).toFixed(1)} MB. Confirme o download.`;
+    await dl.save({filename:name,data:z});
+    $("status").textContent=mode==="zip"?"Baixado. Descompacte o .zip: são dois .mov, um com o texto e outro com a transição.":"Baixado. Veja abaixo como importar no Premiere."}
   catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||"Não deu para baixar aqui. Tente abrir a página no navegador do computador."}
   finally{$("go").disabled=false}};
 
 // número clicável (digitar) e arrastável em todas as barras
-{const IDS=["size","sw","ls","amt","spd","dur","shOp","shBlur","shDist"];
+{const IDS=["size","sw","ls","amt","spd","dur","trDur","shOp","shBlur","shDist"];
  const dec=st=>(String(st).split(".")[1]||"").length;
  const fit=(r,v)=>{const mn=+r.min,mx=+r.max,st=+r.step||1;v=Math.min(mx,Math.max(mn,v));v=Math.round((v-mn)/st)*st+mn;return +v.toFixed(dec(st))};
  const put=(r,v)=>{r.value=fit(r,v);r.dispatchEvent(new Event("input",{bubbles:true}))};
@@ -819,7 +921,7 @@ $("edOk").addEventListener("mousedown",e=>e.preventDefault());$("edOk").onclick=
  let tm;addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(putY,200)},{passive:true});
  addEventListener("pagehide",()=>{save();putY()});document.addEventListener("visibilitychange",()=>{if(document.hidden){save();putY()}});
  if(sy0>0){const go=()=>{if(scrollY<5)scrollTo(0,sy0)};requestAnimationFrame(go);document.fonts.ready.then(()=>requestAnimationFrame(go))}}
-labels();sel(st.fx);fit();fontReady();requestAnimationFrame(frame);
+labels();sel(st.fx);refreshTr();goLabel();setTab(st.tab);fit();fontReady();requestAnimationFrame(frame);
 // atualização automática: se o site publicado tiver versão mais nova que a guardada no cache do navegador, recarrega
 if(/github\.io$/.test(location.hostname)){const mine=document.querySelector('meta[name=fi-ver]').content;
  fetch(location.href.split("#")[0],{cache:"reload"}).then(r=>r.text()).then(tx=>{const v=(tx.match(/name="fi-ver" content="(\d+)"/)||[])[1];
