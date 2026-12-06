@@ -82,6 +82,20 @@ kbd{font:600 12px Montserrat,sans-serif;background:#26252a;border-radius:5px;pad
 .sug i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid #3a3940}
 .sug:hover i{border-color:#fff}
 .hide{display:none!important}
+.addc{all:unset;cursor:pointer;margin-top:10px;padding:9px 14px;border:1px dashed #4a4850;border-radius:8px;font:600 13px Montserrat,sans-serif;color:var(--ink);min-height:24px}
+.addc:hover{border-color:var(--pink)}.addc:focus-visible{outline:2px solid var(--pink2)}
+.angrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.compass{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:4px}
+.compass button{all:unset;cursor:pointer;border:1px solid #3a3940;border-radius:6px;display:grid;place-items:center;font:700 15px Montserrat,sans-serif;color:var(--ink);background:#0f0e11}
+.compass button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.compass button:focus-visible{outline:2px solid var(--pink2);outline-offset:1px}
+.compass span{display:grid;place-items:center;font:600 11px Montserrat,sans-serif;color:var(--mut)}
+.numw{display:flex;align-items:center;gap:6px;margin-top:6px}
+.num{width:92px;font:16px Montserrat,sans-serif;background:#0f0e11;color:var(--ink);border:1px solid #3a3940;border-radius:8px;padding:8px 10px;min-height:40px}
+.num:focus-visible{outline:2px solid var(--pink2)}
+.shp{all:unset;cursor:pointer;padding:7px 12px;border:1px solid #3a3940;border-radius:999px;font:600 13px Montserrat,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.shp i{display:inline-block;font:900 15px Montserrat,sans-serif;font-style:normal;color:#fff}
+.shp:hover{border-color:var(--pink)}.shp:focus-visible{outline:2px solid var(--pink2)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}.fx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -117,10 +131,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:#26252a;border-radius:5px;pad
     </div>
     <div id="cFill"></div>
     <div id="cStroke"></div>
-    <div class="row">
-      <div><label for="shadow">Sombra</label><select id="shadow"><option value="1">Ligada</option><option value="0">Desligada</option></select></div>
-      <div></div>
-    </div>
+    <div id="cShadow"></div>
     <div class="row">
       <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="40" max="240" value="120"></div>
       <div><label for="sw">Contorno <span class="val" id="swV"></span></label><input type="range" id="sw" min="0" max="20" value="6"></div>
@@ -218,37 +229,87 @@ const st={fx:"tremida",play:true,t0:performance.now(),tp:0};
 const hx=v=>{v=(v||"").trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(v))v=v.split("").map(c=>c+c).join("");return /^[0-9a-f]{6}$/i.test(v)?"#"+v.toLowerCase():null};
 const toHsl=c=>{let[r,g,b]=hex(c).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S*100,l*100]};
 const toHex=(H,S,L)=>{H=((H%360)+360)%360;S=cl(S/100);L=cl(L/100);const a=S*Math.min(L,1-L),f=n=>{const k=(n+H/30)%12;return Math.round(255*(L-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)};
-const PRESETS=[["Pôr do sol","#ff2d95","#ff9a3c"],["Oceano","#00c6ff","#0047ff"],["Neon","#ff2d95","#26e0ff"],["Fogo","#ffdd00","#ff2a00"],["Floresta","#c6ff3e","#00a36c"],["Uva","#c471f5","#fa71cd"],["Gelo","#ffffff","#7fd8ff"],["Ouro","#fff1a8","#d4a017"],["Tóxico","#d4ff00","#00ff9d"],["Vampiro","#ff1744","#4a0012"],["Galáxia","#6a00ff","#ff00c8"],["Menta","#00f5d4","#9b5de5"],["Pêssego","#ffd6a5","#ff6b9d"],["Cromado","#ffffff","#6b6b6b"]];
+const PRESETS=[["Pôr do sol",["#ff2d95","#ff9a3c"]],["Oceano",["#00c6ff","#0047ff"]],["Neon",["#ff2d95","#26e0ff"]],["Fogo",["#ffdd00","#ff2a00"]],["Floresta",["#c6ff3e","#00a36c"]],["Uva",["#c471f5","#fa71cd"]],["Gelo",["#ffffff","#7fd8ff"]],["Ouro",["#fff1a8","#d4a017"]],["Tóxico",["#d4ff00","#00ff9d"]],["Vampiro",["#ff1744","#4a0012"]],["Galáxia",["#6a00ff","#ff00c8"]],["Menta",["#00f5d4","#9b5de5"]],["Pêssego",["#ffd6a5","#ff6b9d"]],["Cromado",["#ffffff","#6b6b6b"]],["Algodão doce",["#ffafcc","#a2d2ff"]],["Lava",["#ff4e00","#ec008c"]],["Cereja",["#ff0844","#ffb199"]],["Esmeralda",["#00f260","#0575e6"]],["Sangue",["#ff1a1a","#3d0000"]],["Limão",["#fff700","#5cff00"]],
+ ["Vaporwave",["#ff71ce","#b967ff","#01cdfe"]],["Fogo e gelo",["#ff3d00","#ffffff","#00b0ff"]],["Aurora",["#00ffa3","#03e1ff","#dc1fff"]],["Brasil",["#00b341","#ffdf00","#0033a0"]],["Pôr do sol 3",["#ff2d95","#ff7a3c","#ffd23f"]],["Doce listrado",["#ff2d95","#ffffff","#ff2d95"]],["Neon duplo",["#26e0ff","#ff2d95","#26e0ff"]],
+ ["Holográfico",["#ff9ae6","#a3f7ff","#fff6a3","#c8a3ff"]],["Metal",["#f2f2f2","#7a7a7a","#ffffff","#5a5a5a"]],["Fogo intenso",["#fff200","#ff8c00","#ff2a00","#8b0000"]],["Oceano profundo",["#a8edea","#00c6ff","#0047ff","#2a0080"]],
+ ["Arco-íris",["#ff0040","#ff9f00","#ffee00","#00d68f","#3d7bff"]],["Pastel",["#ffadad","#ffd6a5","#fdffb6","#caffbf","#9bf6ff"]],["Cyberpunk",["#fcee0a","#ff2d95","#b026ff","#00f0ff","#fcee0a"]]];
 function suggest(c){const[H,S,L]=toHsl(c),s=Math.max(S,55),l=Math.min(Math.max(L,35),70);
   return[["Análoga +30°",toHex(H+30,s,l)],["Análoga −30°",toHex(H-30,s,l)],["Complementar",toHex(H+180,s,l)],["Compl. dividida",toHex(H+150,s,l)],["Compl. dividida",toHex(H+210,s,l)],["Triádica",toHex(H+120,s,l)],["Triádica",toHex(H+240,s,l)],["Mais clara",toHex(H,S,Math.min(95,L+28))],["Mais escura",toHex(H,S,Math.max(8,L-28))]]}
-function colorUI(p,title,d1,d2){
+const DIRS=[[225,"↖"],[270,"↑"],[315,"↗"],[180,"←"],null,[0,"→"],[135,"↙"],[90,"↓"],[45,"↘"]];
+// ângulo: slider + número digitável + bússola visual (canvas: 0° = para a direita, 90° = para baixo)
+function angleUI(id,label,val){return`<div style="margin-top:10px"><label for="${id}N">${label}</label><div class="angrow"><div class="compass" id="${id}C">${DIRS.map(d=>d?`<button data-a="${d[0]}" title="${d[0]}°" aria-label="${d[0]} graus">${d[1]}</button>`:`<span>°</span>`).join("")}</div>
+  <div><input type="range" id="${id}" min="0" max="360" step="1" value="${val}" aria-label="${label}"><div class="numw"><input type="number" class="num" id="${id}N" min="0" max="360" step="1" value="${val}"><span>graus</span></div></div></div></div>`}
+function angleWire(id,onPaint){const r=$(id),nn=$(id+"N"),C=$(id+"C");
+  const sync=()=>{nn.value!==r.value&&document.activeElement!==nn&&(nn.value=r.value);C.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.a%360===+r.value%360));onPaint&&onPaint()};
+  r.addEventListener("input",sync);
+  nn.addEventListener("input",()=>{let v=Math.round(+nn.value);if(nn.value===""||isNaN(v))return;v=((v%360)+360)%360;if(+nn.value===360)v=360;r.value=v;r.dispatchEvent(new Event("input"))});
+  nn.addEventListener("blur",()=>{nn.value=r.value});
+  C.addEventListener("click",e=>{const b=e.target.closest("button");if(b){r.value=b.dataset.a;r.dispatchEvent(new Event("input"))}});
+  return sync}
+const MAXC=5;
+function colorUI(p,title,d){
+  const slot=i=>i===1?p:p+i;
   $("c"+p[0].toUpperCase()+p.slice(1)).outerHTML=`<div class="cbox" id="box-${p}">
-   <div class="chead"><b>${title}</b><div class="seg"><button id="${p}-s" aria-pressed="true">Sólido</button><button id="${p}-g" aria-pressed="false">Degradê</button></div><input type="hidden" id="${p}Mode" value="s"></div>
-   <div class="crow"><input type="color" id="${p}" value="${d1}" aria-label="${title}: cor 1"><input class="hex" id="${p}Hex" value="${d1}" maxlength="7" aria-label="${title}: HEX da cor 1" spellcheck="false"><span></span></div>
+   <div class="chead"><b>${title}</b><div class="seg"><button id="${p}-s" aria-pressed="true">Sólido</button><button id="${p}-g" aria-pressed="false">Degradê</button></div><input type="hidden" id="${p}Mode" value="s"><input type="hidden" id="${p}N" value="2"></div>
+   ${[1,2,3,4,5].map(i=>`<div class="crow" id="${p}R${i}"${i>1?' data-g="1"':""}><input type="color" id="${slot(i)}" value="${d[i-1]}" aria-label="${title}: cor ${i}"><input class="hex" id="${slot(i)}Hex" value="${d[i-1]}" maxlength="7" aria-label="${title}: HEX da cor ${i}" spellcheck="false">${i===2?`<button class="swap" id="${p}Swap" title="Inverter a ordem das cores" aria-label="Inverter a ordem das cores">⇄</button>`:i>2?`<button class="swap" data-rm="${i}" title="Remover cor ${i}" aria-label="Remover cor ${i}">✕</button>`:"<span></span>"}</div>`).join("")}
    <div id="${p}G" class="hide">
-    <div class="crow"><input type="color" id="${p}2" value="${d2}" aria-label="${title}: cor 2"><input class="hex" id="${p}2Hex" value="${d2}" maxlength="7" aria-label="${title}: HEX da cor 2" spellcheck="false"><button class="swap" id="${p}Swap" title="Inverter cores" aria-label="Inverter cores">⇄</button></div>
+    <button class="addc" id="${p}Add">+ Adicionar cor</button>
     <div class="gbar" id="${p}Bar"></div>
-    <div style="margin-top:10px"><label for="${p}Ang">Ângulo <span class="val" id="${p}AngV"></span></label><input type="range" id="${p}Ang" min="0" max="360" step="5" value="0"></div>
-    <p class="sub">Combinam com a cor 1 (opcional, clique para usar como cor 2)</p><div class="chips" id="${p}Sug"></div>
+    ${angleUI(p+"Ang","Ângulo do degradê",0)}
+    <p class="sub" id="${p}SugT"></p><div class="chips" id="${p}Sug"></div>
     <p class="sub">Degradês prontos</p><div class="chips" id="${p}Pre"></div>
    </div></div>`;
   const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("input"))};
-  const refresh=()=>{const g=$(p+"Mode").value==="g";$(p+"-s").setAttribute("aria-pressed",!g);$(p+"-g").setAttribute("aria-pressed",g);$(p+"G").classList.toggle("hide",!g);
-    $(p+"Hex").value=$(p).value;$(p+"2Hex").value=$(p+"2").value;$(p+"Hex").classList.remove("bad");$(p+"2Hex").classList.remove("bad");
-    $(p+"Bar").style.background=`linear-gradient(90deg,${$(p).value},${$(p+"2").value})`;$(p+"AngV").textContent=$(p+"Ang").value+"°";
-    sug()};
-  let lastC="";const sug=()=>{const c=$(p).value;if(c===lastC)return;lastC=c;$(p+"Sug").innerHTML=suggest(c).map(([n,v])=>`<button class="sug" data-c="${v}" title="${n} ${v}"><i style="background:${v}"></i>${n}</button>`).join("")};
-  $(p+"Pre").innerHTML=PRESETS.map(([n,a,b])=>`<button class="pre" data-a="${a}" data-b="${b}" title="${n}" aria-label="Degradê ${n}" style="background:linear-gradient(90deg,${a},${b})"></button>`).join("");
+  const cols=()=>{const n=+$(p+"N").value;return Array.from({length:n},(_,i)=>$(slot(i+1)).value)};
+  const css=()=>{const c=cols();return`linear-gradient(${+$(p+"Ang").value+90}deg,${c.join(",")})`};
+  let lastC="";
+  const sug=()=>{const n=+$(p+"N").value,src=$(slot(n-1)).value,key=src+n;if(key===lastC)return;lastC=key;
+    $(p+"SugT").textContent=`Sugestões para a cor ${n}, combinando com a cor ${n-1} (opcional)`;
+    $(p+"Sug").innerHTML=suggest(src).map(([nm,v])=>`<button class="sug" data-c="${v}" title="${nm} ${v}"><i style="background:${v}"></i>${nm}</button>`).join("")};
+  const paintC=()=>{$(p+"Bar").style.background=css();$(p+"AngC").querySelectorAll("button").forEach(b=>b.style.background=`linear-gradient(${+b.dataset.a+90}deg,${cols().join(",")})`)};
+  const angSync=angleWire(p+"Ang",paintC);
+  const refresh=()=>{const g=$(p+"Mode").value==="g",n=+$(p+"N").value;$(p+"-s").setAttribute("aria-pressed",!g);$(p+"-g").setAttribute("aria-pressed",g);$(p+"G").classList.toggle("hide",!g);
+    for(let i=1;i<=MAXC;i++){$(p+"R"+i).classList.toggle("hide",i>1&&(!g||i>n));$(slot(i)+"Hex").value=$(slot(i)).value;$(slot(i)+"Hex").classList.remove("bad")}
+    $(p+"Add").classList.toggle("hide",n>=MAXC);$(p+"Add").textContent=`+ Adicionar cor (${n} de ${MAXC})`;
+    angSync();sug()};
+  $(p+"Pre").innerHTML=PRESETS.map(([nm,c],i)=>`<button class="pre" data-i="${i}" title="${nm} (${c.length} cores)" aria-label="Degradê ${nm}" style="background:linear-gradient(90deg,${c.join(",")});${c.length>2?"width:58px":""}"></button>`).join("");
   $(p+"-s").onclick=()=>set(p+"Mode","s");$(p+"-g").onclick=()=>set(p+"Mode","g");
-  $(p+"Swap").onclick=()=>{const a=$(p).value;$(p).value=$(p+"2").value;set(p+"2",a);set(p,$(p).value)};
-  $(p+"Sug").addEventListener("click",e=>{const b=e.target.closest(".sug");if(b)set(p+"2",b.dataset.c)});
-  $(p+"Pre").addEventListener("click",e=>{const b=e.target.closest(".pre");if(!b)return;$(p).value=b.dataset.a;set(p+"2",b.dataset.b);set(p+"Mode","g");set(p,b.dataset.a)});
-  for(const k of [p,p+"2"]){$(k+"Hex").addEventListener("input",()=>{const v=hx($(k+"Hex").value);$(k+"Hex").classList.toggle("bad",!v);if(v){$(k).value=v;$(k).dispatchEvent(new Event("input"));$(k+"Hex").value=$(k+"Hex").value}});
-    $(k+"Hex").addEventListener("blur",()=>refresh())}
-  for(const k of [p,p+"2",p+"Mode",p+"Ang"])$(k).addEventListener("input",()=>{if(document.activeElement!==$(k+"Hex"))refresh();else{$(p+"Bar").style.background=`linear-gradient(90deg,${$(p).value},${$(p+"2").value})`;sug()}});
+  $(p+"Add").onclick=()=>{const n=+$(p+"N").value;if(n>=MAXC)return;const prev=$(slot(n)).value,[H,S,L]=toHsl(prev);$(slot(n+1)).value=toHex(H+40,Math.max(S,55),Math.min(Math.max(L,35),70));set(p+"N",n+1);set(slot(n+1),$(slot(n+1)).value)};
+  $("box-"+p).addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const r=+b.dataset.rm,n=+$(p+"N").value;for(let i=r;i<n;i++)$(slot(i)).value=$(slot(i+1)).value;set(p+"N",n-1);set(p,$(p).value)});
+  $(p+"Swap").onclick=()=>{const c=cols().reverse();c.forEach((v,i)=>$(slot(i+1)).value=v);set(p,c[0])};
+  $(p+"Sug").addEventListener("click",e=>{const b=e.target.closest(".sug");if(b)set(slot(+$(p+"N").value),b.dataset.c)});
+  $(p+"Pre").addEventListener("click",e=>{const b=e.target.closest(".pre");if(!b)return;const c=PRESETS[+b.dataset.i][1];c.forEach((v,i)=>$(slot(i+1)).value=v);$(p+"N").value=c.length;set(p+"Mode","g");set(p,c[0])});
+  for(let i=1;i<=MAXC;i++){const k=slot(i);
+    $(k+"Hex").addEventListener("input",()=>{const v=hx($(k+"Hex").value);$(k+"Hex").classList.toggle("bad",!v);if(v){$(k).value=v;$(k).dispatchEvent(new Event("input"))}});
+    $(k+"Hex").addEventListener("blur",()=>refresh());
+    $(k).addEventListener("input",()=>{if(document.activeElement!==$(k+"Hex"))$(k+"Hex").value=$(k).value;paintC();sug()})}
+  for(const k of [p+"Mode",p+"N"])$(k).addEventListener("input",refresh);
   return refresh}
-const rFill=colorUI("fill","Cor do texto","#ffffff","#ff2d95"),rStroke=colorUI("stroke","Cor do contorno","#000000","#3a0a2a");
-const ids=["txt","font","wt","ital","pos","size","fill","fill2","fillMode","fillAng","stroke","stroke2","strokeMode","strokeAng","sw","amt","spd","shadow","dur","fps","res"];
+const rFill=colorUI("fill","Cor do texto",["#ffffff","#ff2d95","#26e0ff","#ffd23f","#9b5de5"]),rStroke=colorUI("stroke","Cor do contorno",["#000000","#3a0a2a","#1a0033","#000000","#000000"]);
+// ---------- sombra
+const SHP=[["Suave",{shType:"p",shCol:"#000000",shOp:55,shBlur:10,shDir:60,shDist:5}],["Forte",{shType:"p",shCol:"#000000",shOp:90,shBlur:4,shDir:45,shDist:8}],["Flutuando",{shType:"p",shCol:"#000000",shOp:45,shBlur:28,shDir:90,shDist:22}],["Brilho neon",{shType:"p",shCol:"#ff2d95",shOp:100,shBlur:30,shDir:0,shDist:0}],["Contorno escuro",{shType:"p",shCol:"#000000",shOp:85,shBlur:14,shDir:0,shDist:0}],["3D pesada",{shType:"h",shCol:"#000000",shOp:100,shBlur:0,shDir:45,shDist:10}],["Retrô rosa",{shType:"h",shCol:"#ff2d95",shOp:100,shBlur:0,shDir:45,shDist:7}],["Longa",{shType:"h",shCol:"#1a1a1a",shOp:85,shBlur:0,shDir:45,shDist:40}],["Bloco ciano",{shType:"h",shCol:"#26e0ff",shOp:100,shBlur:0,shDir:135,shDist:9}],["Pesada suave",{shType:"h",shCol:"#000000",shOp:70,shBlur:6,shDir:60,shDist:14}]];
+$("cShadow").outerHTML=`<div class="cbox" id="box-sh">
+  <div class="chead"><b>Sombra</b><div class="seg"><button id="sh-0" aria-pressed="false">Desligada</button><button id="sh-1" aria-pressed="true">Ligada</button></div><input type="hidden" id="shadow" value="1"></div>
+  <div id="shP">
+   <div class="row"><div><label>Tipo</label><div class="seg" style="display:flex"><button id="sht-p" aria-pressed="true" style="flex:1;text-align:center">Projetada</button><button id="sht-h" aria-pressed="false" style="flex:1;text-align:center">Pesada</button></div><input type="hidden" id="shType" value="p"></div>
+    <div><label for="shColHex">Cor da sombra</label><div class="crow" style="margin-top:0"><input type="color" id="shCol" value="#000000" aria-label="Cor da sombra"><input class="hex" id="shColHex" value="#000000" maxlength="7" spellcheck="false"><span></span></div></div></div>
+   <div class="row"><div><label for="shOp">Opacidade <span class="val" id="shOpV"></span></label><input type="range" id="shOp" min="0" max="100" value="70"></div>
+    <div><label for="shBlur">Esfumação <span class="val" id="shBlurV"></span></label><input type="range" id="shBlur" min="0" max="60" value="8"></div></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><div><label for="shDist">Distância <span class="val" id="shDistV"></span></label><input type="range" id="shDist" min="0" max="80" value="6"></div></div>
+   ${angleUI("shDir","Direção da sombra",60)}
+   <p class="sub">Sombras prontas</p><div class="chips" id="shPre">${SHP.map(([nm,v],i)=>`<button class="shp" data-i="${i}"><i style="text-shadow:${v.shType==="h"?Array.from({length:4},(_,j)=>`${(j+1)*Math.cos(v.shDir*Math.PI/180)}px ${(j+1)*Math.sin(v.shDir*Math.PI/180)}px 0 ${v.shCol}`).join(","):`${Math.cos(v.shDir*Math.PI/180)*v.shDist/3}px ${Math.sin(v.shDir*Math.PI/180)*v.shDist/3}px ${v.shBlur/4}px ${v.shCol}`}">Aa</i>${nm}</button>`).join("")}</div>
+  </div></div>`;
+const shSync=angleWire("shDir");
+const rShadow=()=>{const on=$("shadow").value==="1",tp=$("shType").value;$("sh-1").setAttribute("aria-pressed",on);$("sh-0").setAttribute("aria-pressed",!on);$("shP").classList.toggle("hide",!on);
+  $("sht-p").setAttribute("aria-pressed",tp==="p");$("sht-h").setAttribute("aria-pressed",tp==="h");
+  if(document.activeElement!==$("shColHex")){$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")}
+  $("shOpV").textContent=$("shOp").value+"%";$("shBlurV").textContent=$("shBlur").value;$("shDistV").textContent=$("shDist").value;shSync()};
+{const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("input"))};
+ $("sh-0").onclick=()=>set("shadow","0");$("sh-1").onclick=()=>set("shadow","1");$("sht-p").onclick=()=>set("shType","p");$("sht-h").onclick=()=>set("shType","h");
+ $("shColHex").addEventListener("input",()=>{const v=hx($("shColHex").value);$("shColHex").classList.toggle("bad",!v);if(v)set("shCol",v)});$("shColHex").addEventListener("blur",()=>{$("shColHex").value=$("shCol").value;$("shColHex").classList.remove("bad")});
+ $("shPre").addEventListener("click",e=>{const b=e.target.closest(".shp");if(!b)return;const v=SHP[+b.dataset.i][1];for(const k in v)$(k).value=v[k];set("shadow","1")});
+ for(const k of ["shadow","shType","shCol","shOp","shBlur","shDist","shDir"])$(k).addEventListener("input",rShadow)}
+const ids=["txt","font","wt","ital","pos","size","fill","fill2","fill3","fill4","fill5","fillN","fillMode","fillAng","stroke","stroke2","stroke3","stroke4","stroke5","strokeN","strokeMode","strokeAng","sw","amt","spd","shadow","shType","shCol","shOp","shBlur","shDist","shDir","dur","fps","res"];
 const fobj=()=>FONTS.find(f=>f[0]===$("font").value)||FONTS[0];
 $("font").innerHTML=FONTS.map((f,i)=>`<option value="${f[0]}">${f[0]}</option>`+(i===1?'<option disabled>──────────</option>':"")).join("");
 const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws=Object.keys(WN).map(Number).filter(w=>w>=f[2]&&w<=f[3]);
@@ -258,10 +319,10 @@ const fillWeights=keep=>{const f=fobj(),cur=+(keep||$("wt").value||800);const ws
 let saved={};try{saved=JSON.parse(localStorage.getItem("fi1")||"{}")}catch(e){}
 if(saved.font&&FONTS.some(f=>f[0]===saved.font))$("font").value=saved.font;
 ids.forEach(i=>{if(saved[i]!=null&&i!=="font"&&i!=="wt")$(i).value=saved[i]});
-fillWeights(saved.wt||800);rFill();rStroke();
+fillWeights(saved.wt||800);rFill();rStroke();rShadow();
 if(saved.fx&&FX.some(f=>f.id===saved.fx))st.fx=saved.fx;
 const save=()=>{try{const s={fx:st.fx};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem("fi1",JSON.stringify(s))}catch(e){}};
-const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,f2:$("fill2").value,fa:+$("fillAng").value,sm:$("strokeMode").value,s2:$("stroke2").value,sa:+$("strokeAng").value,sw:+$("sw").value,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1"}};
+const opt=()=>{const f=fobj();return{text:$("txt").value||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:$("wt").value,it:$("ital").value==="1",pos:$("pos").value,size:+$("size").value,fill:$("fill").value,stroke:$("stroke").value,fm:$("fillMode").value,fs:Array.from({length:+$("fillN").value},(_,i)=>$(i?"fill"+(i+1):"fill").value),fa:+$("fillAng").value,sm:$("strokeMode").value,ss:Array.from({length:+$("strokeN").value},(_,i)=>$(i?"stroke"+(i+1):"stroke").value),sa:+$("strokeAng").value,sw:+$("sw").value,amt:+$("amt").value,spd:+$("spd").value,shadow:$("shadow").value==="1",sh:{t:$("shType").value,c:$("shCol").value,op:+$("shOp").value/100,bl:+$("shBlur").value,d:+$("shDir").value*Math.PI/180,ds:+$("shDist").value}}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
 const labels=()=>{$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s"};
 
@@ -270,14 +331,16 @@ const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas
 
 function drawText(ctx,W,H,t,o,fx,sc,ex){
   ex=ex||{};
+  if(o.shadow&&o.sh.t==="h"&&!ex.flat&&!ex.shPass&&o.sh.op>0){const sb=buf("sh"+W+"x"+H,W,H),sx=sb.getContext("2d");sx.clearRect(0,0,W,H);drawText(sx,W,H,t,o,fx,sc,{...ex,shPass:1});
+    ctx.save();ctx.globalAlpha=o.sh.op;if(o.sh.bl>0)ctx.filter=`blur(${o.sh.bl*sc*.5}px)`;ctx.drawImage(sb,0,0);ctx.restore()}
   const size=o.size*sc,lh=size*1.15;
   ctx.font=fstr(o,size);ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
   const lines=o.text.split("\n"),ends=[];
   const ay=o.pos==="t"?H*.17:o.pos==="b"?H*.83:H*.5;
   const top=ay-(lines.length-1)*lh/2;
   const bw=Math.max(...lines.map(L=>ctx.measureText(L).width),1),bh=lines.length*lh*.8;
-  const paint=(g,c1,c2,ang,ox,oy)=>{if(g!=="g")return c1;const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),hl=Math.abs(bw/2*dx)+Math.abs(bh/2*dy)||1,mx=W/2-ox,my=ay-oy;
-    const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);gr.addColorStop(0,c1);gr.addColorStop(1,c2);return gr};
+  const paint=(g,cs,ang,ox,oy)=>{if(g!=="g")return cs[0];const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),hl=Math.abs(bw/2*dx)+Math.abs(bh/2*dy)||1,mx=W/2-ox,my=ay-oy;
+    const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
   const n=o.text.replace(/\n/g,"").length;
   const wh=fx.wh?fx.wh(t,o.amt):{};
   const S=(wh.s??1)*(ex.s??1),R=wh.r??0,PY=(wh.py??0)*size,cR=Math.cos(R),sR=Math.sin(R);
@@ -300,9 +363,13 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
       ctx.rotate(c.r??0);
       if(c.k)ctx.transform(1,0,c.k,1,0,0);
       ctx.scale((c.s??1)*(c.sx??1),(c.s??1)*(c.sy??1));
-      const ch=c.t??L[i],col=ex.col||c.col||paint(o.fm,o.fill,o.f2,o.fa,cx,cy);
-      if(o.shadow&&!ex.flat){ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowOffsetX=size*.035;ctx.shadowOffsetY=size*.045;ctx.shadowBlur=size*.06}
-      if(o.sw>0&&!ex.flat){ctx.lineWidth=o.sw*2*sc;ctx.strokeStyle=paint(o.sm,o.stroke,o.s2,o.sa,cx,cy);ctx.strokeText(ch,0,0);ctx.shadowColor="transparent"}
+      const ch=c.t??L[i],col=ex.col||c.col||paint(o.fm,o.fs,o.fa,cx,cy);
+      if(ex.shPass){const m=ctx.getTransform(),N=Math.max(1,Math.min(90,Math.ceil(o.sh.ds*sc/1.2))),ox=Math.cos(o.sh.d)*o.sh.ds*sc,oy=Math.sin(o.sh.d)*o.sh.ds*sc;
+        ctx.fillStyle=ctx.strokeStyle=o.sh.c;ctx.lineWidth=o.sw*2*sc;
+        for(let j=1;j<=N;j++){ctx.setTransform(m.a,m.b,m.c,m.d,m.e+ox*j/N,m.f+oy*j/N);if(o.sw>0)ctx.strokeText(ch,0,0);ctx.fillText(ch,0,0)}
+        ctx.restore();continue}
+      if(o.shadow&&o.sh.t==="p"&&!ex.flat){const [r,g2,b2]=hex(o.sh.c);ctx.shadowColor=`rgba(${r},${g2},${b2},${o.sh.op})`;ctx.shadowOffsetX=Math.cos(o.sh.d)*o.sh.ds*sc;ctx.shadowOffsetY=Math.sin(o.sh.d)*o.sh.ds*sc;ctx.shadowBlur=o.sh.bl*sc}
+      if(o.sw>0&&!ex.flat){ctx.lineWidth=o.sw*2*sc;ctx.strokeStyle=paint(o.sm,o.ss,o.sa,cx,cy);ctx.strokeText(ch,0,0);ctx.shadowColor="transparent"}
       const g=fx.glow??wh.glow;
       if(g){ctx.shadowColor=fx.gc||wh.gc||o.fill;ctx.shadowBlur=size*.35*g;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0}
       ctx.fillStyle=col;ctx.fillText(ch,0,0);
@@ -310,6 +377,7 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
       ctx.restore();
     }
   }
+  if(ex.shPass)return;
   if(fx.cursor&&Math.floor(t*2.5)%2===0){const vis=Math.min(n,Math.floor(t*16));const p=vis>0?ends[vis-1]:[W/2-ctx.measureText(lines[0]).width/2,top];
     ctx.fillStyle=o.fill;ctx.fillRect(p[0]+size*.06,p[1]-size*.42,size*.07,size*.84)}
   if(fx.drip){k=0;for(let li=0;li<lines.length;li++){const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
@@ -320,7 +388,7 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
       const gr=ctx.createLinearGradient(0,y,0,y+len);gr.addColorStop(0,"#b00018");gr.addColorStop(1,"#6e0010");
       ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w*.4,y+len);ctx.arc(x,y+len,w*.75,0,Math.PI);ctx.closePath();ctx.fill();
       ctx.fillStyle="rgba(255,120,130,.35)";ctx.fillRect(x-w*.25,y,w*.15,len*.8)}}}}
-  if(fx.liquid){k=0;const fc=paint(o.fm,o.fill,o.f2,o.fa,0,0);for(let li=0;li<lines.length;li++){const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
+  if(fx.liquid){k=0;const fc=paint(o.fm,o.fs,o.fa,0,0);for(let li=0;li<lines.length;li++){const L=lines[li],lw=ctx.measureText(L).width,x0=W/2-lw/2,cy=top+li*lh;
     for(let i=0;i<L.length;i++,k++){if(L[i]===" ")continue;for(let d=0;d<2;d++){if(h(k*4.7+d*13)>.5*o.amt+.15)continue;
       const cw=ctx.measureText(L[i]).width,x=x0+ctx.measureText(L.slice(0,i)).width+cw*(.2+.6*h(k*8+d));
       const P=2.4+1.4*h(k*3+d),c=t-h(k*2+d*5)*1.5;if(c<0)continue;const f=(c%P)/P;
