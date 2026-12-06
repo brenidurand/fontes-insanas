@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796589843">
+<meta name="fi-ver" content="1796590030">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -837,7 +837,7 @@ fxEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return
 const setTab=tb=>{st.tab=tb;for(const [b,p,k] of [["tab-fx","paneFx","fx"],["tab-tr","paneTr","tr"],["tab-dw","paneDw","dw"]]){$(b).setAttribute("aria-selected",tb===k);$(p).classList.toggle("hide",tb!==k)}$("whl").classList.toggle("hide",tb!=="dw");WH.forEach(e=>e.classList.toggle("hide",tb!=="dw"));requestAnimationFrame(fit);save()};
 $("tab-fx").onclick=()=>setTab("fx");$("tab-tr").onclick=()=>setTab("tr");$("tab-dw").onclick=()=>setTab("dw");
 // ---------- deformar
-const DWP=[["Arco (Semana do Terror)",{dArc:55}],["Arco para baixo",{dArc:-55}],["Arco suave",{dArc:28}],["Ponte",{dArc:-30,dFollow:"0"}],["Inflado",{dBulge:70}],["Apertado",{dBulge:-55}],["Perspectiva",{dPersp:65}],["Perspectiva ao contrário",{dPersp:-65}],["Bandeira",{dWave:70}],["Onda dupla",{dCurve:"0,1.1,0,-1.1,0",dFollow:"1"}],["Subindo",{dCurve:"1.2,.6,0,-.6,-1.2",dArc:0}],["Itálico forte",{dSkew:-22}],["Torto",{dRot:-8,dSkew:-10}],["Esticado",{dSH:160,dSW:85}],["Achatado",{dSH:60,dSW:120}]];
+const DWP=[["Arco para cima",{dArc:55}],["Arco para baixo",{dArc:-55}],["Arco suave",{dArc:28}],["Ponte",{dArc:-30,dFollow:"0"}],["Inflado",{dBulge:70}],["Apertado",{dBulge:-55}],["Perspectiva",{dPersp:65}],["Perspectiva ao contrário",{dPersp:-65}],["Bandeira",{dWave:70}],["Onda dupla",{dCurve:"0,1.1,0,-1.1,0",dFollow:"1"}],["Subindo",{dCurve:"1.2,.6,0,-.6,-1.2",dArc:0}],["Itálico forte",{dSkew:-22}],["Torto",{dRot:-8,dSkew:-10}],["Esticado",{dSH:160,dSW:85}],["Achatado",{dSH:60,dSW:120}]];
 const DWZ={dArc:0,dBulge:0,dPersp:0,dWave:0,dSkew:0,dRot:0,dSW:100,dSH:100,dFollow:"1",dCurve:"0,0,0,0,0"};
 const dwSet=v=>{for(const [k,x] of Object.entries(v))$(k).value=x;labels();save()};
 DWP.forEach(([n,v])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=n;b.onclick=()=>dwSet({...DWZ,...v});$("dwPre").append(b)});
@@ -986,6 +986,12 @@ function mp4(ch,W,H,fps,avcC){
 async function h264(W,H,fps){if(!window.VideoEncoder)return null;
   for(const codec of ["avc1.640033","avc1.4D0033","avc1.42E033","avc1.640028","avc1.42E028"]){const cfg={codec,width:W,height:H,bitrate:Math.round(W*H*fps*.2),framerate:fps,avc:{format:"avc"}};
     try{if((await VideoEncoder.isConfigSupported(cfg)).supported)return cfg}catch(e){}}return null}
+// compressão PNG em paralelo: vários "ajudantes" (workers) comprimem quadros ao mesmo tempo, enquanto o próximo quadro já é desenhado
+function pngPool(){try{if(!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap)return null;
+  const src=`onmessage=async e=>{try{const b=e.data.b,c=new OffscreenCanvas(b.width,b.height);c.getContext("2d").drawImage(b,0,0);b.close();const a=new Uint8Array(await (await c.convertToBlob({type:"image/png"})).arrayBuffer());postMessage({i:e.data.i,a},[a.buffer])}catch(err){postMessage({i:e.data.i,err:String(err)})}}`;
+  const url=URL.createObjectURL(new Blob([src],{type:"text/javascript"})),P=Math.min(8,Math.max(2,(navigator.hardwareConcurrency||4)-1)),cb=new Map();let n=0,dead=null;
+  const ws=Array.from({length:P},()=>{const w=new Worker(url);w.onmessage=e=>{const q=cb.get(e.data.i);if(!q)return;cb.delete(e.data.i);e.data.err?q[1](new Error(e.data.err)):q[0](e.data.a)};w.onerror=ev=>{dead=new Error("worker");for(const q of cb.values())q[1](dead);cb.clear()};return w});
+  return{P,enc:b=>new Promise((ok,no)=>{if(dead)return no(dead);const i=n++;cb.set(i,[ok,no]);ws[i%P].postMessage({i,b},[b])}),close:()=>{ws.forEach(w=>w.terminate());URL.revokeObjectURL(url)}}}catch(e){return null}}
 let dl=null;
 const local={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return{status:"saved"}}};
 if(!window.claude?.use)dl=local;
@@ -1017,9 +1023,13 @@ $("go").onclick=async()=>{
         while(E.encodeQueueSize>3)await new Promise(r=>setTimeout(r,5));
         $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`;if(f%4===3)await new Promise(r=>setTimeout(r,0))}
       await E.flush();E.close();if(err)throw err;if(!desc||ch.length!==N)throw new Error("mp4");$("status").textContent="Montando o vídeo…";return mp4(ch,W,H,fps,desc)}
-    for(let f=0;f<N;f++){x.clearRect(0,0,W,H);x.save();compose(x,W,H,tf(f),o,fx,sc,m);x.restore();
-      const b=await new Promise(r=>c.toBlob(r,"image/png"));files.push(new Uint8Array(await b.arrayBuffer()));
-      $("bar").style.width=(f+1)/N*100+"%";$("status").textContent=`${lab}: quadro ${f+1} de ${N}…`}
+    const draw=f=>{x.clearRect(0,0,W,H);x.save();compose(x,W,H,tf(f),o,fx,sc,m);x.restore()},prog=f=>{$("bar").style.width=f/N*100+"%";$("status").textContent=`${lab}: quadro ${f} de ${N}…`};
+    const pool=pngPool();let ok=false;
+    if(pool){try{const jobs=[];let done=0,fin=0;
+        for(let f=0;f<N;f++){draw(f);jobs.push(pool.enc(await createImageBitmap(c)).then(a=>{prog(++fin);return a}));
+          while(jobs.length-done>pool.P*2){await jobs[done];done++}if(f%pool.P===0)await new Promise(r=>setTimeout(r,0))}
+        files.push(...await Promise.all(jobs));ok=true}catch(e){files.length=0}finally{pool.close()}}
+    if(!ok)for(let f=0;f<N;f++){draw(f);const b=await new Promise(r=>c.toBlob(r,"image/png"));files.push(new Uint8Array(await b.arrayBuffer()));prog(f+1)}
     $("status").textContent="Montando o vídeo…";return mov(files,W,H,fps)};
   const nT=Math.round(fps*dur),nR=Math.max(2,Math.round(fps*Tt)+1);
   const textV=()=>video("texto",nT,f=>f/fps,"Texto"),transV=()=>video("trans",nR,f=>f/(nR-1)*Tt,"Transição");
