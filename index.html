@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796600026">
+<meta name="fi-ver" content="1796600309">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -174,7 +174,10 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .tlticks b{position:absolute;top:0;height:100%;border-left:1px solid var(--line);padding-left:3px;font-weight:600;line-height:20px}
 .tlc{position:absolute;top:3px;bottom:3px;border-radius:6px;background:#7a3cff;color:#fff;font:700 11px Montserrat,sans-serif;display:flex;align-items:center;overflow:hidden;white-space:nowrap;cursor:grab;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);touch-action:none}
 .tlc.k-m{background:#1f7fe0}.tlc.k-a{background:#159a50}
-.tlc span{padding:0 9px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.tlc span{position:relative;padding:0 9px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.tlwv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+.tlrow.au{height:38px}.tlrow.muted .tlc{filter:grayscale(1);opacity:.55}
+.tlmute{all:unset;cursor:pointer;margin-right:5px;padding:1px 3px;border-radius:5px;font-size:13px;line-height:1}.tlmute:hover{background:var(--line)}.tlmute:focus-visible{outline:2px solid var(--pink)}
 .tlc.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pink);z-index:2}
 .tlh{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize;background:rgba(255,255,255,.22)}.tlh.l{left:0}.tlh.r{right:0}
 .tlw.cut .tlc,.tlw.cut .tlh{cursor:crosshair}
@@ -1178,7 +1181,8 @@ const mdAudio=()=>{const act=navigator.userActivation?navigator.userActivation.h
   e.el.muted=!on;e.el.volume=m?Math.max(0,Math.min(1,m.vol??1)):0;e.el.play().catch(()=>{e.el.muted=true;e.el.play().catch(()=>{})})}};
 addEventListener("pointerdown",()=>mdAudio(),{once:true});
 // vídeos seguem o relógio da prévia: pausar pausa, a agulha arrasta o quadro
-const mdSync=(T,playing)=>{if($("go").disabled)return;for(const id in MEL){const e=MEL[id];if(e.k!=="v"||!e.d)continue;const v=e.el,q=((T%e.d)+e.d)%e.d;
+const mdSync=(T,playing)=>{if($("go").disabled)return;const act=navigator.userActivation?navigator.userActivation.hasBeenActive:true;for(const id in MEL){const e=MEL[id];if(e.k!=="v"||!e.d)continue;const v=e.el,q=((T%e.d)+e.d)%e.d;
+  {const m=st.M.find(z=>z.id===id),on=!!(m&&m.snd)&&act&&playing&&(!st.tlOn||!!tlAt("m",m,m.tc,T));if(v.muted!==!on)v.muted=!on;if(m)v.volume=Math.max(0,Math.min(1,m.vol??1))}
   if(!playing){if(!v.paused)v.pause();if(Math.abs(v.currentTime-q)>.04&&!v.seeking)try{v.currentTime=q}catch(_){}}
   else{if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-q)>.3&&Math.abs(v.currentTime-q)<e.d-.3&&!v.seeking)try{v.currentTime=q}catch(_){}}}};
 const mediaPlay=()=>{for(const k in MEL)if(MEL[k].k==="v")MEL[k].el.play().catch(()=>{});mdAudio()};
@@ -1474,7 +1478,7 @@ async function audioMix(dur){const rate=48000,act=st.M.filter(m=>m.snd&&MEL[m.id
   const n=Math.max(1,Math.round(dur*rate)),L=new Float32Array(n),R=new Float32Array(n);let any=false;
   for(const m of act){const e=MEL[m.id];if(e.ab===undefined){try{const oc=new OfflineAudioContext(2,1,rate);e.ab=await oc.decodeAudioData(await e.blob.arrayBuffer())}catch(err){e.ab=null}}
     const ab=e.ab;if(!ab)continue;any=true;const a=ab.getChannelData(0),b=ab.numberOfChannels>1?ab.getChannelData(1):a,len=Math.max(1,Math.min(ab.length,Math.round(e.d*rate))),v=m.vol??1;
-    for(let i=0;i<n;i++){const j=i%len;L[i]+=a[j]*v;R[i]+=b[j]*v}}
+    for(let i=0;i<n;i++){if(st.tlOn&&!tlAt("m",m,m.tc,i/rate))continue;const j=i%len;L[i]+=a[j]*v;R[i]+=b[j]*v}}
   const D=+$("dur").value;for(const a of sn){const e=SEL[a.id],ab=e.ab,sr=ab.sampleRate,c0=ab.getChannelData(0),c1=ab.numberOfChannels>1?ab.getChannelData(1):c0;any=true;const GR=new Map();
     for(let i=0;i<n;i++){const q=sPos(a,e,i/rate,D);if(!q)continue;const fa=q.c&&Array.isArray(q.c.sfx)?{sfx:q.c.sfx,sk:q.c.sk??a.sk}:a,fl=fa.sfx||[],kk=fl.join(",")+"|"+(fa.sk??.8);let gp=GR.get(kk);
       if(!gp){gp={fl,k:fa.sk??.8,TL:fl.length?new Float32Array(n):L,TR:fl.length?new Float32Array(n):R};GR.set(kk,gp)}const j=Math.min(ab.length-1,Math.floor(q.p*sr)),g=sGain(a,q.local,q.end);gp.TL[i]+=c0[j]*g;gp.TR[i]+=c1[j]*g}
@@ -1927,18 +1931,32 @@ addEventListener("keydown",e=>{if(e.key!=="Delete"&&e.key!=="Backspace")return;c
  const tOfX=x=>{const r=IN.getBoundingClientRect();return Math.max(0,Math.min(tlDur(),(x-r.left-NW)/lw()*tlDur()))};
  const xOfT=t=>NW+t/tlDur()*lw();
  const els=()=>{const out=[];for(let i=0;i<st.L.length;i++){const tx=i===st.act?$("txt").value:(st.L[i].v.txt??DEF.txt);out.push({k:"t",i,n:"🔤 "+(String(tx).split("\n")[0].trim()||"Texto "+(i+1))})}
-   st.M.forEach((m,i)=>out.push({k:"m",i,n:(MEL[m.id]&&MEL[m.id].k==="v"?"🎬 ":"🖼️ ")+(m.n||"arquivo")}));(st.S||[]).forEach((a,i)=>out.push({k:"a",i,n:"🔊 "+(a.n||"som")}));return out};
+   st.M.forEach((m,i)=>{const e=MEL[m.id],vid=!!(e&&e.k==="v");out.push({k:"m",i,n:(vid?"🎬 ":"🖼️ ")+(m.n||"arquivo")});if(vid&&hasAu(e))out.push({k:"m",i,n:"🎵 "+(m.n||"vídeo"),au:true})});
+   (st.S||[]).forEach((a,i)=>out.push({k:"a",i,n:"🎵 "+(a.n||"som"),au:true}));return out};
+ // ondas de som: picos a cada 10 ms, guardados por áudio
+ const PKS=new WeakMap();const peaks=ab=>{let p=PKS.get(ab);if(p)return p;const r=100,n=Math.max(1,Math.ceil(ab.duration*r)),c0=ab.getChannelData(0),c1=ab.numberOfChannels>1?ab.getChannelData(1):c0,sr=ab.sampleRate,a=new Float32Array(n);let mx=0;
+   for(let i=0;i<n;i++){let m=0;const s0=Math.floor(i*sr/r),s1=Math.min(c0.length,Math.floor((i+1)*sr/r));for(let j=s0;j<s1;j+=3){const v=Math.max(Math.abs(c0[j]),Math.abs(c1[j]));if(v>m)m=v}a[i]=m;if(m>mx)mx=m}p={a,r,mx};PKS.set(ab,p);return p};
+ const hasAu=e=>{if(e.ab===undefined){if(!e.abP&&e.blob)e.abP=(async()=>{try{e.ab=await new OfflineAudioContext(2,1,48000).decodeAudioData(await e.blob.arrayBuffer())}catch(err){e.ab=null}sig=""})();return false}return !!e.ab&&peaks(e.ab).mx>.002};
+ const isMuted=el=>el.k==="a"?!!st.S[el.i].mute:!st.M[el.i].snd;
+ const drawWave=(cv,el,c)=>{const d=Math.min(2,devicePixelRatio||1),w=Math.min(4000,Math.round(cv.clientWidth*d)),h=Math.round(cv.clientHeight*d);if(!w||!h)return;cv.width=w;cv.height=h;const x=cv.getContext("2d");
+   let ab,map;if(el.k==="a"){const a=st.S[el.i],e=SEL[a.id];if(!e)return;ab=e.ab;const cut=Math.min(+a.cut||0,Math.max(0,e.d-.05)),L=Math.max(.05,e.d-cut);map=T=>{const lc=T-c.s+(c.off||0);if(lc<0||(!a.loop&&lc>=L))return -1;return cut+(a.loop?lc%L:lc)}}
+   else{const e=MEL[st.M[el.i].id];if(!e||!e.ab)return;ab=e.ab;map=T=>((T%e.d)+e.d)%e.d}
+   const P=peaks(ab),k=1/Math.max(.05,P.mx);x.fillStyle="rgba(255,255,255,.8)";
+   for(let i=0;i<w;i++){const T=c.s+(i+.5)/w*(c.e-c.s),p=map(T);if(p<0)continue;const v=P.a[Math.min(P.a.length-1,Math.floor(p*P.r))]*k,hh=Math.max(1,v*h*.9);x.fillRect(i,(h-hh)/2,1,hh)}};
  const rawT=i=>{const z=i===st.act?$("tlc").value:(st.L[i]&&st.L[i].v.tlc||"");if(!z)return null;try{return JSON.parse(z)}catch(e){return null}};
  const obj=(k,i)=>k==="m"?st.M[i]:st.S[i];
  const getC=(k,i)=>JSON.parse(JSON.stringify(k==="t"?tlList("t",null,rawT(i)):tlList(k,obj(k,i),obj(k,i).tc)));
  const setC=(k,i,L)=>{L=L.filter(c=>c.e-c.s>.01).sort((a,b)=>a.s-b.s);if(k==="t"){const j=JSON.stringify(L);if(i===st.act)$("tlc").value=j;else{st.L[i].v.tlc=j;st.L[i].o=null}}else obj(k,i).tc=L;save();return L};
- const mkSig=()=>JSON.stringify([tlDur(),$("tlZoom").value,IN.clientWidth,els().map(e=>e.n),st.L.map((q,i)=>i===st.act?$("tlc").value:q.v.tlc||""),st.M.map(m=>m.tc||0),(st.S||[]).map(a=>[a.tc||0,+a.at||0,+a.cut||0,!!a.loop,SEL[a.id]?1:0]),sel,st.act]);
+ const mkSig=()=>JSON.stringify([tlDur(),$("tlZoom").value,IN.clientWidth,els().map(e=>e.n),st.L.map((q,i)=>i===st.act?$("tlc").value:q.v.tlc||""),st.M.map(m=>m.tc||0),(st.S||[]).map(a=>[a.tc||0,+a.at||0,+a.cut||0,!!a.loop,SEL[a.id]?1:0,!!a.mute]),st.M.map(m=>[!!m.snd,MEL[m.id]?(MEL[m.id].ab===undefined?0:MEL[m.id].ab?1:2):-1]),sel,st.act]);
  const ui=()=>{if(!st.tlOn)return;const D=tlDur();IN.style.width=`calc(${NW}px + (100% - ${NW}px) * ${+$("tlZoom").value})`;
    TK.innerHTML="";const step=[.25,.5,1,2,5,10,15,30].find(q=>lw()/(D/q)>=46)||30;for(let t=0;t<=D+1e-6;t+=step){const b=document.createElement("b");b.style.left=(t/D*100)+"%";b.textContent=(Math.round(t*100)/100+"").replace(".",",")+"s";TK.append(b)}
-   TRK.innerHTML="";for(const el of els()){const row=document.createElement("div");row.className="tlrow";row.dataset.k=el.k;row.dataset.i=el.i;const nm=document.createElement("div");nm.className="tlname";nm.textContent=el.n;nm.title=el.n;const ln=document.createElement("div");ln.className="tllane";
+   TRK.innerHTML="";const waves=[];for(const el of els()){const row=document.createElement("div");row.className="tlrow"+(el.au?" au":"")+(el.au&&isMuted(el)?" muted":"");row.dataset.k=el.k;row.dataset.i=el.i;const nm=document.createElement("div");nm.className="tlname";nm.textContent=el.n;nm.title=el.n;const ln=document.createElement("div");ln.className="tllane";
+     if(el.au){const mb=document.createElement("button");mb.type="button";mb.className="tlmute";const mu=isMuted(el);mb.textContent=mu?"🔇":"🔊";mb.setAttribute("aria-pressed",mu);mb.title=mu?"Áudio desligado: clique para ligar":"Áudio ligado: clique para mutar";mb.setAttribute("aria-label",mb.title+" ("+el.n+")");
+       mb.onclick=ev=>{ev.stopPropagation();if(el.k==="a")st.S[el.i].mute=!st.S[el.i].mute;else st.M[el.i].snd=!st.M[el.i].snd;save();st.sdUI&&st.sdUI();st.mdUI&&st.mdUI();ui()};nm.prepend(mb)}
      getC(el.k,el.i).forEach((c,j)=>{const d=document.createElement("div");d.className="tlc k-"+el.k+(sel&&sel.k===el.k&&sel.i===el.i&&sel.j===j?" sel":"");d.dataset.j=j;d.style.left=(c.s/D*100)+"%";d.style.width=((c.e-c.s)/D*100)+"%";
-       const has=el.k==="a"?Array.isArray(c.sfx):Array.isArray(c.fl)&&c.fl.length;d.innerHTML='<i class="tlh l"></i><span></span><i class="tlh r"></i>';d.querySelector("span").textContent=(has?"✨ ":"")+el.n.replace(/^\S+\s/,"");d.title=`${fmt(c.s)} → ${fmt(c.e)}`+(has?" · com efeitos próprios":"");ln.append(d)});
+       const has=el.k==="a"?Array.isArray(c.sfx):Array.isArray(c.fl)&&c.fl.length;d.innerHTML=(el.au?'<canvas class="tlwv"></canvas>':'')+'<i class="tlh l"></i><span></span><i class="tlh r"></i>';if(el.au){d.classList.add("k-a");waves.push([d.firstChild,el,c])}d.querySelector("span").textContent=(has?"✨ ":"")+el.n.replace(/^\S+\s/,"");d.title=`${fmt(c.s)} → ${fmt(c.e)}`+(has?" · com efeitos próprios":"");ln.append(d)});
      row.append(nm,ln);TRK.append(row)}
+   for(const [cv,el,c] of waves)try{drawWave(cv,el,c)}catch(e){}
    sig=mkSig();clipHead()};
  const clipHead=()=>{const box=$("tlClip");if(!sel){box.classList.add("hide");return}const c=getC(sel.k,sel.i)[sel.j];if(!c){sel=null;box.classList.add("hide");return}box.classList.remove("hide");
    const el=els().find(z=>z.k===sel.k&&z.i===sel.i);$("tlCN").textContent=(el?el.n:"")+" · pedaço "+(sel.j+1);$("tlCT").textContent=`${fmt(c.s)} → ${fmt(c.e)} (${fmt(c.e-c.s)})`};
