@@ -92,12 +92,6 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .sug i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge)}
 .sug:hover i{border-color:var(--ink)}
 .hide{display:none!important}
-.dots{position:relative;height:20px;margin-top:-2px}
-.dot{all:unset;position:absolute;top:0;width:22px;height:20px;transform:translateX(-50%);cursor:pointer;display:grid;place-items:center}
-.dot i{display:block;width:9px;height:9px;border-radius:50%;background:var(--edge2);transition:transform .15s}
-.dot:hover i{background:var(--pink2);transform:scale(1.25)}
-.dot[aria-pressed=true] i{background:var(--pink);box-shadow:0 0 0 3px rgba(255,45,149,.28)}
-.dot:focus-visible{outline:2px solid var(--pink2);border-radius:6px}
 .val.ed{cursor:ew-resize;padding:0 4px;margin-right:-4px;border-radius:5px;touch-action:none;user-select:none}
 .val.ed:hover{background:var(--track);color:var(--pink2)}
 .val.ed:focus-visible{outline:2px solid var(--pink2)}
@@ -557,18 +551,12 @@ $("go").onclick=async()=>{
   catch(e){const m={not_signed:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",rejected_extension:"Dentro do Claude o .mov não pode ser baixado. Abra o arquivo Fontes_Insanas.html no seu computador para baixar.",declined:"Download cancelado.",rate_limited:"Já existe um download aguardando confirmação. Tente de novo em instantes.",host_unavailable:"Este app não salva arquivos. Abra no navegador do computador."};$("status").textContent=m[e?.code]||"Não deu para baixar aqui. Tente abrir a página no navegador do computador."}
   finally{$("go").disabled=false}};
 
-// bolinhas de valores prontos + número clicável/arrastável em todas as barras
-{const A=[0,45,90,135,180];
- const PRESET={size:[60,100,140,180,220],sw:[0,5,10,15,20],ls:[0,20,40,60,80],amt:[.2,.6,1,1.4,1.8],spd:[.4,.7,1,1.3,1.6],dur:[4,8,12,16,20],shOp:[20,40,60,80,100],shBlur:[0,15,30,45,60],shDist:[0,20,40,60,80],fillAng:A,strokeAng:A,shDir:A};
+// número clicável (digitar) e arrastável em todas as barras
+{const IDS=["size","sw","ls","amt","spd","dur","shOp","shBlur","shDist"];
  const dec=st=>(String(st).split(".")[1]||"").length;
  const fit=(r,v)=>{const mn=+r.min,mx=+r.max,st=+r.step||1;v=Math.min(mx,Math.max(mn,v));v=Math.round((v-mn)/st)*st+mn;return +v.toFixed(dec(st))};
  const put=(r,v)=>{r.value=fit(r,v);r.dispatchEvent(new Event("input",{bubbles:true}))};
- const all=[];
- for(const id in PRESET){const r=$(id);if(!r)continue;const mn=+r.min,mx=+r.max;
-  const d=document.createElement("div");d.className="dots";
-  d.innerHTML=PRESET[id].map(v=>`<button class="dot" data-v="${v}" title="${v}" aria-label="Usar ${v}" style="left:calc(8px + (100% - 16px) * ${(v-mn)/(mx-mn)})"><i></i></button>`).join("");
-  r.after(d);d.addEventListener("click",e=>{const b=e.target.closest(".dot");if(b)put(r,+b.dataset.v)});all.push([r,d]);
-  const sp=$(id+"V");if(!sp)continue;
+ for(const id of IDS){const r=$(id),sp=$(id+"V");if(!r||!sp)continue;const mn=+r.min,mx=+r.max;
   sp.classList.add("ed");sp.tabIndex=0;sp.setAttribute("role","button");sp.title="Clique para digitar, ou arraste para os lados";
   let sx=null,sv=0,moved=false;
   const edit=()=>{const inp=document.createElement("input");inp.className="vedit";inp.inputMode="decimal";inp.value=r.value;inp.setAttribute("aria-label","Valor");sp.style.display="none";sp.after(inp);inp.focus();inp.select();
@@ -582,8 +570,7 @@ $("go").onclick=async()=>{
   sp.addEventListener("pointercancel",()=>{sx=null});
   sp.addEventListener("click",e=>e.preventDefault());
   sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();edit()}})}
- const upd=()=>{for(const [r,d] of all)d.querySelectorAll(".dot").forEach(b=>b.setAttribute("aria-pressed",Math.abs(+b.dataset.v-+r.value)<1e-6))};
- document.addEventListener("input",()=>requestAnimationFrame(upd),true);document.addEventListener("click",()=>requestAnimationFrame(upd),true);upd()}
+}
 {const pv0=document.querySelectorAll(".pvbg button");try{st.bg=localStorage.getItem("fi_bg")||"x"}catch(e){st.bg="x"}
  const setBg=b=>{st.bg=b;pv0.forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===b));try{localStorage.setItem("fi_bg",b)}catch(e){}};
  pv0.forEach(x=>x.onclick=()=>setBg(x.dataset.bg));setBg(st.bg);
