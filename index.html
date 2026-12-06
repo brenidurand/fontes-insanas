@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796586881">
+<meta name="fi-ver" content="1796587855">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -74,7 +74,13 @@ h2{font:700 17px Montserrat,sans-serif;margin:0 0 12px}
 .tcrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .tcp{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border:1px solid var(--edge);border-radius:999px;font:600 12px Montserrat,sans-serif;color:var(--ink)}
 .tcp i{display:inline-flex}.tcp i b{width:14px;height:14px;border-radius:50%;margin-right:-4px;border:1px solid rgba(128,128,128,.5)}
-.tcp:hover{border-color:var(--pink)}.tcp:focus-visible{outline:2px solid var(--pink2)}
+.tcp:hover{border-color:var(--pink)}
+.more{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 12px Montserrat,sans-serif;color:var(--mut);margin:12px 0 6px;padding:4px 8px 4px 4px;border-radius:6px}
+.more:hover{color:var(--ink);background:var(--track)}.more:focus-visible{outline:2px solid var(--pink2)}
+.more .arw{display:inline-block;font-size:13px;color:var(--pink);transition:transform .2s}
+.more[aria-expanded=true] .arw{transform:rotate(90deg)}
+.more .cnt{font-weight:400}
+.chips.closed>:nth-child(n+9){display:none}.tcp:focus-visible{outline:2px solid var(--pink2)}
 .fxhead{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .fxhead h2{margin:0}
 .mixw{display:inline-flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
@@ -207,7 +213,7 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
       <div class="cbox"><div class="chead"><b>Cores da transição</b></div>
         <div class="tcrow"><input type="color" id="tc1" value="#ff2d95" aria-label="Cor 1 da transição"><input type="color" id="tc2" value="#111111" aria-label="Cor 2 da transição"><input type="color" id="tc3" value="#ffffff" aria-label="Cor 3 da transição"></div>
         <p class="sub">Combina com o seu texto <span style="font-weight:400">(teoria das cores, a partir das cores do texto e do contorno)</span></p><div class="chips" id="tcRec"></div>
-        <p class="sub">Paletas prontas</p><div class="chips" id="tcPre"></div></div>
+        <button class="more" id="tcMore" type="button" aria-expanded="false" aria-controls="tcPre"><span class="arw" aria-hidden="true">▸</span> Paletas prontas <span class="cnt" id="tcCnt"></span></button><div class="chips closed" id="tcPre"></div></div>
       <p class="now" id="trDesc" style="margin:12px 0"></p>
       <div class="fx" id="trg"></div>
     </div>
@@ -788,6 +794,8 @@ const refreshTr=()=>{trTiles.forEach(t=>t.b.setAttribute("aria-pressed",t.f.id==
 const selTr=id=>{st.tr=id;const m=$("exMode");if(id!=="nenhuma"&&m.value==="texto"){m.value="junto";m.dispatchEvent(new Event("input"))}if(id==="nenhuma"&&m.value!=="texto"){m.value="texto";m.dispatchEvent(new Event("input"))}restart();refreshTr();save()};
 trEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;selTr(b.dataset.id);if(innerWidth<900)pv.scrollIntoView({behavior:"smooth",block:"center"})});
 $("tcPre").innerHTML=TP.map(([nm,c],i)=>`<button class="tcp" data-i="${i}" title="Paleta ${nm}"><i>${c.map(v=>`<b style="background:${v}"></b>`).join("")}</i>&nbsp;${nm}</button>`).join("");
+{const setMore=open=>{$("tcMore").setAttribute("aria-expanded",open);$("tcPre").classList.toggle("closed",!open);$("tcCnt").textContent=open?"(clique para esconder)":`(mostrando 8 de ${TP.length}, clique para ver todas)`;try{localStorage.setItem("fi_pal",open?"1":"0")}catch(e){}};
+ let o0=false;try{o0=localStorage.getItem("fi_pal")==="1"}catch(e){}setMore(o0);$("tcMore").onclick=()=>setMore($("tcMore").getAttribute("aria-expanded")!=="true")}
 $("tcPre").addEventListener("click",e=>{const b=e.target.closest(".tcp");if(!b)return;TP[+b.dataset.i][1].forEach((v,i)=>{$("tc"+(i+1)).value=v;$("tc"+(i+1)).dispatchEvent(new Event("input"))})});
 $("exMode").addEventListener("input",()=>{goLabel();restart()});
 // cores recomendadas para a transição, combinando com as cores do texto (teoria das cores)
