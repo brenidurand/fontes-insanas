@@ -235,6 +235,7 @@ const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const mix=(a,b,f)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(",")})`};
 const star=(x,cx,cy,r)=>{x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.fill()};
 let FL;const flame=()=>{if(FL)return FL;FL=document.createElement("canvas");FL.width=FL.height=128;const x=FL.getContext("2d"),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,235,140,1)");gr.addColorStop(.45,"rgba(255,110,0,.6)");gr.addColorStop(1,"rgba(200,20,0,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);return FL};
+let BL;const blob=()=>{if(BL)return BL;BL=document.createElement("canvas");BL.width=BL.height=64;const x=BL.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.5,"rgba(200,245,255,.35)");g.addColorStop(1,"rgba(200,245,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return BL};
 const GLY="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@?!";
 
 const FX=[
@@ -313,7 +314,12 @@ const FX=[
    x.restore()}},
  {id:"desenhar",n:"Desenhar",d:"o contorno das letras vai sendo desenhado à mão e depois pinta.",ch:(k,n,t,a)=>({dash:cl((t-k*.08)/1.1),fa:cl((t-k*.08-.85)/.4)})},
  {id:"revelar",n:"Revelar",d:"as letras sobem de uma linha invisível, como cortina abrindo.",mask:true,ch:(k,n,t,a)=>{const v=cl((t-k*.06)/.6);return{y:(1-v)**3*1.1}}},
- {id:"zoomlento",n:"Zoom lento",d:"o texto se aproxima e se afasta bem devagar, estilo cinema.",wh:(t,a)=>({s:1+.14*a*(.5-.5*Math.cos(t*.9)),r:Math.sin(t*.45)*.025*a})}
+ {id:"zoomlento",n:"Zoom lento",d:"o texto se aproxima e se afasta bem devagar, estilo cinema.",wh:(t,a)=>({s:1+.14*a*(.5-.5*Math.cos(t*.9)),r:Math.sin(t*.45)*.025*a})},
+ {id:"lanterna",n:"Lanterna",d:"tudo escuro e uma lanterna passa iluminando as letras. Terror puro.",post:"torch"},
+ {id:"blocos",n:"Blocos",d:"o texto vai sendo montado com bloquinhos que caem e se encaixam.",post:"blocks"},
+ {id:"chao",n:"Cair no chão",d:"as letras despencam, quicam e ficam deitadas no chão.",ch:(k,n,t,a,o)=>{const d=.25+k*.07+h(k*3.3)*.1,q=cl((t-d)/.9);if(q<=0)return{};const fl=Math.max(.6,(DT.H*.95-DT.ay)/o.size/(DT.H/1080)-.3),sd=h(k*7.1)<.5?-1:1,tip=(.42+.08*h(k*2.9))*Math.PI;
+   return{y:fl*bounce(q),r:sd*tip*Math.min(1,q*1.6)*Math.min(1,a+.2),x:sd*.12*Math.min(1,q*1.6)}}},
+ {id:"agua",n:"Na água",d:"o texto parece estar debaixo d'água: ondula, fica azulado e com reflexos de luz.",post:"water"}
 ];
 
 const st={fx:"tremida",play:true,t0:performance.now(),tp:0};
@@ -420,7 +426,7 @@ const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
 
-const LAY={};
+const LAY={},DT={H:1080,ay:540};
 function drawText(ctx,W,H,t,o,fx,sc,ex){
   ex=ex||{};
   if(o.shadow&&o.sh.t==="h"&&!ex.flat&&!ex.shPass&&o.sh.op>0){const sb=buf("sh"+W+"x"+H,W,H),sx=sb.getContext("2d");sx.clearRect(0,0,W,H);drawText(sx,W,H,t,o,fx,sc,{...ex,shPass:1});
@@ -436,6 +442,7 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   const X0=L=>{if(!L.trim())return W/2-LW(L)/2;ctx.textAlign="left";const m=ctx.measureText(L.trimEnd());ctx.textAlign="center";return W/2-(m.actualBoundingBoxRight+Math.max(0,L.trimEnd().length-1)*SP-m.actualBoundingBoxLeft)/2};
   LAY[W+"x"+H]={top,lh};
   const bw=Math.max(...lines.map(L=>LW(L)),1),bh=lines.length*lh*.8;
+  Object.assign(LAY[W+"x"+H],{bw,cy:top+(lines.length-1)*lh/2,nl:lines.length,size});DT.H=H;DT.ay=top+(lines.length-1)*lh/2;
   const paint=(g,cs,ang,ox,oy)=>{if(g!=="g")return cs[0];const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),hl=Math.abs(bw/2*dx)+Math.abs(bh/2*dy)||1,mx=W/2-ox,my=ay-oy;
     const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
   const n=o.text.replace(/\n/g,"").length;
@@ -520,6 +527,26 @@ function render(ctx,W,H,t,o,fx,sc){
   if(fx.echo){for(let i=3;i>=1;i--){const q=((t*.9+i/3)%1);drawText(ctx,W,H,t,o,fx,sc,{s:1+q*.45*o.amt,al:(1-q)*.5,flat:1})}drawText(ctx,W,H,t,o,fx,sc);return}
   if(!fx.post){drawText(ctx,W,H,t,o,fx,sc);return}
   const b=buf("b"+W,W,H),bx=b.getContext("2d");bx.clearRect(0,0,W,H);drawText(bx,W,H,t,o,fx,sc);
+  if(fx.post==="torch"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.5,size:o.size*sc},sz=L.size,a=o.amt,
+    lx=W/2+Math.sin(t*1.15)*(L.bw*.55+sz*.2),ly=L.cy+Math.sin(t*2.3+1)*sz*.45,R=sz*(1.7+.2*Math.sin(t*3.1))*Math.sqrt(a),fl=h(Math.floor(t*14))<.05?.55:1;
+    ctx.save();ctx.globalAlpha=.13;ctx.drawImage(b,0,0);ctx.restore();
+    const c=buf("to"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H);x.drawImage(b,0,0);
+    x.globalCompositeOperation="destination-in";let g=x.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.55,"rgba(0,0,0,.85)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="source-atop";g=x.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,"rgba(255,244,200,.35)");g.addColorStop(1,"rgba(255,220,140,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=fl;ctx.drawImage(c,0,0);ctx.restore();return}
+  if(fx.post==="blocks"){const L=LAY[W+"x"+H]||{cy:H/2,bw:W*.6,size:o.size*sc,nl:1},sz=L.size,p=Math.max(4,Math.round(sz*.2)),
+    x0=Math.floor((W/2-L.bw/2-sz*.5)/p)*p,x1=W/2+L.bw/2+sz*.5,hh=(L.nl*1.15+.6)*sz,y0=Math.floor((L.cy-hh/2)/p)*p,y1=L.cy+hh/2,rows=Math.ceil((y1-y0)/p),T=1.6/Math.max(.5,o.amt);
+    if(t>T+.6){ctx.drawImage(b,0,0);return}const gap=Math.max(1,p*.08);
+    for(let r=0;r<rows;r++)for(let X=x0,cI=0;X<x1;X+=p,cI++){const Y=y0+r*p,st=((rows-1-r)/rows)*T*.7+(cI/Math.max(1,(x1-x0)/p))*T*.22+h(cI*7.3+r*1.7)*T*.08,q=cl((t-st)/.3);if(q<=0)continue;
+      const e=bounce(q),dy=-(1-e)*sz*1.6;ctx.globalAlpha=Math.min(1,q*4);ctx.drawImage(b,X,Y,p,p,X+gap/2,Y+dy+gap/2,p-gap,p-gap)}
+    ctx.globalAlpha=1;if(t>T+.3)ctx.drawImage(b,0,0);return}
+  if(fx.post==="water"){const L=LAY[W+"x"+H]||{size:o.size*sc,cy:H/2},sz=L.size,a=o.amt,st=Math.max(1,Math.round(sz*.03)),amp=sz*.07*a;
+    const c=buf("wa"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H);
+    for(let y=0;y<H;y+=st)x.drawImage(b,0,y,W,st,Math.sin(y/sz*6+t*3.2)*amp+Math.sin(y/sz*13-t*5)*amp*.35,y,W,st);
+    x.globalCompositeOperation="source-atop";const g=x.createLinearGradient(0,L.cy-sz,0,L.cy+sz);g.addColorStop(0,"rgba(120,220,255,.25)");g.addColorStop(1,"rgba(20,90,200,.45)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="source-atop";for(let i=0;i<14;i++){const bx2=W/2+(h(i*3.1)-.5)*W*.8+Math.sin(t*(.6+h(i)*.8)+i)*sz*.8,by=L.cy+(h(i*5.7)-.5)*sz*1.4+Math.cos(t*(.5+h(i*2)*.7)+i)*sz*.3,r=sz*(.25+.35*h(i*9));
+      x.globalAlpha=.3+.2*Math.sin(t*3+i*2);x.drawImage(blob(),bx2-r,by-r*.5,r*2,r)}x.globalAlpha=1;x.globalCompositeOperation="source-over";
+    for(let X=0;X<W;X+=st)ctx.drawImage(c,X,0,st,H,X,Math.sin(X/sz*5-t*2.6)*amp*.6,st,H);return}
   if(fx.post==="focus"){const p=t%3.2,bl=Math.max(t<.9?(1-t/.9)**2*24:0,p>2.5&&p<3.1?Math.sin((p-2.5)/.6*Math.PI)*6:0)*o.amt*sc*2;
     ctx.save();if(bl>.3)ctx.filter=`blur(${bl}px)`;ctx.globalAlpha=cl(.25+t*1.2);ctx.drawImage(b,0,0);ctx.restore();return}
   if(fx.post==="holo"){const sz=o.size*sc,c=buf("ho"+W,W,H),x=c.getContext("2d");x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,W,H);x.drawImage(b,0,0);
@@ -569,7 +596,7 @@ const fit=()=>{const d=Math.min(2,devicePixelRatio||1);for(const c of [pv,...til
 const ro=new ResizeObserver(fit);ro.observe(pv);ro.observe(fxEl);
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ENTRY=new Set(["impacto","pop","queda","pixel","sangue","maquina","redemoinho","deslizar","embaralha","ziper","ima","foco","desenhar","revelar"]);
+const ENTRY=new Set(["impacto","pop","queda","pixel","sangue","maquina","redemoinho","deslizar","embaralha","ziper","ima","foco","desenhar","revelar","blocos","chao"]);
 function frame(now){
   const o=opt(),dur=+$("dur").value;
   if(st.play)st.tp=(now-st.t0)/1000;
