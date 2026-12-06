@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796596613">
+<meta name="fi-ver" content="1796596907">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1855,7 +1855,7 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    restore:()=>{let B=null;try{B=JSON.parse(localStorage.getItem("fi_proj_solo")||"null")}catch(e){}localStorage.removeItem("fi_proj_solo");if(!B||!Array.isArray(B.list)||!B.list.length)return;
      const c=now(),room=P.list.map((q,i)=>({id:uid(),n:("Coop · "+q.n).slice(0,40),s:i===P.cur?c:q.s})),pick=B.list.length+P.cur;const L=[...B.list,...room].slice(0,Math.max(12,B.list.length));
      P.list=L;P.cur=Math.min(pick,L.length-1);const j=L[P.cur].s||fresh();L[P.cur].s=null;st.applyState(j);HI.u=[];HI.r=[];HI.pend=null;HI.cur=JSON.stringify({...JSON.parse(localStorage.getItem("fi1")||"{}"),tab:0});HI.ui();put();draw();restart()}};
- if(localStorage.getItem("fi_proj_solo"))setTimeout(()=>st.proj.restore(),0);
+ if(localStorage.getItem("fi_proj_solo")&&!sessionStorage.getItem("fi_room"))setTimeout(()=>st.proj.restore(),0);
  st.projNew=(name,j)=>{P.list[P.cur].s=now();P.list.push({id:uid(),n:name||"Projeto "+(P.list.length+1),s:j||null});go(P.list.length-1,true);sync()};
  $("pjNew").onclick=()=>st.projNew();
  $("pjDup").onclick=()=>{const j=now();P.list[P.cur].s=null;P.list.push({id:uid(),n:P.list[P.cur].n+" (cópia)",s:j});P.list[P.cur].s=j;go(P.list.length-1,true);sync()};
@@ -1935,17 +1935,19 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
    if(m.t==="need"){if(MEL[m.id]||SEL[m.id]){IDB.get(m.id).then(b=>{b=b||MEL[m.id]?.blob||SEL[m.id]?.blob;if(b)b.arrayBuffer().then(data=>send(conn,{t:"blob",id:m.id,type:b.type,name:"",data}))})}else if(room.host)bcast(m,from);return}
    if(m.t==="prof"&&room.host){const p=m.p||{};room.members.set(from,{nick:esc(p.nick),av:okA(p.av),style:okS(p.style),color:okC(p.color)});drawBar();bcast(membersMsg());for(const [id,pp] of room.members)if(curs.has(id))curEl(id,pp);return}
    if(m.t==="members"&&!room.host){room.members=new Map((m.list||[]).slice(0,MAX).map(q=>[String(q.id),{nick:esc(q.p?.nick),av:okA(q.p?.av),style:okS(q.p?.style),color:okC(q.p?.color),host:!!q.p?.host}]));drawBar();for(const [id,c] of curs){if(!room.members.has(id)){c.remove();curs.delete(id)}else curEl(id,room.members.get(id))}return}
-   if(m.t==="welcome"&&!room.host){room.me=String(m.you);if(m.D&&typeof m.pid==="string"){st.proj.backup();st.coopMute=1;try{st.proj.load(m.D,m.pid)}finally{st.coopMute=0}lastJ=stateJ();room.solo=true}else if(typeof m.j==="string")applyRemote(m.j);
-     where.set(PRE+room.code.toLowerCase(),m.pid);uiDlg();drawBar();st.coopWhere();msg("Conectado! Você está no mesmo projeto do dono da sala. Pode trocar de projeto à vontade.");return}
+   if(m.t==="welcome"&&!room.host){room.me=String(m.you);const again=room.again;room.again=0;room.wait=0;clearTimeout(room.wt);if(m.D&&typeof m.pid==="string"){if(!localStorage.getItem("fi_proj_solo"))st.proj.backup();const mine=st.proj.cur(),goId=again&&Array.isArray(m.D.list)&&m.D.list.some(q=>q&&q.id===mine)?mine:m.pid;st.coopMute=1;try{st.proj.load(m.D,goId)}finally{st.coopMute=0}lastJ=stateJ();room.solo=true}else if(typeof m.j==="string")applyRemote(m.j);
+     where.set(PRE+room.code.toLowerCase(),m.pid);uiDlg();drawBar();st.coopWhere();msg(again?"Reconectado! A sala continua.":"Conectado! Você está no mesmo projeto do dono da sala. Pode trocar de projeto à vontade.");return}
    if(m.t==="full"){msg("A sala está cheia (máximo de 4 pessoas).");leave(true);return}
    if(m.t==="bye"&&!room.host){msg("O dono da sala encerrou a sala.");leave(true);alert("O dono da sala encerrou a sala. Seus projetos voltaram, e os projetos da sala ficaram salvos como cópias (“Coop · …”).");return}};
- const leave=quiet=>{if(!room)return;st.coopFlush();try{if(room.host)bcast({t:"bye"})}catch(e){}const r=room;room=null;st.room=null;where.clear();if(r.solo)setTimeout(()=>st.proj.restore(),0);setTimeout(()=>{try{r.peer.destroy()}catch(e){}},300);for(const c of curs.values())c.remove();curs.clear();drawBar();uiDlg();if(!quiet)msg("Você saiu da sala.");if(location.hash.startsWith("#sala="))history.replaceState(null,"",location.pathname+location.search)};
- $("cpLeave").onclick=()=>leave();addEventListener("pagehide",()=>leave(true));
+ const leave=quiet=>{try{sessionStorage.removeItem("fi_room")}catch(e){}if(!room)return;clearTimeout(room.wt);st.coopFlush();try{if(room.host)bcast({t:"bye"})}catch(e){}const r=room;room=null;st.room=null;where.clear();if(r.solo)setTimeout(()=>st.proj.restore(),0);setTimeout(()=>{try{r.peer.destroy()}catch(e){}},300);for(const c of curs.values())c.remove();curs.clear();drawBar();uiDlg();if(!quiet)msg("Você saiu da sala.");if(location.hash.startsWith("#sala="))history.replaceState(null,"",location.pathname+location.search)};
+ $("cpLeave").onclick=()=>leave();
+ // F5 (ou fechar a aba) não encerra a sala: guarda onde estava e, ao recarregar, volta sozinho. Quem ficou espera até 1 min.
+ addEventListener("pagehide",()=>{if(!room)return;try{sessionStorage.setItem("fi_room",JSON.stringify({c:room.code,h:room.host,t:Date.now()}))}catch(e){}try{st.coopFlush();save()}catch(e){}const r=room;room=null;st.room=null;clearTimeout(r.wt);try{r.peer.destroy()}catch(e){}});
  $("cpSave").onclick=()=>{keepProf();pushProf();msg("Perfil atualizado para todos.")};
  $("cpCopy").onclick=async()=>{const u=location.origin+location.pathname+"#sala="+room.code;try{await navigator.clipboard.writeText(u);msg("Convite copiado: "+u)}catch(e){msg("Convite: "+u)}};
  const ready=()=>{keepProf();if(!prof.nick){msg("Escolha um nick antes.");$("cpNick").focus();return false}return true};
- $("cpCreate").onclick=async()=>{if(!ready()||room)return;msg("Criando a sala…");try{await lib()}catch(e){msg("Não deu para carregar o coop. Confira a internet e tente de novo.");return}
-   for(let tries=0;tries<3;tries++){const c=code();try{const peer=await mkPeer(PRE+c);room={host:true,code:c.toUpperCase(),peer,conns:new Map(),me:peer.id,members:new Map()};st.room=room;break}catch(e){if(tries===2){msg("Não deu para criar a sala agora. Tente de novo em instantes.");return}}}
+ const create=async want=>{if(!ready()||room)return;msg(want?"Voltando para a sala "+want.toUpperCase()+"…":"Criando a sala…");try{await lib()}catch(e){msg("Não deu para carregar o coop. Confira a internet e tente de novo.");return}
+   const N=want?25:3;for(let tries=0;tries<N;tries++){const c=want||code();try{const peer=await mkPeer(PRE+c);if(room){peer.destroy();return}room={host:true,code:c.toUpperCase(),peer,conns:new Map(),me:peer.id,members:new Map()};st.room=room;break}catch(e){if(tries===N-1){msg(want?"Não deu para reabrir a sala. Crie uma nova.":"Não deu para criar a sala agora. Tente de novo em instantes.");try{sessionStorage.removeItem("fi_room")}catch(_){}return}if(want)await new Promise(r=>setTimeout(r,2000))}}
    pushProf();lastJ=stateJ();
    room.peer.on("connection",conn=>{conn.on("open",()=>{if(!room)return conn.close();if(room.members.size>=MAX){send(conn,{t:"full"});setTimeout(()=>conn.close(),500);return}
        room.conns.set(conn.peer,conn);room.members.set(conn.peer,{nick:"",av:"",style:"arrow",color:"#ffffff"});clearTimeout(HI.t);save();send(conn,{t:"welcome",you:conn.peer,j:stateJ(),D:st.proj.dump(),pid:st.proj.cur()});bcast(membersMsg());drawBar();
@@ -1953,18 +1955,28 @@ function rotDrag(box,start){box.addEventListener("pointerdown",e=>{const u=e.tar
      conn.on("data",d=>room&&onMsg(conn.peer,d,conn));
      conn.on("close",()=>{if(!room)return;room.conns.delete(conn.peer);room.members.delete(conn.peer);where.delete(conn.peer);const c=curs.get(conn.peer);if(c){c.remove();curs.delete(conn.peer)}bcast(membersMsg());drawBar()})});
    room.peer.on("disconnected",()=>{try{room&&room.peer.reconnect()}catch(e){}});
-   uiDlg();drawBar();msg("");history.replaceState(null,"",location.pathname+location.search+"#sala="+room.code)};
- const join=async c=>{if(!ready()||room)return;c=String(c||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(c.length<4){msg("Digite o código da sala.");return}msg("Entrando na sala…");
+   uiDlg();drawBar();msg(want?"Sala "+room.code+" reaberta. Quem estava nela volta sozinho.":"");history.replaceState(null,"",location.pathname+location.search+"#sala="+room.code)};
+ $("cpCreate").onclick=()=>create();
+ const join=async(c,re)=>{if(!ready()||room)return;c=String(c||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(c.length<4){msg("Digite o código da sala.");return}msg("Entrando na sala…");
    try{await lib()}catch(e){msg("Não deu para carregar o coop. Confira a internet e tente de novo.");return}
    let peer;try{peer=await mkPeer()}catch(e){msg("Não deu para conectar agora. Tente de novo.");return}
-   const conn=peer.connect(PRE+c,{reliable:true,serialization:"binary"});room={host:false,code:c.toUpperCase(),peer,hostConn:conn,me:peer.id,members:new Map()};st.room=room;
-   const t=setTimeout(()=>{if(room&&!room.members.size){msg("Sala não encontrada. Confira o código.");leave(true)}},12000);
-   peer.on("error",e=>{if(e&&e.type==="peer-unavailable"){clearTimeout(t);msg("Sala não encontrada. Confira o código.");leave(true)}});
-   conn.on("open",()=>{send(conn,{t:"prof",p:{nick:esc(prof.nick),av:okA(prof.av),style:okS(prof.style),color:okC(prof.color)}})});
-   conn.on("data",d=>{if(!room)return;if(d&&d.t==="welcome")clearTimeout(t);onMsg("host",d,conn)});
-   conn.on("close",()=>{if(room&&!room.host){msg("A conexão com a sala caiu.");leave(true)}})};
+   if(room){peer.destroy();return}room={host:false,code:c.toUpperCase(),peer,hostConn:null,me:peer.id,members:new Map(),wait:re?Date.now():0,again:re?1:0};st.room=room;
+   if(re&&localStorage.getItem("fi_proj_solo"))room.solo=true;const R=room;
+   const dial=()=>{if(room!==R)return;const old=R.hostConn;if(old){R.hostConn=null;try{old.close()}catch(e){}}const conn=peer.connect(PRE+c,{reliable:true,serialization:"binary"});R.hostConn=conn;
+     conn.on("open",()=>{if(R.hostConn===conn)send(conn,{t:"prof",p:{nick:esc(prof.nick),av:okA(prof.av),style:okS(prof.style),color:okC(prof.color)}})});
+     conn.on("data",d=>{if(room!==R||R.hostConn!==conn)return;if(d&&d.t==="welcome")clearTimeout(t);onMsg("host",d,conn)});
+     conn.on("close",()=>{if(room===R&&R.hostConn===conn)lost()})};
+   // o dono deu F5 / caiu: fica tentando voltar por até 1 minuto
+   const retry=()=>{if(room!==R||!R.wait)return;if(Date.now()-R.wait>60000){msg("A conexão com a sala caiu.");leave(true);return}dial();R.wt=setTimeout(retry,3000)};
+   const lost=()=>{if(R.wait)return;R.wait=Date.now();R.again=1;for(const c2 of curs.values())c2.style.display="none";msg("O dono da sala saiu por um instante (talvez tenha dado F5). Reconectando…");retry()};
+   const t=re?0:setTimeout(()=>{if(room===R&&!R.members.size&&!R.wait){msg("Sala não encontrada. Confira o código.");leave(true)}},12000);
+   peer.on("error",e=>{if(e&&e.type==="peer-unavailable"&&room===R&&!R.wait){clearTimeout(t);msg("Sala não encontrada. Confira o código.");leave(true)}});
+   peer.on("disconnected",()=>{try{room===R&&peer.reconnect()}catch(e){}});
+   if(re){msg("Voltando para a sala "+R.code+"…");retry()}else dial()};
  $("cpJoin").onclick=()=>join($("cpCode").value);$("cpCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();join($("cpCode").value)}});
- const fromHash=()=>{const m=location.hash.match(/^#sala=([a-z0-9]{4,12})$/i);if(m&&!room){$("cpCode").value=m[1].toUpperCase();open();msg("Escolha seu nick e clique em Entrar.")}};
+ let back=null;try{back=JSON.parse(sessionStorage.getItem("fi_room")||"null");if(back&&!(Date.now()-back.t<600000&&typeof back.c==="string")){back=null;sessionStorage.removeItem("fi_room")}}catch(e){back=null}
+ if(back)setTimeout(()=>{if(!prof.nick){try{sessionStorage.removeItem("fi_room")}catch(e){}if(localStorage.getItem("fi_proj_solo"))st.proj.restore();return}$("cpNick").value=prof.nick;back.h?create(back.c.toLowerCase()):join(back.c,true)},350);
+ const fromHash=()=>{if(back)return;const m=location.hash.match(/^#sala=([a-z0-9]{4,12})$/i);if(m&&!room){$("cpCode").value=m[1].toUpperCase();open();msg("Escolha seu nick e clique em Entrar.")}};
  addEventListener("hashchange",fromHash);setTimeout(fromHash,300)}
 try{const s0=JSON.parse(localStorage.getItem("fi1")||"{}");setFrame(s0.frame||{w:1920,h:1080,k:"yt"},true)}catch(e){setFrame({w:1920,h:1080,k:"yt"},true)}
 labels();sel(st.fx);refreshTr();goLabel();setTab(st.tab);fit();fontReady();requestAnimationFrame(frame);
