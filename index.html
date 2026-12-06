@@ -430,8 +430,8 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   const lines=o.text.split("\n"),ends=[];
   const ay=o.pos==="t"?H*.17:o.pos==="b"?H*.83:H*.5;
   const SP=(o.ls||0)*size,LW=L=>ctx.measureText(L).width+Math.max(0,L.length-1)*SP,PX=(L,i)=>ctx.measureText(L.slice(0,i)).width+i*SP;
-  // centro exato: usa o desenho real das letras (não a caixa da fonte) na vertical e na horizontal
-  const A0=ctx.measureText(lines[0].trim()||"H").actualBoundingBoxAscent,D1=ctx.measureText(lines[lines.length-1].trim()||"H").actualBoundingBoxDescent;
+  // centro exato na horizontal pelo desenho real; na vertical pela altura das maiúsculas
+  const mH=ctx.measureText("H"),A0=mH.actualBoundingBoxAscent,D1=mH.actualBoundingBoxDescent; // centro ótico: pela altura das maiúsculas, sem contar _ g p j que descem
   const top=ay-((lines.length-1)*lh+D1-A0)/2;
   const X0=L=>{if(!L.trim())return W/2-LW(L)/2;ctx.textAlign="left";const m=ctx.measureText(L.trimEnd());ctx.textAlign="center";return W/2-(m.actualBoundingBoxRight+Math.max(0,L.trimEnd().length-1)*SP-m.actualBoundingBoxLeft)/2};
   LAY[W+"x"+H]={top,lh};
