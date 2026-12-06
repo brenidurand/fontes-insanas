@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes Insanas</title>
-<meta name="fi-ver" content="1796590558">
+<meta name="fi-ver" content="1796590951">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght,BNCE@0,300..800,100;1,300..800,100&family=Archivo:ital,wght@0,100..900;1,100..900&family=Big+Shoulders+Display:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Manrope:wght@200..800&family=Nunito:ital,wght@0,200..900;1,200..900&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&family=Space+Grotesk:wght@300..700&family=Unbounded:wght@200..900&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Anton&family=Bangers&family=Bebas+Neue&family=Creepster&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -138,6 +138,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 .wh{position:absolute;z-index:6;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.5);cursor:ns-resize;touch-action:none;padding:0}
 .wh:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
 .whl{position:absolute;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+.gdl{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%;overflow:visible}
+.ted.mv{cursor:move}.ted.dragging{cursor:grabbing}
 .dwchips{display:flex;flex-wrap:wrap;gap:6px}.dwchips .chip{min-height:38px;padding:6px 13px;font-size:13px}
 .stagew{position:relative}
 .ted{all:unset;position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--pink);text-align:center;white-space:pre;overflow:hidden;cursor:text;resize:none}
@@ -201,9 +203,9 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
 <div class="grid">
 <section>
   <div class="stagew" id="stagew">
-   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas><svg class="whl hide" id="whl" aria-hidden="true"><polyline id="whp" fill="none" stroke="#ff2d95" stroke-width="2" stroke-dasharray="6 5"/></svg>
+   <div class="stage" id="stage"><canvas id="pv" aria-label="Prévia da legenda animada"></canvas><svg class="gdl" id="gdl" aria-hidden="true"></svg><svg class="whl hide" id="whl" aria-hidden="true"><polyline id="whp" fill="none" stroke="#ff2d95" stroke-width="2" stroke-dasharray="6 5"/></svg>
     <textarea id="ted" class="ted" spellcheck="false" aria-label="Escreva o texto da legenda direto na prévia" title="Clique para escrever"></textarea>
-    <span class="edhint" aria-hidden="true">✎ Clique no texto para escrever</span></div>
+    <span class="edhint" aria-hidden="true">✎ Clique no texto para escrever · arraste para mover</span></div>
    <div class="edbar" id="edbar"><label for="edFont">Fonte</label><select id="edFont" aria-label="Fonte"></select><button class="chip" id="edOk" type="button">Pronto</button></div>
   </div>
   <div class="bar">
@@ -261,8 +263,8 @@ kbd{font:600 12px Montserrat,sans-serif;background:var(--track);border-radius:5p
       <div><label for="pos">Posição no vídeo</label><select id="pos"><option value="c">Centro</option><option value="b">Embaixo</option><option value="t">Em cima</option></select></div>
     </div>
     <div class="row">
-      <div><label for="offX">Mover para os lados <span class="val" id="offXV"></span></label><input type="range" id="offX" min="-45" max="45" step="1" value="0"></div>
-      <div><label for="offY">Mover para cima/baixo <span class="val" id="offYV"></span></label><input type="range" id="offY" min="-45" max="45" step="1" value="0"></div>
+      <div><label for="offX">Mover para os lados <span class="val" id="offXV"></span></label><input type="range" id="offX" min="-50" max="50" step="0.1" value="0"></div>
+      <div><label for="offY">Mover para cima/baixo <span class="val" id="offYV"></span></label><input type="range" id="offY" min="-50" max="50" step="0.1" value="0"></div>
     </div>
     <div class="row">
       <div><label for="size">Tamanho <span class="val" id="sizeV"></span></label><input type="range" id="size" min="40" max="240" value="120"></div>
@@ -524,7 +526,7 @@ const wpOpt=v=>{const cv=v("dCurve").split(",").map(Number).map(v=>isFinite(v)?v
   return(w.arc||w.bulge||w.persp||w.wave||w.skew||w.rot||w.sw!==1||w.sh!==1||w.cv.some(v=>v))?w:null};
 const opt=g=>{const v=g?(id=>g[id]??DEF[id]):(id=>$(id).value),f=fobj(v("font"));return{text:v("txt")||" ",fam:f[1],fsc:f[5]||1,bnc:!!f[6],wt:v("wt"),it:v("ital")==="1",pos:v("pos"),size:+v("size"),fill:v("fill"),stroke:v("stroke"),fm:v("fillMode"),fs:Array.from({length:+v("fillN")},(_,i)=>v(i?"fill"+(i+1):"fill")),fa:+v("fillAng"),sm:v("strokeMode"),ss:Array.from({length:+v("strokeN")},(_,i)=>v(i?"stroke"+(i+1):"stroke")),sa:+v("strokeAng"),sw:+v("sw"),ls:+v("ls")/100,amt:+v("amt"),spd:+v("spd"),shadow:v("shadow")==="1",sh:{t:v("shType"),c:v("shCol"),op:+v("shOp")/100,bl:+v("shBlur"),d:+v("shDir")*Math.PI/180,ds:+v("shDist")},wp:wpOpt(v),ox:+v("offX")/100,oy:+v("offY")/100}};
 const fstr=(o,px)=>`${o.it?"italic ":""}${o.wt} ${px*o.fsc}px "${o.fam}"`;
-const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s";$("offXV").textContent=$("offX").value+"%";$("offYV").textContent=$("offY").value+"%";for(const k of ["dArc","dBulge","dPersp","dWave"])$(k+"V").textContent=$(k).value;for(const k of ["dSkew","dRot"])$(k+"V").textContent=$(k).value+"°";for(const k of ["dSW","dSH"])$(k+"V").textContent=$(k).value+"%"};
+const labels=()=>{$("lsV").textContent=$("ls").value+"%";$("sizeV").textContent=$("size").value;$("swV").textContent=$("sw").value;$("amtV").textContent=(+$("amt").value).toFixed(1)+"×";$("spdV").textContent=(+$("spd").value).toFixed(1)+"×";$("durV").textContent=$("dur").value+" s";$("trDurV").textContent=(+$("trDur").value).toFixed(1)+" s";$("offXV").textContent=Math.round($("offX").value)+"%";$("offYV").textContent=Math.round($("offY").value)+"%";for(const k of ["dArc","dBulge","dPersp","dWave"])$(k+"V").textContent=$(k).value;for(const k of ["dSkew","dRot"])$(k+"V").textContent=$(k).value+"°";for(const k of ["dSW","dSH"])$(k+"V").textContent=$(k).value+"%"};
 
 const bufs={};
 const buf=(k,W,H)=>{let c=bufs[k];if(!c)c=bufs[k]=document.createElement("canvas");if(c.width!==W||c.height!==H){c.width=W;c.height=H}return c};
@@ -553,7 +555,7 @@ function drawText(ctx,W,H,t,o,fx,sc,ex){
   const X0=L=>{if(!L.trim())return W/2-LW(L)/2;ctx.textAlign="left";const m=ctx.measureText(L.trimEnd());ctx.textAlign="center";return W/2-(m.actualBoundingBoxRight+Math.max(0,L.trimEnd().length-1)*SP-m.actualBoundingBoxLeft)/2};
   LAY[W+"x"+H]={top,lh};
   const bw=Math.max(...lines.map(L=>LW(L)),1),bh=lines.length*lh*.8;
-  Object.assign(LAY[W+"x"+H],{bw,cy:top+(lines.length-1)*lh/2,nl:lines.length,size});DT.H=H;DT.ay=top+(lines.length-1)*lh/2;
+  Object.assign(LAY[W+"x"+H],{bw,cy:top+(lines.length-1)*lh/2,nl:lines.length,size,capH:A0+D1,iw:Math.max(1,...lines.map(L=>{if(!L.trim())return 0;ctx.textAlign="left";const m=ctx.measureText(L.trimEnd());ctx.textAlign="center";return m.actualBoundingBoxRight+Math.max(0,L.trimEnd().length-1)*SP-m.actualBoundingBoxLeft}))});DT.H=H;DT.ay=top+(lines.length-1)*lh/2;
   const paint=(g,cs,ang,ox,oy)=>{if(g!=="g")return cs[0];const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),hl=Math.abs(bw/2*dx)+Math.abs(bh/2*dy)||1,mx=W/2-ox,my=ay-oy;
     const gr=ctx.createLinearGradient(mx-dx*hl,my-dy*hl,mx+dx*hl,my+dy*hl);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
   const n=o.text.replace(/\n/g,"").length;
@@ -812,10 +814,12 @@ const drawTr=(x,W,H,p,tr,C)=>{x.save();tr.f(x,W,H,cl(p),C);x.restore()};
 // monta um quadro: T em segundos; mode = texto | trans | junto | zip
 const fxOf=q=>{const L=(q.mix?q.list:[q.fx]).map(id=>FX.find(f=>f.id===id)).filter(f=>f&&f.id!=="nenhuma");return L.length?merge(L):FX[0]};
 // desenha todos os textos da legenda (o selecionado usa o que está na tela agora)
-function RL(ctx,W,H,T,o,fx,sc){const k=W+"x"+H;let keep=null;const n=st.L.length;
+const BB=[];
+function RL(ctx,W,H,T,o,fx,sc){const k=W+"x"+H;let keep=null;const n=st.L.length,isPv=W===pv.width&&H===pv.height&&ctx===pctx;if(isPv)BB.length=n;
   for(let i=0;i<n;i++){const a=i===st.act||n<2,oo=a?o:(st.L[i].o||=opt(st.L[i].v)),ff=a?fx:fxOf(st.L[i]);
     ctx.save();ctx.translate((oo.ox||0)*W,(oo.oy||0)*H);render(ctx,W,H,T*oo.spd,oo,ff,sc);ctx.restore();
-    if(a&&LAY[k])keep={...LAY[k],ox:(oo.ox||0)*W,oy:(oo.oy||0)*H}}
+    const Lk=LAY[k];if(isPv&&Lk)BB[i]={cx:W/2+(oo.ox||0)*W,cy:Lk.ay+(oo.oy||0)*H,w:Lk.iw||Lk.bw,h:(Lk.nl-1)*Lk.lh+(Lk.capH||Lk.size*.72),ox:(oo.ox||0)*W,oy:(oo.oy||0)*H};
+    if(a&&Lk)keep={...Lk,ox:(oo.ox||0)*W,oy:(oo.oy||0)*H}}
   if(keep)LAY[k]=keep}
 function compose(ctx,W,H,T,o,fx,sc,mode){const tr=curTr();
   if(mode==="trans"){if(tr)drawTr(ctx,W,H,T/+$("trDur").value,tr,TC());else RL(ctx,W,H,T,o,fx,sc);return}
@@ -1164,6 +1168,29 @@ ted.addEventListener("input",()=>{$("txt").value=ted.value;$("txt").dispatchEven
 $("txt").addEventListener("input",()=>{if(ted.value!==$("txt").value)ted.value=$("txt").value});
 ted.addEventListener("focus",()=>{st.edit=true;if(ted.value==="ESCREVA ALGO!")setTimeout(()=>ted.select(),0)});
 ted.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();ted.blur()}});
+// arrastar o texto na prévia, com ímã no centro e nos outros textos (guias como no Illustrator/Photoshop)
+{let dg=null;const gd=$("gdl"),NS="http://www.w3.org/2000/svg";
+ const loc=e=>{const r=pv.getBoundingClientRect(),k=pv.width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k,k]};
+ const hit=(x,y,k)=>{const pd=14*k;for(let i=BB.length-1;i>=0;i--){const b=BB[i];if(b&&Math.abs(x-b.cx)<=b.w/2+pd&&Math.abs(y-b.cy)<=b.h/2+pd)return i}return -1};
+ const guides=G=>{gd.innerHTML="";const r=pv.width/pv.clientWidth;for(const g of G){const l=document.createElementNS(NS,"line"),v=g.v/r;
+   if(g.x){l.setAttribute("x1",v);l.setAttribute("x2",v);l.setAttribute("y1",0);l.setAttribute("y2",pv.clientHeight)}else{l.setAttribute("y1",v);l.setAttribute("y2",v);l.setAttribute("x1",0);l.setAttribute("x2",pv.clientWidth)}
+   l.setAttribute("stroke",g.c?"#ff2d95":"#22d3ee");l.setAttribute("stroke-width",g.c?1.5:1.2);if(!g.c)l.setAttribute("stroke-dasharray","5 4");gd.append(l)}
+  const cx=G.find(g=>g.c&&g.x),cy=G.find(g=>g.c&&!g.x);if(cx&&cy){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx.v/r);c.setAttribute("cy",cy.v/r);c.setAttribute("r",6);c.setAttribute("fill","none");c.setAttribute("stroke","#ff2d95");c.setAttribute("stroke-width",2);gd.append(c)}};
+ ted.addEventListener("pointermove",e=>{if(dg||document.activeElement===ted)return;const [x,y,k]=loc(e);ted.classList.toggle("mv",hit(x,y,k)>=0)});
+ ted.addEventListener("pointerdown",e=>{if(document.activeElement===ted||e.button!==0)return;const [x,y,k]=loc(e),i=hit(x,y,k);if(i<0)return;
+   e.preventDefault();ted.setPointerCapture(e.pointerId);dg={i,x0:e.clientX,y0:e.clientY,mv:false}});
+ ted.addEventListener("pointermove",e=>{if(!dg)return;if(!dg.mv){if(Math.hypot(e.clientX-dg.x0,e.clientY-dg.y0)<4)return;dg.mv=true;st.goLayer&&st.goLayer(dg.i);ted.blur();ted.classList.add("dragging");
+     const W=pv.width,H=pv.height,b=BB[st.act]||BB[dg.i];dg.b={...b};dg.sx=+$("offX").value/100*W;dg.sy=+$("offY").value/100*H;dg.o=BB.filter((q,j)=>q&&j!==st.act).map(q=>({...q}))}
+   const W=pv.width,H=pv.height,k=W/pv.clientWidth,th=7*k,b=dg.b;let ox=dg.sx+(e.clientX-dg.x0)*k,oy=dg.sy+(e.clientY-dg.y0)*k;const G=[];
+   if(!e.altKey){const bx=b.cx-b.ox,by=b.cy-b.oy,snap=(isX,cur,anch,tg)=>{let best=null;for(const a of anch)for(const t of tg){const d=t.v-(cur+a);if(Math.abs(d)<=th&&(!best||Math.abs(d)<Math.abs(best.d)))best={d,t}}return best};
+     const tx=[{v:W/2,c:1},...dg.o.flatMap(q=>[{v:q.cx},{v:q.cx-q.w/2},{v:q.cx+q.w/2}])],ty=[{v:H/2,c:1},...dg.o.flatMap(q=>[{v:q.cy},{v:q.cy-q.h/2},{v:q.cy+q.h/2}])];
+     const sx=snap(1,bx+ox,[0,-b.w/2,b.w/2],tx),sy=snap(0,by+oy,[0,-b.h/2,b.h/2],ty);
+     if(sx){ox+=sx.d;G.push({x:1,v:sx.t.v,c:sx.t.c})}if(sy){oy+=sy.d;G.push({x:0,v:sy.t.v,c:sy.t.c})}
+     const cx=bx+ox,cy=by+oy;for(const q of dg.o){for(const v of [q.cx,q.cx-q.w/2,q.cx+q.w/2])if(!G.some(g=>g.x&&Math.abs(g.v-v)<1)&&[cx,cx-b.w/2,cx+b.w/2].some(a=>Math.abs(a-v)<1))G.push({x:1,v});for(const v of [q.cy,q.cy-q.h/2,q.cy+q.h/2])if(!G.some(g=>!g.x&&Math.abs(g.v-v)<1)&&[cy,cy-b.h/2,cy+b.h/2].some(a=>Math.abs(a-v)<1))G.push({x:0,v})}}
+   guides(G);const cl2=v=>Math.max(-50,Math.min(50,v));$("offX").value=cl2(ox/W*100).toFixed(2);$("offY").value=cl2(oy/H*100).toFixed(2);labels()});
+ const end=e=>{if(!dg)return;const d=dg;dg=null;gd.innerHTML="";ted.classList.remove("dragging");try{ted.releasePointerCapture(e.pointerId)}catch(_){}
+   if(d.mv){$("offX").dispatchEvent(new Event("input"));$("offY").dispatchEvent(new Event("input"))}else{st.goLayer&&st.goLayer(d.i);ted.focus()}};
+ ted.addEventListener("pointerup",end);ted.addEventListener("pointercancel",end)}
 $("stagew").addEventListener("focusout",e=>{if(!$("stagew").contains(e.relatedTarget)){st.edit=false;st.t0=performance.now();st.tp=0}});
 $("edFont").innerHTML=$("font").innerHTML;$("edFont").value=$("font").value;
 $("edFont").addEventListener("change",()=>{$("font").value=$("edFont").value;$("font").dispatchEvent(new Event("input"))});
@@ -1221,6 +1248,7 @@ $("edOk").addEventListener("mousedown",e=>e.preventDefault());$("edOk").onclick=
  const paste=q=>({...q,v:{...q.v,...clip.v},fx:clip.fx,list:[...clip.list],mix:clip.mix,o:null});
  $("lyPaste").onclick=()=>{if(!clip)return;keep();st.L[st.act]=paste(st.L[st.act]);load(st.L[st.act]);draw();save();msg(`Estilo colado no texto ${st.act+1}.`)};
  $("lyPasteAll").onclick=()=>{if(!clip)return;keep();st.L=st.L.map(paste);load(st.L[st.act]);draw();save();msg("Estilo colado em todos os textos.")};
+ st.goLayer=i=>{if(i!==st.act&&st.L[i])go(i)};
  $("txt").addEventListener("input",()=>{if(st.L.length>1){const b=$("lyList").children[st.act]?.querySelector("span");if(b)b.textContent=name(null,st.act)}});
  draw()}
 labels();sel(st.fx);refreshTr();goLabel();setTab(st.tab);fit();fontReady();requestAnimationFrame(frame);
